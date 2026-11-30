@@ -34,6 +34,21 @@
       "source": "/sa",
       "destination": "/states/sa",
       "permanent": true
+    },
+    {
+      "source": "/tas",
+      "destination": "/states/tas",
+      "permanent": true
+    },
+    {
+      "source": "/act",
+      "destination": "/states/act",
+      "permanent": true
+    },
+    {
+      "source": "/nt",
+      "destination": "/states/nt",
+      "permanent": true
     }
   ],
   "headers": [

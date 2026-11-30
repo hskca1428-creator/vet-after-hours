@@ -40,6 +40,11 @@ export function openingHoursFor(clinic) {
  * three hours behind Melbourne during AEDT, and two hours behind Brisbane.
  * Australia/Adelaide is UTC+9:30 in standard time (ACST) and UTC+10:30 during daylight
  * saving (ACDT), a half-hour behind Melbourne in both seasons and ahead of Perth.
+ * Australia/Hobart observes daylight saving on the same dates as Melbourne, so it matches
+ * Melbourne: AEDT (UTC+11) in summer and AEST (UTC+10) in winter. The ACT uses Australia/Sydney.
+ * Australia/Darwin does not observe daylight saving. It stays on ACST (UTC+9:30) all year,
+ * 90 minutes behind Melbourne during AEDT and 30 minutes behind during AEST. While Adelaide
+ * is on daylight saving, Darwin is one hour behind Adelaide. In standard time both are UTC+9:30.
  */
 export function zonedDateTime(timeZone, date = new Date()) {
   if (!timeZone || typeof timeZone !== 'string') return null;
