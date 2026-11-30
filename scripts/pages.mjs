@@ -25,12 +25,15 @@ export const AREA_REDIRECTS = [
   {source: '/qld', destination: '/states/qld'},
   {source: '/wa', destination: '/states/wa'},
   {source: '/sa', destination: '/states/sa'},
+  {source: '/tas', destination: '/states/tas'},
+  {source: '/act', destination: '/states/act'},
+  {source: '/nt', destination: '/states/nt'},
 ];
 
-const HOME_TITLE = 'Vet After Hours — Find an after-hours vet in Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide';
-const HOME_DESCRIPTION = 'Find after-hours veterinary services in Victoria, Greater Sydney, South East Queensland (Brisbane, Gold Coast, Sunshine Coast), Greater Perth and Greater Adelaide. Search your suburb, check published details and call a clinic. Free to use. Other states are not covered yet.';
+const HOME_TITLE = 'Vet After Hours — Find an after-hours vet in Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide, Greater Hobart, Canberra and Greater Darwin';
+const HOME_DESCRIPTION = 'Find after-hours veterinary services in Victoria, Greater Sydney, South East Queensland (Brisbane, Gold Coast, Sunshine Coast), Greater Perth, Greater Adelaide, Greater Hobart, Canberra (including Queanbeyan) and Greater Darwin. Search your suburb, check published details and call a clinic. Free to use. Not every town is covered.';
 const CALLOUT = '<div class="callout"><span class="info-icon" aria-hidden="true">i</span><p><strong>Please call before travelling.</strong> Published hours don’t guarantee a clinic can accept your pet. Confirm availability and the treatment location directly.</p></div>';
-const STATE_NAME = {VIC: 'Victoria', NSW: 'New South Wales', QLD: 'Queensland', WA: 'Western Australia', SA: 'South Australia'};
+const STATE_NAME = {VIC: 'Victoria', NSW: 'New South Wales', QLD: 'Queensland', WA: 'Western Australia', SA: 'South Australia', TAS: 'Tasmania', ACT: 'Australian Capital Territory', NT: 'Northern Territory'};
 
 const VIC_AREAS = [
   {id: 'melbourne', state: 'VIC', region: 'Melbourne', path: '/areas/melbourne', file: 'areas/melbourne.html', nav: 'Melbourne', title: 'Emergency vets in Melbourne — Vet After Hours', h1: 'After-hours vets in Melbourne', description: describeArea, intro: melbourneIntro},
@@ -87,20 +90,28 @@ const SA_REGIONS = [
   'Adelaide Hills',
 ];
 
+/** Region strings from the Greater Hobart, Canberra and Greater Darwin clinic records. Slugs come from these names. */
+const TAS_REGIONS = ['Greater Hobart'];
+const ACT_REGIONS = ['Canberra North & East', 'Canberra South & Woden'];
+const NT_REGIONS = ['Darwin & Northern Suburbs', 'Palmerston', 'Litchfield & Howard Springs'];
+
 const STATES = [
   {id: 'vic', code: 'VIC', path: '/states/vic', file: 'states/vic.html', nav: 'Victoria', title: 'After-hours vets in Victoria — Vet After Hours', h1: 'After-hours vets in Victoria', intro: vicStateIntro},
   {id: 'nsw', code: 'NSW', path: '/states/nsw', file: 'states/nsw.html', nav: 'Greater Sydney, NSW', title: 'After-hours vets in Greater Sydney, NSW — Vet After Hours', h1: 'After-hours vets in Greater Sydney, NSW', intro: nswStateIntro},
   {id: 'qld', code: 'QLD', path: '/states/qld', file: 'states/qld.html', nav: 'South East Queensland', title: 'After-hours vets in South East Queensland — Vet After Hours', h1: 'After-hours vets in South East Queensland', intro: qldStateIntro},
   {id: 'wa', code: 'WA', path: '/states/wa', file: 'states/wa.html', nav: 'Greater Perth, WA', title: 'After-hours vets in Greater Perth, WA — Vet After Hours', h1: 'After-hours vets in Greater Perth, WA', intro: waStateIntro},
   {id: 'sa', code: 'SA', path: '/states/sa', file: 'states/sa.html', nav: 'Greater Adelaide, SA', title: 'After-hours vets in Greater Adelaide, SA — Vet After Hours', h1: 'After-hours vets in Greater Adelaide, SA', intro: saStateIntro},
+  {id: 'tas', code: 'TAS', path: '/states/tas', file: 'states/tas.html', nav: 'Greater Hobart, TAS', title: 'After-hours vets in Greater Hobart, TAS — Vet After Hours', h1: 'After-hours vets in Greater Hobart, TAS', intro: tasStateIntro},
+  {id: 'act', code: 'ACT', path: '/states/act', file: 'states/act.html', nav: 'Canberra, ACT', title: 'After-hours vets in Canberra, ACT — Vet After Hours', h1: 'After-hours vets in Canberra, ACT', intro: actStateIntro},
+  {id: 'nt', code: 'NT', path: '/states/nt', file: 'states/nt.html', nav: 'Greater Darwin, NT', title: 'After-hours vets in Greater Darwin, NT — Vet After Hours', h1: 'After-hours vets in Greater Darwin, NT', intro: ntStateIntro},
 ];
 
 const TWENTY_FOUR = {
   path: '/24-hour-emergency-vets',
   file: '24-hour-emergency-vets.html',
   nav: '24-hour emergency vets',
-  title: '24-hour emergency vets in Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide — Vet After Hours',
-  h1: '24-hour emergency vets in Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide',
+  title: '24-hour emergency vets in Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide and Canberra — Vet After Hours',
+  h1: '24-hour emergency vets in Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide and Canberra',
 };
 
 function areaSlug(region) {
@@ -141,8 +152,20 @@ function saAreaDefinitions() {
   return regionAreaDefinitions(SA_REGIONS, 'SA', saIntro);
 }
 
+function tasAreaDefinitions() {
+  return regionAreaDefinitions(TAS_REGIONS, 'TAS', tasIntro);
+}
+
+function actAreaDefinitions() {
+  return regionAreaDefinitions(ACT_REGIONS, 'ACT', actIntro);
+}
+
+function ntAreaDefinitions() {
+  return regionAreaDefinitions(NT_REGIONS, 'NT', ntIntro);
+}
+
 function allAreaDefs() {
-  const areas = [...VIC_AREAS, ...nswAreaDefinitions(), ...qldAreaDefinitions(), ...waAreaDefinitions(), ...saAreaDefinitions()];
+  const areas = [...VIC_AREAS, ...nswAreaDefinitions(), ...qldAreaDefinitions(), ...waAreaDefinitions(), ...saAreaDefinitions(), ...tasAreaDefinitions(), ...actAreaDefinitions(), ...ntAreaDefinitions()];
   const ids = areas.map(area => area.id);
   if (new Set(ids).size !== ids.length) throw new Error(`Area slug collision: ${ids.join(', ')}`);
   return areas;
@@ -215,7 +238,7 @@ function nswIntro(list) {
     return `${lead}<p>${hospitals.length === 1 ? 'This clinic publishes' : 'These clinics publish'} round-the-clock emergency care. Call before travelling. This is not every clinic in the area, and other parts of New South Wales are not listed.</p>`;
   }
   if (!hospitals.length) {
-    return `${lead}<p>${list.length === 1 ? 'This listing is' : 'These listings are'} not a published 24-hour hospital. Call before travelling and confirm where to go. Published 24-hour hospitals in Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide are on the <a href="${TWENTY_FOUR.path}">24-hour emergency vets</a> page.</p>`;
+    return `${lead}<p>${list.length === 1 ? 'This listing is' : 'These listings are'} not a published 24-hour hospital. Call before travelling and confirm where to go. Published 24-hour hospitals in Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide and Canberra are on the <a href="${TWENTY_FOUR.path}">24-hour emergency vets</a> page.</p>`;
   }
   return `${lead}<p>${escapeHtml(joinAnd(hospitals.map(c => c.name)))} ${hospitals.length === 1 ? 'publishes' : 'publish'} round-the-clock emergency care. ${escapeHtml(joinAnd(others.map(c => c.name)))} ${others.length === 1 ? 'is listed' : 'are listed'} from published after-hours hours, not as a 24-hour hospital. Call before travelling.</p>`;
 }
@@ -293,29 +316,110 @@ function saIntro(list) {
   return `${lead}<p>${bits.join(' ')}</p>`;
 }
 
+function tasIntro(list) {
+  const places = escapeHtml(joinAnd([...new Set(list.map(c => c.suburb))]));
+  const names = escapeHtml(joinAnd(list.map(c => `${c.name} in ${c.suburb}`)));
+  const lead = `<p>Greater Hobart listings for this area: ${names}. ${list.length === 1 ? 'The suburb on this page is' : 'Suburbs on this page are'} ${places}.</p>`;
+  const bits = [];
+  const hobart = list.find(c => c.id === 'animal-emergency-service-hobart');
+  if (hobart) {
+    bits.push(`${escapeHtml(hobart.name)} publishes after-hours cover from 4pm to 7am Monday to Friday, and 24 hours on Saturday and Sunday. It is temporarily closed to the public from 7am to 4pm Monday to Friday, so it is not listed as a 24-hour hospital.`);
+    bits.push('Public-holiday hours are not stated. This is the only after-hours clinic listed in Greater Hobart.');
+  }
+  bits.push('Call before travelling. This is not every clinic in the area. Launceston and the rest of Tasmania are not listed.');
+  return `${lead}<p>${bits.join(' ')}</p>`;
+}
+
+function actIntro(list) {
+  const places = escapeHtml(joinAnd([...new Set(list.map(c => c.suburb))]));
+  const names = escapeHtml(joinAnd(list.map(c => `${c.name} in ${c.suburb}`)));
+  const hospitals = list.filter(c => c.service_type === 'hospital_24h');
+  const limited = list.filter(c => c.service_type === 'after_hours_limited');
+  const onCall = list.filter(c => c.service_type === 'after_hours_on_call');
+  const others = list.filter(c => !['hospital_24h', 'after_hours_limited', 'after_hours_on_call'].includes(c.service_type));
+  const lead = `<p>Canberra listings for this area: ${names}. ${list.length === 1 ? 'The suburb on this page is' : 'Suburbs on this page are'} ${places}.</p>`;
+  const bits = [];
+  if (hospitals.length) bits.push(`${escapeHtml(joinAnd(hospitals.map(c => c.name)))} ${hospitals.length === 1 ? 'publishes' : 'publish'} round-the-clock emergency care. The page also says the specialist team works 8am to 6pm Monday to Friday and the emergency department is open all other hours. Call to confirm a weekday daytime emergency is seen.`);
+  if (others.length) bits.push(`${escapeHtml(joinAnd(others.map(c => c.name)))} ${others.length === 1 ? 'is listed' : 'are listed'} from published after-hours hours, not as a 24-hour hospital.`);
+  if (limited.length) bits.push(limited.length === 1
+    ? `${escapeHtml(limited[0].name)} in ${escapeHtml(limited[0].suburb)} is a limited after-hours service. It is not overnight cover and it is not a 24-hour hospital.`
+    : `${escapeHtml(joinAnd(limited.map(c => `${c.name} in ${c.suburb}`)))} are limited after-hours services. They are not overnight cover and they are not 24-hour hospitals.`);
+  if (onCall.length) bits.push(`${escapeHtml(joinAnd(onCall.map(c => c.name)))} ${onCall.length === 1 ? 'is' : 'are'} on call, not a published 24-hour hospital.`);
+  const aes = list.find(c => c.id === 'aes-canberra');
+  if (aes) bits.push(`${escapeHtml(aes.name)} moved to Lyneham on 29 April 2026. The old Gungahlin site is closed. Its status banner has read Critical Patients Only, so a non-critical case may be referred on.`);
+  const capital = list.find(c => c.id === 'capital-veterinary-hospital-phillip');
+  if (capital) bits.push(`${escapeHtml(capital.name)} is for existing clients only. Weekend hours on its pages do not match.`);
+  const valley = list.find(c => c.id === 'valley-veterinary-emergency-holder');
+  if (valley) bits.push(`${escapeHtml(valley.name)} is weekend daytime only.`);
+  bits.push('Call before travelling. This is not every clinic in Canberra. Queanbeyan, in New South Wales, has no after-hours clinic of its own, so those suburbs use these listings. Other parts of the ACT are not listed.');
+  return `${lead}<p>${bits.join(' ')}</p>`;
+}
+
+function ntIntro(list) {
+  const places = escapeHtml(joinAnd([...new Set(list.map(c => c.suburb))]));
+  const names = escapeHtml(joinAnd(list.map(c => `${c.name} in ${c.suburb}`)));
+  const lead = `<p>Greater Darwin listings for this area: ${names}. ${list.length === 1 ? 'The suburb on this page is' : 'Suburbs on this page are'} ${places}.</p>`;
+  const bits = [];
+  const roster = list.find(c => c.id === 'greater-darwin-after-hours-roster');
+  if (roster) {
+    bits.push('There is no published 24-hour hospital in Greater Darwin. After-hours care for the shared roster is one call-first pathway: the duty clinic rotates nightly, including weekends and public holidays, and the roster is not published.');
+    bits.push('This directory does not give each participating clinic its own pin. The nine participating clinics named on the clinics’ own pages are Parap Veterinary Hospital (Parap), Palmerston Veterinary Hospital (Palmerston), All Pets Veterinary Hospital (Rapid Creek), Darwin Vet Hospital (Wanguri), Darwin My Vet Service (Wulagi), University Avenue Veterinary Hospital (Durack), Litchfield Veterinary Hospital (Coolalinga), Girraween Veterinary Hospital (Howard Springs) and Humpty Doo Vet Hospital (Humpty Doo).');
+    bits.push('Those pages do not agree on the full list. Girraween Veterinary Hospital is on Parap’s list and not on University Avenue’s. Darwin My Vet Service is on University Avenue’s list and not on Parap’s. Call (08) 8981 9767 and go only to the clinic the call names.');
+    bits.push('The Ark Animal Hospital and Howard Springs Veterinary Clinic run their own on-call services and are not on this roster. They are on the <a href="/areas/palmerston">Palmerston</a> and <a href="/areas/litchfield-and-howard-springs">Litchfield &amp; Howard Springs</a> pages.');
+  }
+  const ark = list.find(c => c.id === 'the-ark-animal-hospital-yarrawonga');
+  if (ark) {
+    bits.push(`${escapeHtml(ark.name)} is its own on-call service in Yarrawonga. It is not on the shared roster. A vet meets you at the clinic after you call. It is not a staffed overnight hospital.`);
+    bits.push('The shared roster is on the <a href="/areas/darwin-and-northern-suburbs">Darwin &amp; Northern Suburbs</a> page.');
+  }
+  const howard = list.find(c => c.id === 'howard-springs-veterinary-clinic');
+  if (howard) {
+    bits.push(`${escapeHtml(howard.name)} is its own on-call service. It is not on the shared roster. After hours, call 0428 810 596. The page says you are seen at the Howard Springs clinic you are accustomed to visiting. It does not say the service is limited to existing clients.`);
+    bits.push('Girraween Veterinary Hospital is named on the shared roster, not as a separate pin. The roster is on the <a href="/areas/darwin-and-northern-suburbs">Darwin &amp; Northern Suburbs</a> page.');
+  }
+  bits.push('Call before travelling. This is not every clinic in the area. Alice Springs and the rest of the Northern Territory are not listed.');
+  return `${lead}<p>${bits.join(' ')}</p>`;
+}
+
 function vicStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  return `<p>This page lists ${list.length} Victorian services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Regional towns are included where a clinic website describes an after-hours, on-call or 24-hour service. Not every Victorian town is covered. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page.</p>`;
+  return `<p>This page lists ${list.length} Victorian services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Regional towns are included where a clinic website describes an after-hours, on-call or 24-hour service. Not every Victorian town is covered. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function nswStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  return `<p>This page lists ${list.length} Greater Sydney services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Greater Sydney, including the Central Coast and Blue Mountains clinics in this directory. It is not every New South Wales town, and it is not every Sydney suburb. Victoria is on the <a href="/states/vic">Victoria</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page.</p>`;
+  return `<p>This page lists ${list.length} Greater Sydney services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Greater Sydney, including the Central Coast and Blue Mountains clinics in this directory. It is not every New South Wales town, and it is not every Sydney suburb. Queanbeyan and nearby NSW localities are included in the Canberra suburb search, on the Australian Capital Territory page, because no Queanbeyan after-hours clinic is listed. Victoria is on the <a href="/states/vic">Victoria</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function qldStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  return `<p>This page lists ${list.length} South East Queensland services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Brisbane, the Gold Coast and the Sunshine Coast. It is not every Queensland town, and it is not every suburb in those areas. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page.</p>`;
+  return `<p>This page lists ${list.length} South East Queensland services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Brisbane, the Gold Coast and the Sunshine Coast. It is not every Queensland town, and it is not every suburb in those areas. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function waStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  return `<p>This page lists ${list.length} Greater Perth services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Greater Perth, including Peel and Mandurah. It is not every Western Australian town, and it is not every Perth suburb. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page.</p>`;
+  return `<p>This page lists ${list.length} Greater Perth services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Greater Perth, including Peel and Mandurah. It is not every Western Australian town, and it is not every Perth suburb. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function saStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  return `<p>This page lists ${list.length} Greater Adelaide services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Greater Adelaide, including the Adelaide Hills and Mount Barker. It is not every South Australian town, and it is not every Adelaide suburb. Three limited after-hours services on this page are not overnight cover. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page.</p>`;
+  return `<p>This page lists ${list.length} Greater Adelaide services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Greater Adelaide, including the Adelaide Hills and Mount Barker. It is not every South Australian town, and it is not every Adelaide suburb. Three limited after-hours services on this page are not overnight cover. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+}
+
+function tasStateIntro(list, areas) {
+  const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
+  const noun = list.length === 1 ? 'service' : 'services';
+  return `<p>This page lists ${list.length} Greater Hobart ${noun} in the directory: ${links}.</p><p>Coverage here is Greater Hobart, including Kingston, Sorell, Brighton and Bruny Island localities in the suburb search. It is not Launceston, the north-west, or every Tasmanian town. Animal Emergency Service Hobart is temporarily closed to the public from 7am to 4pm Monday to Friday, so it is not a 24-hour hospital. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+}
+
+function actStateIntro(list, areas) {
+  const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
+  return `<p>This page lists ${list.length} Canberra services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Canberra. Queanbeyan and nearby NSW localities are in the suburb search and use these listings, because no after-hours clinic was found in Queanbeyan, Jerrabomberra or Googong. It is not every ACT locality. Walk-in urgent care in Dickson is not overnight, and Valley Veterinary Emergency is weekend daytime only. Capital Veterinary Hospital is existing clients only after hours. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+}
+
+function ntStateIntro(list, areas) {
+  const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
+  return `<p>This page lists ${list.length} Greater Darwin services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Greater Darwin, including Darwin, Palmerston, Litchfield and Howard Springs. There is no published 24-hour hospital. Most after-hours care is one shared nightly roster on (08) 8981 9767. The duty clinic changes each night, so the participating clinics are not separate pins. The Ark Animal Hospital and Howard Springs Veterinary Clinic are their own on-call services and are not on that roster. It is not Alice Springs, and it is not every Northern Territory town. Victoria is on the <a href="/states/vic">Victoria</a> page. Greater Sydney is on the <a href="/states/nsw">New South Wales</a> page. South East Queensland is on the <a href="/states/qld">Queensland</a> page. Greater Perth is on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide is on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page.</p>`;
 }
 
 function stateDescription(state, list) {
@@ -323,6 +427,9 @@ function stateDescription(state, list) {
   if (state.code === 'QLD') return `${list.length} after-hours and 24-hour veterinary listings in South East Queensland (Brisbane, Gold Coast and Sunshine Coast). Not every Queensland town is covered. Call before travelling.`;
   if (state.code === 'WA') return `${list.length} after-hours and 24-hour veterinary listings in Greater Perth, Western Australia. Not every WA town is covered. Call before travelling.`;
   if (state.code === 'SA') return `${list.length} after-hours and 24-hour veterinary listings in Greater Adelaide, South Australia. Not every SA town is covered. Call before travelling.`;
+  if (state.code === 'TAS') return `${list.length} after-hours veterinary listing in Greater Hobart, Tasmania. Not a published 24-hour hospital while weekday daytime hours are closed. Not every Tasmanian town is covered. Call before travelling.`;
+  if (state.code === 'ACT') return `${list.length} after-hours and 24-hour veterinary listings in Canberra, Australian Capital Territory. Queanbeyan NSW is included in the suburb search. Not every ACT locality is covered. Call before travelling.`;
+  if (state.code === 'NT') return `${list.length} after-hours veterinary listings in Greater Darwin, Northern Territory. No published 24-hour hospital. Not every NT town is covered. Call before travelling.`;
   return `${list.length} after-hours and 24-hour veterinary listings in Victoria. Not every Victorian town is covered. Call before travelling.`;
 }
 
@@ -423,7 +530,7 @@ function prerenderHomepage(indexHtml, clinics, areas) {
       {
         '@type': 'ItemList',
         '@id': `${SITE}/#directory`,
-        name: 'After-hours veterinary directory for Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide',
+        name: 'After-hours veterinary directory for Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide, Greater Hobart, Canberra and Greater Darwin',
         numberOfItems: ordered.length,
         itemListElement: ordered.map((clinic, index) => ({
           '@type': 'ListItem',
@@ -500,11 +607,11 @@ ${relatedNav(areas, area.path)}`;
 
 function twentyFourPage(clinics, areas) {
   const lastmod = maxDate(clinics.map(clinicLastmod));
-  const description = `${clinics.length} veterinary hospitals in this directory publish round-the-clock emergency care in Victoria, Greater Sydney, South East Queensland, Greater Perth or Greater Adelaide. Call before travelling. Published hours are not live availability, and this is not every hospital in Australia.`;
+  const description = `${clinics.length} veterinary hospitals in this directory publish round-the-clock emergency care in Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide or Canberra. Call before travelling. Published hours are not live availability, and this is not every hospital in Australia.`;
   const other = areas.filter(area => area.clinics.some(c => c.service_type !== 'hospital_24h'));
   const body = `${crumbs([{href: '/', label: 'Directory'}, {label: '24-hour emergency vets'}])}
 <h1>${escapeHtml(TWENTY_FOUR.h1)}</h1>
-<p>These ${clinics.length} records are the veterinary hospitals in the directory whose published service is round the clock, in Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide: ${escapeHtml(joinAnd(clinics.map(c => `${c.name} in ${c.suburb}`)))}. Each listing below uses the hours text stored for that clinic. Other states, and the rest of New South Wales, Queensland, Western Australia and South Australia, are not listed yet. Tasmania, the Australian Capital Territory and the Northern Territory are not listed.</p>
+<p>These ${clinics.length} records are the veterinary hospitals in the directory whose published service is round the clock, in Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide and Canberra: ${escapeHtml(joinAnd(clinics.map(c => `${c.name} in ${c.suburb}`)))}. Each listing below uses the hours text stored for that clinic. The rest of New South Wales, Queensland, Western Australia and South Australia are not listed. Greater Hobart and Greater Darwin have no published 24-hour hospital in this directory. Launceston and Alice Springs are not listed.</p>
 <p>Listings that are not published as 24-hour hospitals are on the ${joinAnd(other.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`))} pages. A published 24-hour schedule is not confirmation the hospital can accept your pet.</p>
 ${CALLOUT}
 <h2>Published 24-hour hospitals</h2>
@@ -523,7 +630,7 @@ ${relatedNav(areas, TWENTY_FOUR.path)}`;
         inLanguage: 'en-AU',
         isPartOf: {'@id': `${SITE}/#website`},
         areaServed: coverageAreaServed(),
-        mainEntity: itemList(clinics, 'Published 24-hour veterinary hospitals in Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide'),
+        mainEntity: itemList(clinics, 'Published 24-hour veterinary hospitals in Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide and Canberra'),
       },
       breadcrumbNode(TWENTY_FOUR.path, [{href: '/', label: 'Directory'}, {label: '24-hour emergency vets'}]),
     ],
@@ -573,7 +680,7 @@ ${note ? `<p class="notice">${escapeHtml(note)}</p>` : ''}
 <h2>More in this directory</h2>
 <p><a href="${area.path}">${escapeHtml(area.nav)} listings</a> · <a href="${state.path}">${escapeHtml(state.nav)}</a></p>
 ${siblingBlock}
-<p>${roundTheClock ? 'This hospital is on the ' : 'This service is not published as a 24-hour hospital. See the '}<a href="${TWENTY_FOUR.path}">24-hour emergency vets</a> page, which lists published round-the-clock hospitals in Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide.</p>`;
+<p>${roundTheClock ? 'This hospital is on the ' : 'This service is not published as a 24-hour hospital. See the '}<a href="${TWENTY_FOUR.path}">24-hour emergency vets</a> page, which lists published round-the-clock hospitals in Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide and Canberra.</p>`;
   const entity = {
     '@type': 'VeterinaryCare',
     '@id': `${canonicalUrl(path)}#clinic`,
@@ -617,7 +724,7 @@ ${CALLOUT}
 <ul class="related"><li><a href="/">Veterinary directory</a></li>${STATES.map(state => `<li><a href="${state.path}">${escapeHtml(state.nav)}</a></li>`).join('')}${areas.map(area => `<li><a href="${area.path}">${escapeHtml(area.nav)}</a></li>`).join('')}<li><a href="${TWENTY_FOUR.path}">${escapeHtml(TWENTY_FOUR.nav)}</a></li><li><a href="/information">Privacy and data sources</a></li></ul>`;
   return pageShell({
     title: 'Page not found — Vet After Hours',
-    description: 'This address isn’t a Vet After Hours page. Search the directory or browse Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide.',
+    description: 'This address isn’t a Vet After Hours page. Search the directory or browse Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide, Greater Hobart, Canberra or Greater Darwin.',
     path: '',
     robots: 'noindex',
     body,
@@ -720,6 +827,9 @@ function browseNav(areas) {
     {title: 'South East Queensland', state: 'QLD', href: '/states/qld'},
     {title: 'Greater Perth, WA', state: 'WA', href: '/states/wa'},
     {title: 'Greater Adelaide, SA', state: 'SA', href: '/states/sa'},
+    {title: 'Greater Hobart, TAS', state: 'TAS', href: '/states/tas'},
+    {title: 'Canberra, ACT', state: 'ACT', href: '/states/act'},
+    {title: 'Greater Darwin, NT', state: 'NT', href: '/states/nt'},
   ];
   const blocks = groups.map(group => {
     const links = areas.filter(area => area.state === group.state).map(area => `<li><a href="${area.path}">${escapeHtml(area.nav)}</a></li>`).join('');
@@ -772,7 +882,7 @@ ${jsonLd ? jsonLdScript(jsonLd) : ''}
 <main id="content" class="wrap info-page">
 ${body}
 </main>
-<footer class="footer wrap"><div><strong>vetafterhours.au</strong><p>Helping you find the next step.</p></div><div><a href="mailto:hello@vetafterhours.au">hello@vetafterhours.au</a><a href="/information">Privacy &amp; data sources</a></div><p class="pilot">Victoria, Greater Sydney, South East Queensland, Greater Perth and Greater Adelaide<br>Website-checked listings. Not every town is covered.</p></footer>
+<footer class="footer wrap"><div><strong>vetafterhours.au</strong><p>Helping you find the next step.</p></div><div><a href="mailto:hello@vetafterhours.au">hello@vetafterhours.au</a><a href="/information">Privacy &amp; data sources</a></div><p class="pilot">Victoria, Greater Sydney, South East Queensland, Greater Perth, Greater Adelaide, Greater Hobart, Canberra and Greater Darwin<br>Website-checked listings. Not every town is covered.</p></footer>
 </body>
 </html>
 `;
@@ -832,6 +942,30 @@ function coverageAreaServed() {
         {'@type': 'City', name: 'Mount Barker'},
       ],
     },
+    {
+      '@type': 'AdministrativeArea',
+      name: 'Greater Hobart',
+      containedInPlace: {'@type': 'State', name: 'Tasmania', containedInPlace: {'@type': 'Country', name: 'Australia'}},
+      containsPlace: [{'@type': 'City', name: 'Hobart'}],
+    },
+    {
+      '@type': 'AdministrativeArea',
+      name: 'Canberra',
+      containedInPlace: {'@type': 'State', name: 'Australian Capital Territory', containedInPlace: {'@type': 'Country', name: 'Australia'}},
+      containsPlace: [
+        {'@type': 'City', name: 'Canberra'},
+        {'@type': 'City', name: 'Queanbeyan', containedInPlace: {'@type': 'State', name: 'New South Wales'}},
+      ],
+    },
+    {
+      '@type': 'AdministrativeArea',
+      name: 'Greater Darwin',
+      containedInPlace: {'@type': 'State', name: 'Northern Territory', containedInPlace: {'@type': 'Country', name: 'Australia'}},
+      containsPlace: [
+        {'@type': 'City', name: 'Darwin'},
+        {'@type': 'City', name: 'Palmerston'},
+      ],
+    },
   ];
 }
 
@@ -871,6 +1005,36 @@ function stateAreaServed(code) {
       ],
     };
   }
+  if (code === 'TAS') {
+    return {
+      '@type': 'AdministrativeArea',
+      name: 'Greater Hobart',
+      containedInPlace: {'@type': 'State', name: 'Tasmania'},
+      containsPlace: [{'@type': 'City', name: 'Hobart'}],
+    };
+  }
+  if (code === 'ACT') {
+    return {
+      '@type': 'AdministrativeArea',
+      name: 'Canberra',
+      containedInPlace: {'@type': 'State', name: 'Australian Capital Territory'},
+      containsPlace: [
+        {'@type': 'City', name: 'Canberra'},
+        {'@type': 'City', name: 'Queanbeyan', containedInPlace: {'@type': 'State', name: 'New South Wales'}},
+      ],
+    };
+  }
+  if (code === 'NT') {
+    return {
+      '@type': 'AdministrativeArea',
+      name: 'Greater Darwin',
+      containedInPlace: {'@type': 'State', name: 'Northern Territory'},
+      containsPlace: [
+        {'@type': 'City', name: 'Darwin'},
+        {'@type': 'City', name: 'Palmerston'},
+      ],
+    };
+  }
   return {'@type': 'State', name: 'Victoria'};
 }
 
@@ -879,6 +1043,9 @@ function areaContained(area) {
   if (area.state === 'QLD') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: 'South East Queensland', containedInPlace: {'@type': 'State', name: 'Queensland'}}};
   if (area.state === 'WA') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: 'Greater Perth', containedInPlace: {'@type': 'State', name: 'Western Australia'}}};
   if (area.state === 'SA') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: 'Greater Adelaide', containedInPlace: {'@type': 'State', name: 'South Australia'}}};
+  if (area.state === 'TAS') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'State', name: 'Tasmania'}};
+  if (area.state === 'ACT') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: 'Canberra', containedInPlace: {'@type': 'State', name: 'Australian Capital Territory'}}};
+  if (area.state === 'NT') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: 'Greater Darwin', containedInPlace: {'@type': 'State', name: 'Northern Territory'}}};
   return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'State', name: 'Victoria'}};
 }
 

@@ -30,6 +30,15 @@ const PUBLIC_NOTES = {
   'adelaide-vet-walk-in-clinic-prospect': 'Walk-in urgent care with set evening and weekend hours. Not overnight cover and not a 24-hour hospital. Public-holiday hours may vary: the page lists 1pm–9pm and says to check the clinic profile.',
   'meadows-veterinary-centre-emergency': 'Small-animal emergency cover from 6am to 10pm every day, including for people who are not existing clients. Not overnight cover and not a 24-hour hospital.',
   'mount-barker-veterinary-clinic-emergency': 'On-site emergency care from 6:30am to 10:30pm for regular clients only. Not overnight cover. Outside those hours the clinic refers people to The Austin or SASH.',
+  'animal-emergency-service-hobart': 'Temporarily closed to the public from 7am to 4pm, Monday to Friday. Open after hours on weekdays and 24 hours on Saturday and Sunday. Public-holiday hours are not stated. This is the only after-hours clinic listed in Greater Hobart.',
+  'arh-canberra': 'The page says the hospital is open 24 hours, and also that the specialist team works 8am–6pm Monday to Friday with the emergency department open all other hours. Call to confirm a weekday daytime emergency will be seen.',
+  'aes-canberra': 'Emergency-only. The hospital status banner has read “Critical Patients Only” at times, so a non-critical case may be referred on. The clinic moved to Lyneham on 29 April 2026. The old Gungahlin site is closed.',
+  'walk-in-clinic-for-animals-dickson': 'Walk-in urgent care with set evening and weekend hours. Not overnight cover and not a 24-hour hospital. Public-holiday hours are not stated.',
+  'capital-veterinary-hospital-phillip': 'After-hours care is for existing clients only. The clinic does not say whether a vet is on site overnight or on call. Weekend hours on its pages do not match.',
+  'valley-veterinary-emergency-holder': 'Weekend daytime only: Saturday 1pm–7pm and Sunday 9am–5pm. Not overnight cover. Cats and dogs. Public-holiday hours are not stated.',
+  'greater-darwin-after-hours-roster': 'The duty clinic changes each night and the roster is not published. Call (08) 8981 9767 before you travel, and go only to the clinic the call names. This Parap address is the roster’s front door, not a promise that Parap is open. The Ark and Howard Springs Veterinary Clinic are separate services and are not on this roster.',
+  'the-ark-animal-hospital-yarrawonga': 'Own on-call service, not the shared Darwin roster. After hours, call 0407 391 543 or the clinic. A vet meets you at the clinic if urgent care is needed. Not a staffed overnight hospital.',
+  'howard-springs-veterinary-clinic': 'Own after-hours service, not the shared Darwin roster. After-hours number 0428 810 596. The page says you are seen at the Howard Springs clinic you are accustomed to visiting. It does not say the service is limited to existing clients.',
 };
 
 export function escapeHtml(value) {
