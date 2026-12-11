@@ -13,7 +13,7 @@ const SERVICE_LABELS = {
 const PUBLIC_NOTES = {
   'ballarat-pet-farm': 'Call and press 1 for the treatment location. After midnight, callers are directed to Geelong or Melbourne.',
   'central-bendigo': 'No on-call service on Sunday nights due to staffing shortages. You may be referred to a Melbourne clinic. Call to arrange on-call care.',
-  'family-vet-centre-wodonga': 'After 10pm, urgent cases are directed to Lake Road Veterinary Clinic in Wagga Wagga, NSW.',
+  'family-vet-centre-wodonga': 'Covers the Wodonga and Albury clinics for existing clients. After 10pm, urgent cases are directed to Lake Road Veterinary Clinic in Wagga Wagga. The address on this listing stays the Wodonga clinic.',
   'traralgon-veterinary-centre': 'The clinic says it may refer you to another emergency centre when it is at capacity. That centre is not named on the page.',
   'moe-veterinary-centre': 'No separate after-hours number is published. Call the clinic.',
   'gvg-after-hours-pathway': 'Call the nearest GVG clinic and press 1 for pets or 2 for livestock or equine. Companion-animal after-hours runs from Leongatha and/or Wonthaggi. New or inactive companion-animal clients may be charged a telehealth fee. Active clients are not charged for the initial phone consultation. Clinics are not staffed on site 24/7.',
@@ -39,6 +39,21 @@ const PUBLIC_NOTES = {
   'greater-darwin-after-hours-roster': 'The duty clinic changes each night and the roster is not published. Call (08) 8981 9767 before you travel, and go only to the clinic the call names. This Parap address is the roster’s front door, not a promise that Parap is open. The Ark and Howard Springs Veterinary Clinic are separate services and are not on this roster.',
   'the-ark-animal-hospital-yarrawonga': 'Own on-call service, not the shared Darwin roster. After hours, call 0407 391 543 or the clinic. A vet meets you at the clinic if urgent care is needed. Not a staffed overnight hospital.',
   'howard-springs-veterinary-clinic': 'Own after-hours service, not the shared Darwin roster. After-hours number 0428 810 596. The page says you are seen at the Howard Springs clinic you are accustomed to visiting. It does not say the service is limited to existing clients.',
+  'aes-north-coast-bangalow': 'Published hours conflict: the hours widget is not a full week of 24-hour cover, and the page also says open 24 hours, 7 days. Call to confirm before travelling.',
+  'moruya-veterinary-hospital': 'On call 7am–9pm, 7 days. Overnight on-call ended in November 2026. Older 24/7 wording is still on the page.',
+  'arh-wollongong': 'Published after-hours hours are Monday–Friday 6pm–7am and 24 hours Saturday and Sunday. A third-party listing gives a different weekday cut-off. Call to confirm. Open 24 hours on 26 January.',
+  'lorn-veterinary-hospital': 'Extended GP hours until 10pm Monday to Thursday. Not open overnight, weekends or public holidays. The 10pm finish comes from a 2024 news report and the clinic’s Facebook post.',
+  'cowra-veterinary-centre': 'After-hours cover is until 10pm, and some weekends the service is unavailable. Not overnight.',
+  'coffs-district-combined-emergency-service': 'The duty clinic rotates and the roster is not published. Call 02 6699 3356 before you travel, and go only to the clinic the call names. This Coffs Harbour address is the roster’s front door, not a promise that this clinic is on duty. Blue & White Veterinary Clinic is a separate on-call service.',
+  'blue-white-veterinary-clinic-coffs-harbour': 'Own on-call service, not the Coffs District combined roster. Call and listen to the recorded message for the after-hours mobile number.',
+  'port-macquarie-shared-after-hours-east-port-vet': 'The duty clinic rotates and the roster is not published. Four Port Macquarie clinics share after-hours cover, with VetChat triage. Call (02) 6583 5677 before you travel and go only to the clinic the call names. This Gordon Street address is East Port, not a promise that East Port is on duty.',
+  'grafton-veterinary-clinic': 'After-hours calls go to VetChat first (a fee applies) and are passed to a clinic vet if needed. Call before you travel.',
+  'orana-veterinary-service-dubbo': 'This is an on-call after-hours number, not a staffed overnight hospital. Call before you travel.',
+  'stewart-street-veterinary-hospital-bathurst': 'Call the after-hours number. An older copy of the page said a vet was on call 24 hours a day; treat that wording as unconfirmed.',
+  'wagga-wagga-veterinary-hospital': 'The page describes a 24/7 emergency service without saying a vet is awake on site. Treat this as on call, not a staffed overnight hospital. Lake Road Veterinary Hospital is the published 24-hour hospital in Wagga Wagga.',
+  'rspca-broken-hill-veterinary-hospital': 'Times are in Broken Hill (Central time), 30 minutes behind Sydney. Call the after-hours number. Daytime hours are not overnight cover.',
+  'summer-street-vet-clinic-orange': 'After-hours care is for current clients only.',
+  'blayney-veterinary-hospital': 'After-hours care is for the clinic’s clients only.',
 };
 
 export function escapeHtml(value) {
