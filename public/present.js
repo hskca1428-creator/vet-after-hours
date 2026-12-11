@@ -102,6 +102,21 @@ const PUBLIC_NOTES = {
   'south-hedland-vet-hospital': 'After-hours service is a mobile, with extra fees. On call, not a staffed overnight hospital.',
   'broome-veterinary-hospital': 'After hours the clinic number’s recorded message gives the on-call vet’s number. Not a staffed overnight hospital.',
   'kimberley-vet-centre-kununurra': 'Call ahead to confirm after-hours availability. The clinic’s own website did not load. This wording comes from a directory mirror of its profile.',
+  'roseworthy-veterinary-hospital': 'Small-animal emergency care is open 24/7. The Large Animal Hospital, including its after-hours service, is closed from 5pm Wednesday 23 December 2026 to 9am Monday 4 January 2027. Always phone 08 8313 1999 before travelling. This is the only published 24-hour hospital outside Adelaide.',
+  'barossa-veterinary-service-nuriootpa': 'After hours and weekends, call and press 1 for a genuine emergency. A minimum call-out fee of $300 applies. The same number covers the Tanunda and Kapunda clinics. On call, not a staffed overnight hospital. The street number is published as both 31-33 and 29 Railway Terrace.',
+  'riverland-veterinary-practice-berri': 'The older About page says 24-hour emergency. This is on call, not a staffed overnight hospital.',
+  'murray-bridge-veterinary-clinic': 'A local emergency vet until 8pm, then referral to Adelaide hospitals. Not overnight cover.',
+  'gambier-vets-mount-gambier': 'On-call vet available 24 hours on the clinic number. Not a staffed overnight hospital.',
+  'south-east-vets-mount-gambier': 'Call before you come in. On call, not a staffed overnight hospital.',
+  'naracoorte-penola-veterinary-centres': 'On call for the Naracoorte and Penola clinics. Not a staffed overnight hospital.',
+  'millicent-kingston-veterinary-clinic': 'A vet is on call in Millicent and Kingston every night, weekend and public holiday. Not a staffed overnight hospital.',
+  'bordertown-veterinary-clinic': 'Evenings and weekends only at this clinic. From 10:30pm to 6am, callers are referred to the Naracoorte after-hours line. Not overnight cover in Bordertown.',
+  'lincoln-veterinary-centre-port-lincoln': 'Vets on call 24 hours. Call the clinic and the answering service refers you to the rostered vet. Extra charges apply. Emergencies only. Not a staffed overnight hospital.',
+  'vets-on-eyre-port-lincoln': 'On call 24 hours for emergencies only. Not a staffed overnight hospital.',
+  'kangaroo-island-veterinary-clinic': 'The only vet on Kangaroo Island. A vet and a nurse are on call. Phone first.',
+  'seaside-vet-surgery-wallaroo': 'After-hours emergencies use the clinic number. On call, not a staffed overnight hospital.',
+  'vet-2-you-port-vincent': 'On-call vet for emergencies only, including farm and in-home visits. Not a staffed overnight hospital.',
+  'whyalla-veterinary-clinic': 'After-hours emergencies on 0419 806 392 until 10pm, then VetChat or SASH. Not overnight cover. Port Pirie and Port Augusta have no verified after-hours vet. Whyalla is about 165 km by road from Port Pirie.',
 };
 
 export function escapeHtml(value) {
@@ -173,7 +188,24 @@ export function badgeHtml(c) {
 }
 
 export function publicNote(c) {
-  return PUBLIC_NOTES[c.id] || '';
+  const curated = PUBLIC_NOTES[c.id] || '';
+  const ahead = typeof c.call_ahead_note === 'string' ? c.call_ahead_note.trim() : '';
+  if (!ahead) return curated;
+  if (!curated) return ahead;
+  if (curated.includes(ahead)) return curated;
+  return `${curated} ${ahead}`;
+}
+
+/** The number a caller should use after hours, when it differs from the daytime clinic phone. */
+export function callNumber(clinic) {
+  return clinic?.after_hours_phone || clinic?.phone;
+}
+
+export function afterHoursPhoneHtml(clinic) {
+  if (!clinic?.after_hours_phone || clinic.after_hours_phone === clinic.phone) return '';
+  const afterHours = formatPhone(clinic.after_hours_phone);
+  const clinicPhone = formatPhone(clinic.phone);
+  return `<p class="notice">After hours, call <a href="tel:${escapeHtml(clinic.after_hours_phone)}">${escapeHtml(afterHours)}</a>. The clinic number is <a href="tel:${escapeHtml(clinic.phone)}">${escapeHtml(clinicPhone)}</a>.</p>`;
 }
 
 export function hoursHtml(c) {
