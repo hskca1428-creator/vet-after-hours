@@ -45,6 +45,9 @@ export function openingHoursFor(clinic) {
  * Australia/Darwin does not observe daylight saving. It stays on ACST (UTC+9:30) all year,
  * 90 minutes behind Melbourne during AEDT and 30 minutes behind during AEST. While Adelaide
  * is on daylight saving, Darwin is one hour behind Adelaide. In standard time both are UTC+9:30.
+ * Australia/Broken_Hill is the clock for Broken Hill in New South Wales. It matches Adelaide:
+ * UTC+9:30 in standard time and UTC+10:30 during daylight saving, 30 minutes behind Sydney
+ * and Melbourne in both seasons. Scheduled-open checks use this zone when a record sets it.
  */
 export function zonedDateTime(timeZone, date = new Date()) {
   if (!timeZone || typeof timeZone !== 'string') return null;
