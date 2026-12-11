@@ -292,7 +292,7 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  assert.equal(clinics.filter(c=>c.state==='VIC').length,42);
  assert.equal(clinics.filter(c=>c.state==='QLD').length,52);
  assert.equal(clinics.filter(c=>c.state==='WA').length,36);
- assert.equal(clinics.filter(c=>c.state==='SA').length,9);
+ assert.equal(clinics.filter(c=>c.state==='SA').length,24);
  assert.equal(clinics.filter(c=>c.state==='TAS').length,1);
  assert.equal(clinics.filter(c=>c.state==='ACT').length,5);
  assert.equal(clinics.filter(c=>c.state==='NT').length,3);
@@ -311,7 +311,9 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
   assert.equal(new Set(hits.map(s=>s.postcode)).size, 2, name);
   assert.equal(matchSuburbs(suburbs, name).filter(s=>s.state==='WA' && s.name===name).length, 2, name);
  }
- assert.equal(suburbs.filter(s=>s.state==='SA').length,561);
+ assert.equal(suburbs.filter(s=>s.state==='SA').length,1446);
+ const saKeys=suburbs.filter(s=>s.state==='SA').map(s=>`${s.name}|${s.postcode}`);
+ assert.equal(new Set(saKeys).size, saKeys.length);
  assert.equal(suburbs.filter(s=>s.state==='TAS').length,134);
  assert.equal(suburbs.filter(s=>s.state==='ACT').length,147);
  assert.equal(suburbs.filter(s=>s.state==='NT').length,92);
@@ -327,8 +329,12 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  for(const id of ['your-family-vet-horsham','shepparton-kialla-vets'])assert.equal(clinics.some(c=>c.id===id),false);
  assert.equal(JSON.stringify(clinics).includes('Eureka Veterinary'),false);
  assert.ok(suburbs.every(s=>s.lat<0&&s.lon>0&&/^\d{4}$/.test(s.postcode)&&(s.state==='VIC'||s.state==='NSW'||s.state==='QLD'||s.state==='WA'||s.state==='SA'||s.state==='TAS'||s.state==='ACT'||s.state==='NT')));
- assert.equal(clinics.some(c=>c.id==='roseworthy-veterinary-hospital'||c.id==='vet-in-the-hills-woodside'||c.id==='aldgate-veterinary-clinic-phone-service'), false);
- assert.equal(suburbs.some(s=>s.name==='Roseworthy'), false);
+ assert.equal(clinics.some(c=>c.id==='vet-in-the-hills-woodside'||c.id==='aldgate-veterinary-clinic-phone-service'), false);
+ assert.equal(clinics.some(c=>c.id==='roseworthy-veterinary-hospital'), true);
+ assert.equal(suburbs.filter(s=>s.name==='Roseworthy' && s.state==='SA' && s.postcode==='5371').length, 1);
+ assert.ok(suburbs.some(s=>s.name==='Port Pirie' && s.state==='SA' && s.postcode==='5540'));
+ assert.ok(suburbs.some(s=>s.name==='Port Augusta' && s.state==='SA' && s.postcode==='5700'));
+ assert.equal(clinics.some(c=>c.suburb==='Port Pirie' || c.suburb==='Port Augusta'), false);
  const staffordSuburb=suburbs.find(s=>s.name==='Stafford Heights'&&s.postcode==='4053');
  assert.deepEqual(clinics.find(c=>c.id==='pet-emergency-stafford').locality_coordinates,{lat:staffordSuburb.lat,lon:staffordSuburb.lon});
  for (const id of ['evh-wangara','aes-osborne-park','sash-perth','mandurah-emergency-vets','baldivis-emergency-vet','aec-midland']) {
@@ -599,6 +605,40 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  }
  assert.equal(clinics.filter(c=>c.state==='WA' && c.service_type==='hospital_24h' && c.source_checked_on==='2026-12-11').length, 0);
  assert.equal(clinics.some(c=>/equine|karratha|collie vet|exmouth veterinary/i.test(c.name)), false);
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Roseworthy' && s.state==='SA'))[0].id,'roseworthy-veterinary-hospital');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Nuriootpa' && s.state==='SA'))[0].id,'barossa-veterinary-service-nuriootpa');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Berri' && s.state==='SA' && s.postcode==='5343'))[0].id,'riverland-veterinary-practice-berri');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Murray Bridge' && s.state==='SA' && s.postcode==='5253'))[0].id,'murray-bridge-veterinary-clinic');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Mount Gambier' && s.state==='SA' && s.postcode==='5290'))[0].id,'gambier-vets-mount-gambier');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Naracoorte' && s.state==='SA'))[0].id,'naracoorte-penola-veterinary-centres');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Millicent' && s.state==='SA'))[0].id,'millicent-kingston-veterinary-clinic');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Bordertown' && s.state==='SA'))[0].id,'bordertown-veterinary-clinic');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Port Lincoln' && s.state==='SA' && s.postcode==='5606'))[0].id,'lincoln-veterinary-centre-port-lincoln');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Kingscote' && s.state==='SA'))[0].id,'kangaroo-island-veterinary-clinic');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Wallaroo' && s.state==='SA'))[0].id,'seaside-vet-surgery-wallaroo');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Port Vincent' && s.state==='SA'))[0].id,'vet-2-you-port-vincent');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Whyalla Stuart' && s.state==='SA'))[0].id,'whyalla-veterinary-clinic');
+ assert.ok(matchSuburbs(suburbs,'Port Pirie').some(s => s.name==='Port Pirie' && s.state==='SA'));
+ const regionalSa=clinics.filter(c => c.source_checked_on==='2026-12-11' && c.state==='SA');
+ assert.equal(regionalSa.length, 15);
+ for (const clinic of regionalSa) {
+  const suburb=suburbs.find(s=>s.name===clinic.suburb&&s.postcode===clinic.postcode&&s.state==='SA');
+  assert.deepEqual(clinic.locality_coordinates,{lat:suburb.lat,lon:suburb.lon}, clinic.id);
+  assert.equal(clinic.verification_status,'website_checked');
+  assert.equal(clinic.automated_open_now_enabled,false);
+  assert.equal(clinic.timezone,'Australia/Adelaide');
+  assert.equal(clinic.existing_clients_only,false);
+  if (clinic.service_type==='after_hours_on_call') assert.equal(clinic.directions_enabled, false, clinic.id);
+  if (clinic.service_type==='after_hours_limited' || clinic.service_type==='hospital_24h') assert.equal(clinic.directions_enabled, true, clinic.id);
+ }
+ assert.equal(clinics.find(c=>c.id==='naracoorte-penola-veterinary-centres').after_hours_phone,'0428834706');
+ assert.equal(clinics.find(c=>c.id==='vet-2-you-port-vincent').after_hours_phone,'0458730751');
+ assert.equal(clinics.find(c=>c.id==='whyalla-veterinary-clinic').after_hours_phone,'0419806392');
+ assert.equal(clinics.find(c=>c.id==='roseworthy-veterinary-hospital').service_type,'hospital_24h');
+ assert.match(clinics.find(c=>c.id==='riverland-veterinary-practice-berri').call_ahead_note, /VetTriage/);
+ assert.match(clinics.find(c=>c.id==='seaside-vet-surgery-wallaroo').call_ahead_note, /Christmas/);
+ assert.match(clinics.find(c=>c.id==='roseworthy-veterinary-hospital').notes, /Large Animal Hospital|LARGE ANIMAL/);
+ assert.equal(clinics.some(c=>/clare valley|redgum vet|port augusta veterinary/i.test(c.name)), false);
  assert.equal(rankClinics(clinics, matchSuburbs(suburbs,'4350')[0])[0].state,'QLD');
  assert.equal(suburbs.some(s=>s.name==='Alice Springs'), false);
  assert.equal(suburbs.some(s=>s.name==='Somerset' && s.state==='TAS'), false);
