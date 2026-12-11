@@ -290,7 +290,7 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  assert.deepEqual(clientsOnly,['blayney-veterinary-hospital','capital-veterinary-hospital-phillip','family-vet-centre-wodonga','moe-veterinary-centre','mount-barker-veterinary-clinic-emergency','summer-street-vet-clinic-orange','traralgon-veterinary-centre']);
  assert.equal(clinics.filter(c=>c.state==='NSW').length,60);
  assert.equal(clinics.filter(c=>c.state==='VIC').length,42);
- assert.equal(clinics.filter(c=>c.state==='QLD').length,16);
+ assert.equal(clinics.filter(c=>c.state==='QLD').length,52);
  assert.equal(clinics.filter(c=>c.state==='WA').length,12);
  assert.equal(clinics.filter(c=>c.state==='SA').length,9);
  assert.equal(clinics.filter(c=>c.state==='TAS').length,1);
@@ -299,7 +299,9 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  assert.equal(clinics.some(c=>c.id==='arh-baulkham-hills'),false);
  for(const id of ['veca-norwest','veca-campbelltown']) assert.match(clinics.find(c=>c.id===id).notes,/1 December 2026/);
  assert.equal(suburbs.filter(s=>s.state==='VIC').length,2933);
- assert.equal(suburbs.filter(s=>s.state==='QLD').length,1006);
+ assert.equal(suburbs.filter(s=>s.state==='QLD').length,2606);
+ const qldKeys=suburbs.filter(s=>s.state==='QLD').map(s=>`${s.name}|${s.postcode}`);
+ assert.equal(new Set(qldKeys).size, qldKeys.length);
  assert.equal(suburbs.filter(s=>s.state==='WA').length,450);
  assert.equal(suburbs.filter(s=>s.state==='SA').length,561);
  assert.equal(suburbs.filter(s=>s.state==='TAS').length,134);
@@ -529,6 +531,35 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
   assert.equal(clinic.verification_status,'website_checked');
   assert.equal(clinic.automated_open_now_enabled,false);
  }
+ assert.equal(clinics.some(c=>c.id==='hervey-bay-combined-after-hours-roster'), false);
+ const charters=clinics.find(c=>c.id==='charters-towers-combined-after-hours-service');
+ assert.equal(charters.service_type,'after_hours_rotating');
+ assert.equal(charters.directions_enabled,false);
+ assert.equal(charters.timezone,'Australia/Brisbane');
+ assert.equal(charters.automated_open_now_enabled,false);
+ assert.match(charters.hours_lines.join(' '), /07 4754 7400/);
+ assert.match(charters.hours_lines.join(' '), /07 4787 4949/);
+ assert.equal(clinics.find(c=>c.id==='jcu-vet-townsville').species_confirmed.join(','), 'dogs,cats');
+ assert.equal(clinics.find(c=>c.id==='emergency-vets-247-cairns').species_confirmed.join(','), 'dogs,cats,exotics');
+ assert.equal(clinics.find(c=>c.id==='uq-vets-gatton').species_confirmed.join(','), 'dogs,cats,small pets,wildlife');
+ assert.equal(clinics.find(c=>c.id==='bundaberg-emergency-animal-hospital').service_type,'after_hours');
+ assert.equal(clinics.find(c=>c.id==='redvets-toowoomba').service_type,'hospital_24h');
+ for (const clinic of clinics.filter(c => c.source_checked_on==='2026-12-11' && c.state==='QLD')) {
+  const suburb=suburbs.find(s=>s.name===clinic.suburb&&s.postcode===clinic.postcode&&s.state==='QLD');
+  assert.deepEqual(clinic.locality_coordinates,{lat:suburb.lat,lon:suburb.lon}, clinic.id);
+  assert.equal(clinic.verification_status,'website_checked');
+  assert.equal(clinic.automated_open_now_enabled,false);
+  assert.equal(clinic.timezone,'Australia/Brisbane');
+  if (clinic.service_type==='after_hours_on_call' || clinic.service_type==='after_hours_rotating') assert.equal(clinic.directions_enabled, false, clinic.id);
+ }
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='East Toowoomba' && s.state==='QLD'))[0].id,'redvets-toowoomba');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Gatton' && s.state==='QLD' && s.postcode==='4343'))[0].id,'uq-vets-gatton');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Currajong' && s.state==='QLD'))[0].id,'nq-care-townsville');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Manunda' && s.state==='QLD'))[0].id,'emergency-vets-247-cairns');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Charters Towers City' && s.state==='QLD'))[0].id,'charters-towers-combined-after-hours-service');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Longreach' && s.state==='QLD'))[0].id,'longreach-veterinary-service');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Kilcoy' && s.state==='QLD'))[0].id,'kilcoy-vet-practice');
+ assert.equal(rankClinics(clinics, matchSuburbs(suburbs,'4350')[0])[0].state,'QLD');
  assert.equal(suburbs.some(s=>s.name==='Alice Springs'), false);
  assert.equal(suburbs.some(s=>s.name==='Somerset' && s.state==='TAS'), false);
  assert.match(roster.hours_lines.join(' '), /Parap Veterinary Hospital/);
