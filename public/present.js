@@ -117,6 +117,20 @@ const PUBLIC_NOTES = {
   'seaside-vet-surgery-wallaroo': 'After-hours emergencies use the clinic number. On call, not a staffed overnight hospital.',
   'vet-2-you-port-vincent': 'On-call vet for emergencies only, including farm and in-home visits. Not a staffed overnight hospital.',
   'whyalla-veterinary-clinic': 'After-hours emergencies on 0419 806 392 until 10pm, then VetChat or SASH. Not overnight cover. Port Pirie and Port Augusta have no verified after-hours vet. Whyalla is about 165 km by road from Port Pirie.',
+  'animal-emergency-hospital-launceston': 'Open Friday 5pm to Monday 8am, and on public holidays from 5pm the evening before until 8am the day after. Not open Monday to Thursday nights. Not a 24-hour hospital.',
+  'animal-medical-centre-launceston': 'Existing clients only. On call, not a staffed 24-hour hospital. The street number is not published: the clinic site gives Charles Street only.',
+  'mowbray-veterinary-clinic': 'Weeknights start with a triage service, then an on-call vet. Not a walk-in, and not a 24-hour hospital. Weekends and public holidays are referred to Animal Emergency Hospital Launceston.',
+  'longford-northern-midlands-veterinary-services': 'On call, not a staffed 24-hour hospital. Call ahead to confirm small-animal availability and whether non-clients are seen.',
+  'meander-valley-veterinary-service-deloraine': 'The page says a 24-hour emergency service is available and does not give an after-hours number. On call, not a staffed 24-hour hospital. Call ahead before travelling.',
+  'wynyard-veterinary-clinic': 'On call for existing clients only. Not a staffed 24-hour hospital.',
+  'town-and-country-veterinary-service-somerset': 'After hours by arrangement for existing clients only. Call ahead before travelling. On call, not a staffed 24-hour hospital.',
+  'ulverstone-veterinary-clinic': 'After-hours emergencies on 0418 141 525. On call, not a staffed 24-hour hospital.',
+  'forth-valley-vet-clinic-turners-beach': 'After hours, the clinic number is directed to an after-hours service. On call, not a staffed 24-hour hospital. Call to confirm before travelling.',
+  'smithton-veterinary-service': '24/7 tele-triage and on call. Not a staffed 24-hour hospital.',
+  'alice-veterinary-centre': 'A 24-hour emergency line. The page does not say a vet is on site overnight. On call, not a staffed 24-hour hospital.',
+  'katherine-veterinary-clinic': 'A 24-hour emergency line. The page does not say a vet is on site overnight. On call, not a staffed 24-hour hospital.',
+  'katherine-vet-care-centre': 'After-hours emergencies on 0427 395 322. On call, not a staffed 24-hour hospital.',
+  'barkly-veterinary-practice-tennant-creek': 'Call ahead to confirm after-hours availability. The 24/7 wording is from the practice’s Facebook page, and no clinic website was found. On call, not a staffed 24-hour hospital.',
 };
 
 export function escapeHtml(value) {

@@ -287,15 +287,15 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  const timezones={VIC:'Australia/Melbourne',NSW:'Australia/Sydney',QLD:'Australia/Brisbane',WA:'Australia/Perth',SA:'Australia/Adelaide',TAS:'Australia/Hobart',ACT:'Australia/Sydney',NT:'Australia/Darwin'};
  for(const c of clinics){assert.match(c.phone,/^(0\d{9}|1300\d{6}|1800\d{6})$/);assert.equal(c.accepting_patients_now,null);assert.equal(c.automated_open_now_enabled,false);assert.equal(typeof c.existing_clients_only,'boolean');assert.ok(c.region);assert.equal(c.coordinate_precision,'suburb_centroid');assert.equal(typeof c.locality_coordinates.lat,'number');assert.ok(timezones[c.state]);assert.equal(c.timezone,c.id==='rspca-broken-hill-veterinary-hospital'?'Australia/Broken_Hill':timezones[c.state]);}
  const clientsOnly=clinics.filter(c=>c.existing_clients_only).map(c=>c.id).sort();
- assert.deepEqual(clientsOnly,['blair-street-vet-hospital-bunbury','blayney-veterinary-hospital','capital-veterinary-hospital-phillip','family-vet-centre-wodonga','moe-veterinary-centre','mount-barker-veterinary-clinic-emergency','summer-street-vet-clinic-orange','traralgon-veterinary-centre','treendale-pet-medical']);
+ assert.deepEqual(clientsOnly,['animal-medical-centre-launceston','blair-street-vet-hospital-bunbury','blayney-veterinary-hospital','capital-veterinary-hospital-phillip','family-vet-centre-wodonga','moe-veterinary-centre','mount-barker-veterinary-clinic-emergency','summer-street-vet-clinic-orange','town-and-country-veterinary-service-somerset','traralgon-veterinary-centre','treendale-pet-medical','wynyard-veterinary-clinic']);
  assert.equal(clinics.filter(c=>c.state==='NSW').length,60);
  assert.equal(clinics.filter(c=>c.state==='VIC').length,42);
  assert.equal(clinics.filter(c=>c.state==='QLD').length,52);
  assert.equal(clinics.filter(c=>c.state==='WA').length,36);
  assert.equal(clinics.filter(c=>c.state==='SA').length,24);
- assert.equal(clinics.filter(c=>c.state==='TAS').length,1);
+ assert.equal(clinics.filter(c=>c.state==='TAS').length,11);
  assert.equal(clinics.filter(c=>c.state==='ACT').length,5);
- assert.equal(clinics.filter(c=>c.state==='NT').length,3);
+ assert.equal(clinics.filter(c=>c.state==='NT').length,7);
  assert.equal(clinics.some(c=>c.id==='arh-baulkham-hills'),false);
  for(const id of ['veca-norwest','veca-campbelltown']) assert.match(clinics.find(c=>c.id===id).notes,/1 December 2026/);
  assert.equal(suburbs.filter(s=>s.state==='VIC').length,2933);
@@ -314,9 +314,9 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  assert.equal(suburbs.filter(s=>s.state==='SA').length,1446);
  const saKeys=suburbs.filter(s=>s.state==='SA').map(s=>`${s.name}|${s.postcode}`);
  assert.equal(new Set(saKeys).size, saKeys.length);
- assert.equal(suburbs.filter(s=>s.state==='TAS').length,134);
+ assert.equal(suburbs.filter(s=>s.state==='TAS').length,519);
  assert.equal(suburbs.filter(s=>s.state==='ACT').length,147);
- assert.equal(suburbs.filter(s=>s.state==='NT').length,92);
+ assert.equal(suburbs.filter(s=>s.state==='NT').length,167);
  assert.equal(suburbs.filter(s=>s.state==='NSW').length,3625);
  const nswKeys=suburbs.filter(s=>s.state==='NSW').map(s=>`${s.name}|${s.postcode}`);
  assert.equal(new Set(nswKeys).size, nswKeys.length);
@@ -518,10 +518,13 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
   assert.equal(clinic.automated_open_now_enabled,false);
  }
  assert.equal(clinics.find(c=>c.id==='capital-veterinary-hospital-phillip').existing_clients_only,true);
- for (const id of ['animal-emergency-hospital-launceston','animal-medical-centre-launceston','town-and-country-veterinary-somerset','alice-veterinary-centre','parap-veterinary-hospital','palmerston-veterinary-hospital','all-pets-veterinary-hospital-rapid-creek','darwin-vet-hospital-wanguri','darwin-my-vet-service-wulagi','university-avenue-veterinary-hospital-durack','litchfield-veterinary-hospital-coolalinga','girraween-veterinary-hospital-howard-springs','humpty-doo-vet-hospital']) {
+ for (const id of ['town-and-country-veterinary-somerset','zvet','wronski-veterinary-clinic','parap-veterinary-hospital','palmerston-veterinary-hospital','all-pets-veterinary-hospital-rapid-creek','darwin-vet-hospital-wanguri','darwin-my-vet-service-wulagi','university-avenue-veterinary-hospital-durack','litchfield-veterinary-hospital-coolalinga','girraween-veterinary-hospital-howard-springs','humpty-doo-vet-hospital']) {
   assert.equal(clinics.some(c=>c.id===id), false, id);
  }
- assert.equal(suburbs.some(s=>s.name==='Launceston'), false);
+ assert.equal(clinics.some(c=>c.id==='animal-emergency-hospital-launceston'), true);
+ assert.equal(clinics.some(c=>c.id==='animal-medical-centre-launceston'), true);
+ assert.equal(clinics.some(c=>c.id==='alice-veterinary-centre'), true);
+ assert.equal(suburbs.some(s=>s.name==='Launceston' && s.state==='TAS'), true);
  assert.equal(clinics.some(c=>c.id==='csu-veterinary-clinical-centre-wagga'), false);
  assert.equal(clinics.some(c=>c.id==='family-vet-centre-albury'), false);
  const coffsRoster=clinics.find(c=>c.id==='coffs-district-combined-emergency-service');
@@ -640,8 +643,43 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  assert.match(clinics.find(c=>c.id==='roseworthy-veterinary-hospital').notes, /Large Animal Hospital|LARGE ANIMAL/);
  assert.equal(clinics.some(c=>/clare valley|redgum vet|port augusta veterinary/i.test(c.name)), false);
  assert.equal(rankClinics(clinics, matchSuburbs(suburbs,'4350')[0])[0].state,'QLD');
- assert.equal(suburbs.some(s=>s.name==='Alice Springs'), false);
- assert.equal(suburbs.some(s=>s.name==='Somerset' && s.state==='TAS'), false);
+ assert.equal(suburbs.some(s=>s.name==='Alice Springs' && s.state==='NT'), true);
+ assert.equal(suburbs.some(s=>s.name==='Somerset' && s.state==='TAS'), true);
+ for (const name of ['Queenstown','Huonville','St Helens','Currie','Whitemark','Scottsdale']) {
+  assert.equal(suburbs.some(s=>s.name===name && s.state==='TAS'), true, name);
+ }
+ for (const name of ['Nhulunbuy','Jabiru','Kakadu','Yulara','Batchelor']) {
+  assert.equal(suburbs.some(s=>s.name===name && s.state==='NT'), true, name);
+ }
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Launceston' && s.state==='TAS' && s.postcode==='7250'))[0].id,'animal-medical-centre-launceston');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Kings Meadows' && s.state==='TAS'))[0].id,'animal-emergency-hospital-launceston');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Ulverstone' && s.state==='TAS'))[0].id,'ulverstone-veterinary-clinic');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Alice Springs' && s.state==='NT' && s.postcode==='0870'))[0].id,'alice-veterinary-centre');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Katherine' && s.state==='NT' && s.postcode==='0850'))[0].state,'NT');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Tennant Creek' && s.state==='NT'))[0].id,'barkly-veterinary-practice-tennant-creek');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Hobart' && s.state==='TAS'))[0].id,'animal-emergency-service-hobart');
+ assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Darwin' && s.state==='NT' && s.postcode==='0800'))[0].id,'greater-darwin-after-hours-roster');
+ const regionalTasNt = clinics.filter(c => c.source_checked_on==='2026-12-11' && (c.state==='TAS' || c.state==='NT'));
+ assert.equal(regionalTasNt.length, 14);
+ for (const clinic of regionalTasNt) {
+  const suburb=suburbs.find(s=>s.name===clinic.suburb&&s.postcode===clinic.postcode&&s.state===clinic.state);
+  assert.deepEqual(clinic.locality_coordinates,{lat:suburb.lat,lon:suburb.lon}, clinic.id);
+  assert.equal(clinic.verification_status,'website_checked');
+  assert.equal(clinic.automated_open_now_enabled,false);
+  assert.equal(clinic.timezone, clinic.state==='TAS' ? 'Australia/Hobart' : 'Australia/Darwin');
+  assert.equal(clinic.service_type==='hospital_24h', false, clinic.id);
+  if (clinic.service_type==='after_hours_on_call') assert.equal(clinic.directions_enabled, false, clinic.id);
+  if (clinic.service_type==='after_hours') assert.equal(clinic.directions_enabled, true, clinic.id);
+ }
+ assert.equal(clinics.find(c=>c.id==='animal-medical-centre-launceston').address, 'Charles Street');
+ assert.equal(JSON.stringify(clinics.find(c=>c.id==='animal-medical-centre-launceston')).includes('266'), false);
+ assert.equal(clinics.find(c=>c.id==='ulverstone-veterinary-clinic').after_hours_phone, '0418141525');
+ assert.equal(clinics.find(c=>c.id==='katherine-vet-care-centre').after_hours_phone, '0427395322');
+ for (const id of ['town-and-country-veterinary-service-somerset','barkly-veterinary-practice-tennant-creek','meander-valley-veterinary-service-deloraine','longford-northern-midlands-veterinary-services']) {
+  assert.match(clinics.find(c=>c.id===id).call_ahead_note, /Call ahead/);
+ }
+ assert.equal(clinics.filter(c=>c.state==='TAS' && c.service_type==='hospital_24h').length, 0);
+ assert.equal(clinics.filter(c=>c.state==='NT' && c.service_type==='hospital_24h').length, 0);
  assert.match(roster.hours_lines.join(' '), /Parap Veterinary Hospital/);
  assert.match(roster.hours_lines.join(' '), /Humpty Doo Vet Hospital/);
  assert.match(roster.notes, /Girraween/);
