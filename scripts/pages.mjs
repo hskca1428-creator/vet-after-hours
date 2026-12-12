@@ -32,8 +32,8 @@ export const AREA_REDIRECTS = [
   {source: '/nt', destination: '/states/nt'},
 ];
 
-const HOME_TITLE = 'Vet After Hours — Find an after-hours vet in Victoria, New South Wales, Queensland, Western Australia, South Australia, Greater Hobart, Canberra and Greater Darwin';
-const HOME_DESCRIPTION = 'Find after-hours veterinary services in Victoria, New South Wales (Greater Sydney and regional NSW), Queensland (South East Queensland and regional Queensland), Western Australia (Greater Perth and regional WA), South Australia (Greater Adelaide and regional SA), Greater Hobart, Canberra (including Queanbeyan) and Greater Darwin. Search your suburb, check published details and call a clinic. Free to use. Not every town is covered.';
+const HOME_TITLE = 'Vet After Hours — Find an after-hours vet in Victoria, New South Wales, Queensland, Western Australia, South Australia, Tasmania, Canberra and the Northern Territory';
+const HOME_DESCRIPTION = 'Find after-hours veterinary services in Victoria, New South Wales (Greater Sydney and regional NSW), Queensland (South East Queensland and regional Queensland), Western Australia (Greater Perth and regional WA), South Australia (Greater Adelaide and regional SA), Tasmania (Greater Hobart and regional Tasmania), Canberra (including Queanbeyan) and the Northern Territory (Greater Darwin and regional NT). Search your suburb, check published details and call a clinic. Free to use. Not every town is covered.';
 const CALLOUT = '<div class="callout"><span class="info-icon" aria-hidden="true">i</span><p><strong>Please call before travelling.</strong> Published hours don’t guarantee a clinic can accept your pet. Confirm availability and the treatment location directly.</p></div>';
 const STATE_NAME = {VIC: 'Victoria', NSW: 'New South Wales', QLD: 'Queensland', WA: 'Western Australia', SA: 'South Australia', TAS: 'Tasmania', ACT: 'Australian Capital Territory', NT: 'Northern Territory'};
 
@@ -177,10 +177,30 @@ const SA_REGIONAL_REGIONS = [
   'Whyalla & Upper Spencer Gulf',
 ];
 
-/** Region strings from the Greater Hobart, Canberra and Greater Darwin clinic records. Slugs come from these names. */
+/** Region strings from the Greater Hobart clinic records. Slugs come from these names. */
 const TAS_REGIONS = ['Greater Hobart'];
+
+/** Region strings from the regional Tasmania clinic records, outside Greater Hobart. Slugs come from these names. */
+const TAS_REGIONAL_REGIONS = [
+  'Launceston & Tamar',
+  'Longford & Northern Midlands',
+  'Deloraine & Meander Valley',
+  'Burnie, Wynyard & Somerset',
+  'Ulverstone & Central Coast',
+  'Smithton & Circular Head',
+];
+
 const ACT_REGIONS = ['Canberra North & East', 'Canberra South & Woden'];
+
+/** Region strings from the Greater Darwin clinic records, in browse order. Slugs come from these names. */
 const NT_REGIONS = ['Darwin & Northern Suburbs', 'Palmerston', 'Litchfield & Howard Springs'];
+
+/** Region strings from the regional Northern Territory clinic records, outside Greater Darwin. Slugs come from these names. */
+const NT_REGIONAL_REGIONS = [
+  'Alice Springs & Central Australia',
+  'Katherine & Big Rivers',
+  'Tennant Creek & Barkly',
+];
 
 const STATES = [
   {id: 'vic', code: 'VIC', path: '/states/vic', file: 'states/vic.html', nav: 'Victoria', title: 'After-hours vets in Victoria — Vet After Hours', h1: 'After-hours vets in Victoria', intro: vicStateIntro},
@@ -188,9 +208,9 @@ const STATES = [
   {id: 'qld', code: 'QLD', path: '/states/qld', file: 'states/qld.html', nav: 'Queensland', title: 'After-hours vets in Queensland — Vet After Hours', h1: 'After-hours vets in Queensland', intro: qldStateIntro},
   {id: 'wa', code: 'WA', path: '/states/wa', file: 'states/wa.html', nav: 'Western Australia', title: 'After-hours vets in Western Australia — Vet After Hours', h1: 'After-hours vets in Western Australia', intro: waStateIntro},
   {id: 'sa', code: 'SA', path: '/states/sa', file: 'states/sa.html', nav: 'South Australia', title: 'After-hours vets in South Australia — Vet After Hours', h1: 'After-hours vets in South Australia', intro: saStateIntro},
-  {id: 'tas', code: 'TAS', path: '/states/tas', file: 'states/tas.html', nav: 'Greater Hobart, TAS', title: 'After-hours vets in Greater Hobart, TAS — Vet After Hours', h1: 'After-hours vets in Greater Hobart, TAS', intro: tasStateIntro},
+  {id: 'tas', code: 'TAS', path: '/states/tas', file: 'states/tas.html', nav: 'Tasmania', title: 'After-hours vets in Tasmania — Vet After Hours', h1: 'After-hours vets in Tasmania', intro: tasStateIntro},
   {id: 'act', code: 'ACT', path: '/states/act', file: 'states/act.html', nav: 'Canberra, ACT', title: 'After-hours vets in Canberra, ACT — Vet After Hours', h1: 'After-hours vets in Canberra, ACT', intro: actStateIntro},
-  {id: 'nt', code: 'NT', path: '/states/nt', file: 'states/nt.html', nav: 'Greater Darwin, NT', title: 'After-hours vets in Greater Darwin, NT — Vet After Hours', h1: 'After-hours vets in Greater Darwin, NT', intro: ntStateIntro},
+  {id: 'nt', code: 'NT', path: '/states/nt', file: 'states/nt.html', nav: 'Northern Territory', title: 'After-hours vets in the Northern Territory — Vet After Hours', h1: 'After-hours vets in the Northern Territory', intro: ntStateIntro},
 ];
 
 const TWENTY_FOUR = {
@@ -252,7 +272,10 @@ function saAreaDefinitions() {
 }
 
 function tasAreaDefinitions() {
-  return regionAreaDefinitions(TAS_REGIONS, 'TAS', tasIntro);
+  return [
+    ...regionAreaDefinitions(TAS_REGIONS, 'TAS', tasIntro),
+    ...regionAreaDefinitions(TAS_REGIONAL_REGIONS, 'TAS', tasRegionalIntro),
+  ];
 }
 
 function actAreaDefinitions() {
@@ -260,7 +283,10 @@ function actAreaDefinitions() {
 }
 
 function ntAreaDefinitions() {
-  return regionAreaDefinitions(NT_REGIONS, 'NT', ntIntro);
+  return [
+    ...regionAreaDefinitions(NT_REGIONS, 'NT', ntIntro),
+    ...regionAreaDefinitions(NT_REGIONAL_REGIONS, 'NT', ntRegionalIntro),
+  ];
 }
 
 function allAreaDefs() {
@@ -617,7 +643,36 @@ function tasIntro(list) {
     bits.push(`${escapeHtml(hobart.name)} publishes after-hours cover from 4pm to 7am Monday to Friday, and 24 hours on Saturday and Sunday. It is temporarily closed to the public from 7am to 4pm Monday to Friday, so it is not listed as a 24-hour hospital.`);
     bits.push('Public-holiday hours are not stated. This is the only after-hours clinic listed in Greater Hobart.');
   }
-  bits.push('Call before travelling. This is not every clinic in the area. Launceston and the rest of Tasmania are not listed.');
+  bits.push('Call before travelling. This is not every clinic in Greater Hobart. Launceston and the other regional Tasmania listings are on the other Tasmania area pages. The Huon Valley, the Tasman Peninsula and the east coast have no local after-hours vet. Clinics there refer people to this hospital, or they publish no after-hours number.');
+  return `${lead}<p>${bits.join(' ')}</p>`;
+}
+
+function tasRegionalIntro(list) {
+  const places = escapeHtml(joinAnd([...new Set(list.map(c => c.suburb))]));
+  const names = escapeHtml(joinAnd(list.map(c => `${c.name} in ${c.suburb}`)));
+  const lead = `<p>Regional Tasmania listings for this area: ${names}. ${list.length === 1 ? 'The suburb on this page is' : 'Suburbs on this page are'} ${places}.</p>`;
+  const bits = [];
+  bits.push(`${escapeHtml(joinAnd(list.map(c => c.name)))} ${list.length === 1 ? 'is listed' : 'are listed'} from published after-hours or on-call hours, not as a 24-hour hospital. On call means a vet answers a phone. It does not mean a vet is awake on site. There is no staffed 24-hour hospital in regional Tasmania.`);
+  const hospital = list.find(c => c.id === 'animal-emergency-hospital-launceston');
+  if (hospital) bits.push(`${escapeHtml(hospital.name)} is open from 5pm Friday until 8am Monday, and on public holidays from 5pm the evening before until 8am the day after. It is not open Monday to Thursday nights. It is not a 24-hour hospital. Call ahead, as the hospital asks.`);
+  const medical = list.find(c => c.id === 'animal-medical-centre-launceston');
+  if (medical) bits.push(`${escapeHtml(medical.name)} is on call for its own clients only. Monday to Thursday nights go through VetChat first. The street number is not published: the clinic site gives Charles Street only.`);
+  const mowbray = list.find(c => c.id === 'mowbray-veterinary-clinic');
+  if (mowbray) bits.push(`${escapeHtml(mowbray.name)} covers Monday to Thursday nights, starting with a triage service and then an on-call vet. It is not a walk-in. From Friday evening to Monday morning it refers callers to Animal Emergency Hospital Launceston.`);
+  if (hospital || medical || mowbray) bits.push('Monday to Thursday nights in Launceston are not covered by the emergency hospital. Non-clients depend on Mowbray Veterinary Clinic or VetChat. Launceston Veterinary Clinic stopped out-of-hours care in February 2024. For non-clients, the overnight fallback is Animal Emergency Service Hobart, about 200 km away.');
+  const longford = list.find(c => c.id === 'longford-northern-midlands-veterinary-services');
+  if (longford) bits.push(`${escapeHtml(longford.name)} says it offers an emergency after-hours service and gives no further hours. Call ahead to confirm small-animal availability and whether non-clients are seen. The footer shows 24 Marlborough Street and the contact block shows 361 Cressy Road.`);
+  const meander = list.find(c => c.id === 'meander-valley-veterinary-service-deloraine');
+  if (meander) bits.push(`${escapeHtml(meander.name)} says a 24-hour emergency service is available and does not say which number to call after hours. Call the Deloraine number before travelling. Westbury is the same practice.`);
+  const burnie = list.some(c => c.region === 'Burnie, Wynyard & Somerset');
+  if (burnie) bits.push('Burnie and Devonport have no open after-hours vet. Wynyard Veterinary Clinic and Town &amp; Country Veterinary Service in Somerset are for existing clients only. Open after-hours care is at Ulverstone Veterinary Clinic and at Forth Valley Vet Clinic in Turners Beach.');
+  const ulverstone = list.find(c => c.id === 'ulverstone-veterinary-clinic');
+  if (ulverstone) bits.push('Ulverstone Veterinary Clinic publishes an after-hours emergency line, 0418 141 525. Forth Valley Vet Clinic in Turners Beach directs after-hours calls from its clinic number. These are the open options for Devonport. Both are on call, not staffed overnight hospitals.');
+  const smithton = list.find(c => c.id === 'smithton-veterinary-service');
+  if (smithton) bits.push(`${escapeHtml(smithton.name)} is a 24/7 tele-triage and on-call service, and the only cover listed for Circular Head. It is not a staffed 24-hour hospital.`);
+  const clients = list.filter(c => c.existing_clients_only);
+  if (clients.length) bits.push(`${escapeHtml(joinAnd(clients.map(c => c.name)))} ${clients.length === 1 ? 'is' : 'are'} for existing clients.`);
+  bits.push('Call before travelling. This is not every clinic in the area, and it is not every Tasmanian town. The east coast, the Huon Valley, the West Coast, and King Island and Flinders Island have no verified after-hours vet. Those localities stay in the suburb search. Greater Hobart listings are on the other Tasmania area page.');
   return `${lead}<p>${bits.join(' ')}</p>`;
 }
 
@@ -668,57 +723,76 @@ function ntIntro(list) {
     bits.push(`${escapeHtml(howard.name)} is its own on-call service. It is not on the shared roster. After hours, call 0428 810 596. The page says you are seen at the Howard Springs clinic you are accustomed to visiting. It does not say the service is limited to existing clients.`);
     bits.push('Girraween Veterinary Hospital is named on the shared roster, not as a separate pin. The roster is on the <a href="/areas/darwin-and-northern-suburbs">Darwin &amp; Northern Suburbs</a> page.');
   }
-  bits.push('Call before travelling. This is not every clinic in the area. Alice Springs and the rest of the Northern Territory are not listed.');
+  bits.push('Call before travelling. This is not every clinic in Greater Darwin. Alice Springs, Katherine and Tennant Creek are on the other Northern Territory area pages. Nhulunbuy, Jabiru and Kakadu have no verified after-hours vet. The nearest listed cover for those places is in this region, and the distance is long.');
+  return `${lead}<p>${bits.join(' ')}</p>`;
+}
+
+function ntRegionalIntro(list) {
+  const places = escapeHtml(joinAnd([...new Set(list.map(c => c.suburb))]));
+  const names = escapeHtml(joinAnd(list.map(c => `${c.name} in ${c.suburb}`)));
+  const lead = `<p>Regional Northern Territory listings for this area: ${names}. ${list.length === 1 ? 'The suburb on this page is' : 'Suburbs on this page are'} ${places}.</p>`;
+  const bits = [];
+  bits.push(`${escapeHtml(joinAnd(list.map(c => c.name)))} ${list.length === 1 ? 'is listed' : 'are listed'} from published after-hours or on-call hours, not as a 24-hour hospital. On call means a vet answers a phone. It does not mean a vet is awake on site. There is no staffed 24-hour hospital in the regional Northern Territory, and distances between towns are long.`);
+  const alice = list.find(c => c.id === 'alice-veterinary-centre');
+  if (alice) bits.push(`${escapeHtml(alice.name)} publishes a 24-hour emergency line on the clinic number. The page does not say a vet is on site overnight, so it is on call. Yulara is about 450 km from Alice Springs and has no after-hours vet.`);
+  const katherine = list.filter(c => c.region === 'Katherine & Big Rivers');
+  if (katherine.length) bits.push('Katherine has two independent on-call services. They do not share a roster. Katherine Veterinary Clinic is the Northern Territory Veterinary Services line. Katherine Vet Care Centre publishes its own after-hours mobile, 0427 395 322. Nhulunbuy and the Gove Peninsula have no resident vet. Katherine is about 650 km away by road.');
+  const barkly = list.find(c => c.id === 'barkly-veterinary-practice-tennant-creek');
+  if (barkly) bits.push(`${escapeHtml(barkly.name)} is the only vet found in Tennant Creek. Call ahead to confirm after-hours availability. No clinic website was found. The 24/7 wording is the practice’s Facebook description, and the phone number is from directory listings. It is on call, not a staffed 24-hour hospital.`);
+  bits.push('Call before travelling. This is not every clinic in the area, and it is not every Northern Territory town. Greater Darwin listings are on the other Northern Territory area pages.');
   return `${lead}<p>${bits.join(' ')}</p>`;
 }
 
 function vicStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  return `<p>This page lists ${list.length} Victorian services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Regional towns are included where a clinic website describes an after-hours, on-call or 24-hour service. Not every Victorian town is covered. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+  return `<p>This page lists ${list.length} Victorian services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Regional towns are included where a clinic website describes an after-hours, on-call or 24-hour service. Not every Victorian town is covered. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart and regional Tasmania are on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin and the regional Northern Territory are on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function nswStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
   const metro = areas.filter(area => NSW_REGIONS.includes(area.region)).length;
   const regional = areas.filter(area => NSW_REGIONAL_REGIONS.includes(area.region)).length;
-  return `<p>This page lists ${list.length} New South Wales services in the directory, covering Greater Sydney and regional NSW, grouped into ${areas.length} areas: ${links}.</p><p>Greater Sydney, including the Central Coast and Blue Mountains, is ${metro} of those areas. Regional New South Wales is the other ${regional}, where a clinic website describes an after-hours, on-call, rotating or 24-hour service. It is not every New South Wales town, and it is not every Sydney suburb. Two regional hospitals publish round-the-clock care: Animal Referral &amp; Emergency Centre (AREC) Newcastle and Lake Road Veterinary Hospital in Wagga Wagga. Coffs Harbour and Port Macquarie each have one shared rotating roster, not a pin for each clinic. Albury is covered by the Family Vet Centre listing on the <a href="/areas/hume">Hume &amp; North East</a> page in Victoria, not as a separate New South Wales record. Queanbeyan and nearby NSW localities are included in the Canberra suburb search, on the Australian Capital Territory page, because no Queanbeyan after-hours clinic is listed. Victoria is on the <a href="/states/vic">Victoria</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+  return `<p>This page lists ${list.length} New South Wales services in the directory, covering Greater Sydney and regional NSW, grouped into ${areas.length} areas: ${links}.</p><p>Greater Sydney, including the Central Coast and Blue Mountains, is ${metro} of those areas. Regional New South Wales is the other ${regional}, where a clinic website describes an after-hours, on-call, rotating or 24-hour service. It is not every New South Wales town, and it is not every Sydney suburb. Two regional hospitals publish round-the-clock care: Animal Referral &amp; Emergency Centre (AREC) Newcastle and Lake Road Veterinary Hospital in Wagga Wagga. Coffs Harbour and Port Macquarie each have one shared rotating roster, not a pin for each clinic. Albury is covered by the Family Vet Centre listing on the <a href="/areas/hume">Hume &amp; North East</a> page in Victoria, not as a separate New South Wales record. Queanbeyan and nearby NSW localities are included in the Canberra suburb search, on the Australian Capital Territory page, because no Queanbeyan after-hours clinic is listed. Victoria is on the <a href="/states/vic">Victoria</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart and regional Tasmania are on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin and the regional Northern Territory are on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function qldStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
   const metro = areas.filter(area => QLD_REGIONS.includes(area.region)).length;
   const regional = areas.filter(area => QLD_REGIONAL_REGIONS.includes(area.region)).length;
-  return `<p>This page lists ${list.length} Queensland services in the directory, covering South East Queensland and regional Queensland, grouped into ${areas.length} areas: ${links}.</p><p>South East Queensland, including Brisbane, the Gold Coast and the Sunshine Coast, is ${metro} of those areas. Regional Queensland is the other ${regional}, where a clinic website describes an after-hours, on-call, rotating or 24-hour service. It is not every Queensland town, and it is not every Brisbane, Gold Coast or Sunshine Coast suburb. Four regional hospitals publish round-the-clock care: REDVets Toowoomba, NQ Care Veterinary Hospital in Townsville, JCU Vet in Townsville (dogs and cats) and Emergency Vets 24/7 Cairns. Charters Towers has one shared rotating roster, not a pin for each clinic. Hervey Bay is not listed, because the shared roster has no published phone number. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+  return `<p>This page lists ${list.length} Queensland services in the directory, covering South East Queensland and regional Queensland, grouped into ${areas.length} areas: ${links}.</p><p>South East Queensland, including Brisbane, the Gold Coast and the Sunshine Coast, is ${metro} of those areas. Regional Queensland is the other ${regional}, where a clinic website describes an after-hours, on-call, rotating or 24-hour service. It is not every Queensland town, and it is not every Brisbane, Gold Coast or Sunshine Coast suburb. Four regional hospitals publish round-the-clock care: REDVets Toowoomba, NQ Care Veterinary Hospital in Townsville, JCU Vet in Townsville (dogs and cats) and Emergency Vets 24/7 Cairns. Charters Towers has one shared rotating roster, not a pin for each clinic. Hervey Bay is not listed, because the shared roster has no published phone number. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart and regional Tasmania are on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin and the regional Northern Territory are on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function waStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
   const metro = areas.filter(area => WA_REGIONS.includes(area.region)).length;
   const regional = areas.filter(area => WA_REGIONAL_REGIONS.includes(area.region)).length;
-  return `<p>This page lists ${list.length} Western Australian services in the directory, covering Greater Perth and regional WA, grouped into ${areas.length} areas: ${links}.</p><p>Greater Perth, including Peel and Mandurah, is ${metro} of those areas. Regional Western Australia is the other ${regional}, where a clinic website describes an after-hours, on-call or limited service. It is not every Western Australian town, and it is not every Perth suburb. Regional Western Australia has no staffed overnight hospital in this directory, and distances between towns are long. Albany Veterinary Hospital is on call and is not a 24-hour hospital. Blair Street Veterinary Hospital and Treendale Pet Medical are for existing clients only. Kimberley Vet Centre in Kununurra is from a directory mirror: call ahead to confirm after-hours availability. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+  return `<p>This page lists ${list.length} Western Australian services in the directory, covering Greater Perth and regional WA, grouped into ${areas.length} areas: ${links}.</p><p>Greater Perth, including Peel and Mandurah, is ${metro} of those areas. Regional Western Australia is the other ${regional}, where a clinic website describes an after-hours, on-call or limited service. It is not every Western Australian town, and it is not every Perth suburb. Regional Western Australia has no staffed overnight hospital in this directory, and distances between towns are long. Albany Veterinary Hospital is on call and is not a 24-hour hospital. Blair Street Veterinary Hospital and Treendale Pet Medical are for existing clients only. Kimberley Vet Centre in Kununurra is from a directory mirror: call ahead to confirm after-hours availability. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart and regional Tasmania are on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin and the regional Northern Territory are on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function saStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
   const metro = areas.filter(area => SA_REGIONS.includes(area.region)).length;
   const regional = areas.filter(area => SA_REGIONAL_REGIONS.includes(area.region)).length;
-  return `<p>This page lists ${list.length} South Australian services in the directory, covering Greater Adelaide and regional SA, grouped into ${areas.length} areas: ${links}.</p><p>Greater Adelaide, including the Adelaide Hills and Mount Barker, is ${metro} of those areas. Regional South Australia is the other ${regional}, where a clinic website describes an after-hours, on-call or limited service. It is not every South Australian town, and it is not every Adelaide suburb. Limited after-hours services in Greater Adelaide and regional South Australia are not overnight cover. Roseworthy Veterinary Hospital is the only published 24-hour hospital outside Adelaide. Its Large Animal Hospital, including its after-hours service, is closed from 5pm Wednesday 23 December 2026 to 9am Monday 4 January 2027, and the small animal hospital stays open 24/7. Port Pirie and Port Augusta have no verified after-hours vet. Whyalla is about 165 km by road from Port Pirie, and that after-hours line ends at 10pm. The Fleurieu and Clare have no verified after-hours vet. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+  return `<p>This page lists ${list.length} South Australian services in the directory, covering Greater Adelaide and regional SA, grouped into ${areas.length} areas: ${links}.</p><p>Greater Adelaide, including the Adelaide Hills and Mount Barker, is ${metro} of those areas. Regional South Australia is the other ${regional}, where a clinic website describes an after-hours, on-call or limited service. It is not every South Australian town, and it is not every Adelaide suburb. Limited after-hours services in Greater Adelaide and regional South Australia are not overnight cover. Roseworthy Veterinary Hospital is the only published 24-hour hospital outside Adelaide. Its Large Animal Hospital, including its after-hours service, is closed from 5pm Wednesday 23 December 2026 to 9am Monday 4 January 2027, and the small animal hospital stays open 24/7. Port Pirie and Port Augusta have no verified after-hours vet. Whyalla is about 165 km by road from Port Pirie, and that after-hours line ends at 10pm. The Fleurieu and Clare have no verified after-hours vet. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Hobart and regional Tasmania are on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin and the regional Northern Territory are on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function tasStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  const noun = list.length === 1 ? 'service' : 'services';
-  return `<p>This page lists ${list.length} Greater Hobart ${noun} in the directory: ${links}.</p><p>Coverage here is Greater Hobart, including Kingston, Sorell, Brighton and Bruny Island localities in the suburb search. It is not Launceston, the north-west, or every Tasmanian town. Animal Emergency Service Hobart is temporarily closed to the public from 7am to 4pm Monday to Friday, so it is not a 24-hour hospital. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+  const metro = areas.filter(area => TAS_REGIONS.includes(area.region)).length;
+  const regional = areas.filter(area => TAS_REGIONAL_REGIONS.includes(area.region)).length;
+  return `<p>This page lists ${list.length} Tasmanian services in the directory, covering Greater Hobart and regional Tasmania, grouped into ${areas.length} areas: ${links}.</p><p>Greater Hobart is ${metro} of those areas. Regional Tasmania is the other ${regional}, where a clinic describes an after-hours or on-call service. It is not every Tasmanian town, and it is not every Hobart suburb. There is no staffed 24-hour hospital in Tasmania in this directory. Animal Emergency Service Hobart is temporarily closed to the public from 7am to 4pm Monday to Friday, so it is not a 24-hour hospital. Animal Emergency Hospital Launceston is open Friday 5pm to Monday 8am and public holidays only, not weeknights. Burnie and Devonport have no open after-hours vet. The nearest open care is Ulverstone and Turners Beach (Forth Valley Vet Clinic). Somerset and Wynyard are existing clients only. The east coast, the Huon Valley, the West Coast, and King Island and Flinders Island have no verified after-hours vet. The north-east (Scottsdale, Bridport, George Town and Derby) has no verified after-hours vet. Those localities stay in the suburb search. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page. Greater Darwin and the regional Northern Territory are on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function actStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  return `<p>This page lists ${list.length} Canberra services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Canberra. Queanbeyan and nearby NSW localities are in the suburb search and use these listings, because no after-hours clinic was found in Queanbeyan, Jerrabomberra or Googong. It is not every ACT locality. Walk-in urgent care in Dickson is not overnight, and Valley Veterinary Emergency is weekend daytime only. Capital Veterinary Hospital is existing clients only after hours. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Greater Darwin is on the <a href="/states/nt">Northern Territory</a> page.</p>`;
+  return `<p>This page lists ${list.length} Canberra services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Canberra. Queanbeyan and nearby NSW localities are in the suburb search and use these listings, because no after-hours clinic was found in Queanbeyan, Jerrabomberra or Googong. It is not every ACT locality. Walk-in urgent care in Dickson is not overnight, and Valley Veterinary Emergency is weekend daytime only. Capital Veterinary Hospital is existing clients only after hours. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart and regional Tasmania are on the <a href="/states/tas">Tasmania</a> page. Greater Darwin and the regional Northern Territory are on the <a href="/states/nt">Northern Territory</a> page.</p>`;
 }
 
 function ntStateIntro(list, areas) {
   const links = areas.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`).join(', ');
-  return `<p>This page lists ${list.length} Greater Darwin services in the directory, grouped into ${areas.length} areas: ${links}.</p><p>Coverage here is Greater Darwin, including Darwin, Palmerston, Litchfield and Howard Springs. There is no published 24-hour hospital. Most after-hours care is one shared nightly roster on (08) 8981 9767. The duty clinic changes each night, so the participating clinics are not separate pins. The Ark Animal Hospital and Howard Springs Veterinary Clinic are their own on-call services and are not on that roster. It is not Alice Springs, and it is not every Northern Territory town. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart is on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page.</p>`;
+  const metro = areas.filter(area => NT_REGIONS.includes(area.region)).length;
+  const regional = areas.filter(area => NT_REGIONAL_REGIONS.includes(area.region)).length;
+  return `<p>This page lists ${list.length} Northern Territory services in the directory, covering Greater Darwin and regional NT, grouped into ${areas.length} areas: ${links}.</p><p>Greater Darwin, including Darwin, Palmerston, Litchfield and Howard Springs, is ${metro} of those areas. Regional Northern Territory is the other ${regional}, where a clinic describes an after-hours or on-call service. It is not every Northern Territory town. There is no published 24-hour hospital and no staffed 24-hour hospital. In Greater Darwin most after-hours care is one shared nightly roster on (08) 8981 9767. The duty clinic changes each night, so the participating clinics are not separate pins. The Ark Animal Hospital and Howard Springs Veterinary Clinic are their own on-call services and are not on that roster. Alice Springs, Katherine and Tennant Creek are on call, not staffed overnight hospitals. Katherine’s two clinics do not share a roster. Nhulunbuy and the Gove Peninsula, Jabiru, Kakadu and West Arnhem, and Yulara have no verified after-hours vet. Batchelor, Adelaide River and the other Darwin satellite towns outside the Greater Darwin suburb list have no local after-hours clinic. Those localities stay in the suburb search. Victoria is on the <a href="/states/vic">Victoria</a> page. Sydney and regional New South Wales are on the <a href="/states/nsw">New South Wales</a> page. South East Queensland and regional Queensland are on the <a href="/states/qld">Queensland</a> page. Greater Perth and regional Western Australia are on the <a href="/states/wa">Western Australia</a> page. Greater Adelaide and regional South Australia are on the <a href="/states/sa">South Australia</a> page. Greater Hobart and regional Tasmania are on the <a href="/states/tas">Tasmania</a> page. Canberra is on the <a href="/states/act">Australian Capital Territory</a> page.</p>`;
 }
 
 function stateDescription(state, list) {
@@ -726,9 +800,9 @@ function stateDescription(state, list) {
   if (state.code === 'QLD') return `${list.length} after-hours and 24-hour veterinary listings in Queensland, covering South East Queensland and regional towns in this directory. Not every Queensland town is covered. Call before travelling.`;
   if (state.code === 'WA') return `${list.length} after-hours and 24-hour veterinary listings in Western Australia, covering Greater Perth and regional towns in this directory. Regional Western Australia has no staffed overnight hospital, and distances between towns are long. Not every WA town is covered. Call before travelling.`;
   if (state.code === 'SA') return `${list.length} after-hours and 24-hour veterinary listings in South Australia, covering Greater Adelaide and regional towns in this directory. Roseworthy Veterinary Hospital is the only published 24-hour hospital outside Adelaide. Not every SA town is covered. Call before travelling.`;
-  if (state.code === 'TAS') return `${list.length} after-hours veterinary listing in Greater Hobart, Tasmania. Not a published 24-hour hospital while weekday daytime hours are closed. Not every Tasmanian town is covered. Call before travelling.`;
+  if (state.code === 'TAS') return `${list.length} after-hours veterinary listings in Tasmania, covering Greater Hobart and regional towns in this directory. There is no staffed 24-hour hospital. Animal Emergency Hospital Launceston is open Friday 5pm to Monday 8am and public holidays only, not weeknights. Not every Tasmanian town is covered. Call before travelling.`;
   if (state.code === 'ACT') return `${list.length} after-hours and 24-hour veterinary listings in Canberra, Australian Capital Territory. Queanbeyan NSW is included in the suburb search. Not every ACT locality is covered. Call before travelling.`;
-  if (state.code === 'NT') return `${list.length} after-hours veterinary listings in Greater Darwin, Northern Territory. No published 24-hour hospital. Not every NT town is covered. Call before travelling.`;
+  if (state.code === 'NT') return `${list.length} after-hours veterinary listings in the Northern Territory, covering Greater Darwin and regional towns in this directory. There is no staffed 24-hour hospital. Nhulunbuy, Jabiru, Kakadu and Yulara have no verified after-hours vet. Not every NT town is covered. Call before travelling.`;
   return `${list.length} after-hours and 24-hour veterinary listings in Victoria. Not every Victorian town is covered. Call before travelling.`;
 }
 
@@ -829,7 +903,7 @@ function prerenderHomepage(indexHtml, clinics, areas) {
       {
         '@type': 'ItemList',
         '@id': `${SITE}/#directory`,
-        name: 'After-hours veterinary directory for Victoria, New South Wales, Queensland, Western Australia, South Australia, Greater Hobart, Canberra and Greater Darwin',
+        name: 'After-hours veterinary directory for Victoria, New South Wales, Queensland, Western Australia, South Australia, Tasmania, Canberra and the Northern Territory',
         numberOfItems: ordered.length,
         itemListElement: ordered.map((clinic, index) => ({
           '@type': 'ListItem',
@@ -906,11 +980,11 @@ ${relatedNav(areas, area.path)}`;
 
 function twentyFourPage(clinics, areas) {
   const lastmod = maxDate(clinics.map(clinicLastmod));
-  const description = `${clinics.length} veterinary hospitals in this directory publish round-the-clock emergency care in Victoria, New South Wales (Greater Sydney, Newcastle and Wagga Wagga), Queensland (South East Queensland, Toowoomba, Townsville and Cairns), Greater Perth, Greater Adelaide, Roseworthy or Canberra. Roseworthy Veterinary Hospital is the only published 24-hour hospital outside Adelaide. Regional Western Australia has no staffed overnight hospital. Call before travelling. Published hours are not live availability, and this is not every hospital in Australia.`;
+  const description = `${clinics.length} veterinary hospitals in this directory publish round-the-clock emergency care in Victoria, New South Wales (Greater Sydney, Newcastle and Wagga Wagga), Queensland (South East Queensland, Toowoomba, Townsville and Cairns), Greater Perth, Greater Adelaide, Roseworthy or Canberra. Roseworthy Veterinary Hospital is the only published 24-hour hospital outside Adelaide. Regional Western Australia, Tasmania and the Northern Territory have no staffed overnight hospital. Call before travelling. Published hours are not live availability, and this is not every hospital in Australia.`;
   const other = areas.filter(area => area.clinics.some(c => c.service_type !== 'hospital_24h'));
   const body = `${crumbs([{href: '/', label: 'Directory'}, {label: '24-hour emergency vets'}])}
 <h1>${escapeHtml(TWENTY_FOUR.h1)}</h1>
-<p>These ${clinics.length} records are the veterinary hospitals in the directory whose published service is round the clock, in Victoria, Greater Sydney and regional New South Wales, South East Queensland and regional Queensland, Greater Perth, Greater Adelaide, Roseworthy and Canberra: ${escapeHtml(joinAnd(clinics.map(c => `${c.name} in ${c.suburb}`)))}. Each listing below uses the hours text stored for that clinic. In regional New South Wales the published 24-hour hospitals in this directory are Animal Referral &amp; Emergency Centre (AREC) Newcastle and Lake Road Veterinary Hospital in Wagga Wagga. In regional Queensland they are REDVets Toowoomba, NQ Care Veterinary Hospital in Townsville, JCU Vet in Townsville (dogs and cats) and Emergency Vets 24/7 Cairns. In regional South Australia the only published 24-hour hospital is Roseworthy Veterinary Hospital, for small animals. Its Large Animal Hospital, including its after-hours service, is closed from 5pm Wednesday 23 December 2026 to 9am Monday 4 January 2027. The small animal hospital stays open 24/7. Regional Western Australia has no staffed overnight hospital in this directory, and distances between towns are long. Not every town in New South Wales, Queensland, Western Australia or South Australia has a published 24-hour hospital here. Greater Hobart and Greater Darwin have no published 24-hour hospital in this directory. Launceston and Alice Springs are not listed.</p>
+<p>These ${clinics.length} records are the veterinary hospitals in the directory whose published service is round the clock, in Victoria, Greater Sydney and regional New South Wales, South East Queensland and regional Queensland, Greater Perth, Greater Adelaide, Roseworthy and Canberra: ${escapeHtml(joinAnd(clinics.map(c => `${c.name} in ${c.suburb}`)))}. Each listing below uses the hours text stored for that clinic. In regional New South Wales the published 24-hour hospitals in this directory are Animal Referral &amp; Emergency Centre (AREC) Newcastle and Lake Road Veterinary Hospital in Wagga Wagga. In regional Queensland they are REDVets Toowoomba, NQ Care Veterinary Hospital in Townsville, JCU Vet in Townsville (dogs and cats) and Emergency Vets 24/7 Cairns. In regional South Australia the only published 24-hour hospital is Roseworthy Veterinary Hospital, for small animals. Its Large Animal Hospital, including its after-hours service, is closed from 5pm Wednesday 23 December 2026 to 9am Monday 4 January 2027. The small animal hospital stays open 24/7. Regional Western Australia has no staffed overnight hospital in this directory, and distances between towns are long. Not every town in New South Wales, Queensland, Western Australia or South Australia has a published 24-hour hospital here. Tasmania and the Northern Territory have no staffed 24-hour hospital in this directory. Animal Emergency Hospital Launceston is open Friday 5pm to Monday 8am and public holidays only, not weeknights, so it is not on this page. Greater Hobart and Greater Darwin have no published 24-hour hospital either.</p>
 <p>Listings that are not published as 24-hour hospitals are on the ${joinAnd(other.map(area => `<a href="${area.path}">${escapeHtml(area.nav)}</a>`))} pages. A published 24-hour schedule is not confirmation the hospital can accept your pet.</p>
 ${CALLOUT}
 <h2>Published 24-hour hospitals</h2>
@@ -1026,7 +1100,7 @@ ${CALLOUT}
 <ul class="related"><li><a href="/">Veterinary directory</a></li>${STATES.map(state => `<li><a href="${state.path}">${escapeHtml(state.nav)}</a></li>`).join('')}${areas.map(area => `<li><a href="${area.path}">${escapeHtml(area.nav)}</a></li>`).join('')}<li><a href="${TWENTY_FOUR.path}">${escapeHtml(TWENTY_FOUR.nav)}</a></li><li><a href="/information">Privacy and data sources</a></li></ul>`;
   return pageShell({
     title: 'Page not found — Vet After Hours',
-    description: 'This address isn’t a Vet After Hours page. Search the directory or browse Victoria, New South Wales, Queensland, Western Australia, South Australia, Greater Hobart, Canberra or Greater Darwin.',
+    description: 'This address isn’t a Vet After Hours page. Search the directory or browse Victoria, New South Wales, Queensland, Western Australia, South Australia, Tasmania, Canberra or the Northern Territory.',
     path: '',
     robots: 'noindex',
     body,
@@ -1138,9 +1212,9 @@ function browseNav(areas) {
     {title: 'Queensland', state: 'QLD', href: '/states/qld'},
     {title: 'Western Australia', state: 'WA', href: '/states/wa'},
     {title: 'South Australia', state: 'SA', href: '/states/sa'},
-    {title: 'Greater Hobart, TAS', state: 'TAS', href: '/states/tas'},
+    {title: 'Tasmania', state: 'TAS', href: '/states/tas'},
     {title: 'Canberra, ACT', state: 'ACT', href: '/states/act'},
-    {title: 'Greater Darwin, NT', state: 'NT', href: '/states/nt'},
+    {title: 'Northern Territory', state: 'NT', href: '/states/nt'},
   ];
   const blocks = groups.map(group => {
     const links = areas.filter(area => area.state === group.state).map(area => `<li><a href="${area.path}">${escapeHtml(area.nav)}</a></li>`).join('');
@@ -1193,7 +1267,7 @@ ${jsonLd ? jsonLdScript(jsonLd) : ''}
 <main id="content" class="wrap info-page">
 ${body}
 </main>
-<footer class="footer wrap"><div><strong>vetafterhours.au</strong><p>Helping you find the next step.</p></div><div><a href="mailto:hello@vetafterhours.au">hello@vetafterhours.au</a><a href="/information">Privacy &amp; data sources</a></div><p class="pilot">Victoria, New South Wales, Queensland, Western Australia, South Australia, Greater Hobart, Canberra and Greater Darwin<br>Website-checked listings. Not every town is covered.</p></footer>
+<footer class="footer wrap"><div><strong>vetafterhours.au</strong><p>Helping you find the next step.</p></div><div><a href="mailto:hello@vetafterhours.au">hello@vetafterhours.au</a><a href="/information">Privacy &amp; data sources</a></div><p class="pilot">Victoria, New South Wales, Queensland, Western Australia, South Australia, Tasmania, Canberra and the Northern Territory<br>Website-checked listings. Not every town is covered.</p></footer>
 </body>
 </html>
 `;
@@ -1284,9 +1358,16 @@ function coverageAreaServed() {
     },
     {
       '@type': 'AdministrativeArea',
-      name: 'Greater Hobart',
-      containedInPlace: {'@type': 'State', name: 'Tasmania', containedInPlace: {'@type': 'Country', name: 'Australia'}},
-      containsPlace: [{'@type': 'City', name: 'Hobart'}],
+      name: 'Tasmania',
+      containedInPlace: {'@type': 'Country', name: 'Australia'},
+      containsPlace: [
+        {
+          '@type': 'AdministrativeArea',
+          name: 'Greater Hobart',
+          containsPlace: [{'@type': 'City', name: 'Hobart'}],
+        },
+        {'@type': 'AdministrativeArea', name: 'Regional Tasmania'},
+      ],
     },
     {
       '@type': 'AdministrativeArea',
@@ -1299,11 +1380,18 @@ function coverageAreaServed() {
     },
     {
       '@type': 'AdministrativeArea',
-      name: 'Greater Darwin',
-      containedInPlace: {'@type': 'State', name: 'Northern Territory', containedInPlace: {'@type': 'Country', name: 'Australia'}},
+      name: 'Northern Territory',
+      containedInPlace: {'@type': 'Country', name: 'Australia'},
       containsPlace: [
-        {'@type': 'City', name: 'Darwin'},
-        {'@type': 'City', name: 'Palmerston'},
+        {
+          '@type': 'AdministrativeArea',
+          name: 'Greater Darwin',
+          containsPlace: [
+            {'@type': 'City', name: 'Darwin'},
+            {'@type': 'City', name: 'Palmerston'},
+          ],
+        },
+        {'@type': 'AdministrativeArea', name: 'Regional Northern Territory'},
       ],
     },
   ];
@@ -1375,9 +1463,15 @@ function stateAreaServed(code) {
   if (code === 'TAS') {
     return {
       '@type': 'AdministrativeArea',
-      name: 'Greater Hobart',
-      containedInPlace: {'@type': 'State', name: 'Tasmania'},
-      containsPlace: [{'@type': 'City', name: 'Hobart'}],
+      name: 'Tasmania',
+      containsPlace: [
+        {
+          '@type': 'AdministrativeArea',
+          name: 'Greater Hobart',
+          containsPlace: [{'@type': 'City', name: 'Hobart'}],
+        },
+        {'@type': 'AdministrativeArea', name: 'Regional Tasmania'},
+      ],
     };
   }
   if (code === 'ACT') {
@@ -1394,11 +1488,17 @@ function stateAreaServed(code) {
   if (code === 'NT') {
     return {
       '@type': 'AdministrativeArea',
-      name: 'Greater Darwin',
-      containedInPlace: {'@type': 'State', name: 'Northern Territory'},
+      name: 'Northern Territory',
       containsPlace: [
-        {'@type': 'City', name: 'Darwin'},
-        {'@type': 'City', name: 'Palmerston'},
+        {
+          '@type': 'AdministrativeArea',
+          name: 'Greater Darwin',
+          containsPlace: [
+            {'@type': 'City', name: 'Darwin'},
+            {'@type': 'City', name: 'Palmerston'},
+          ],
+        },
+        {'@type': 'AdministrativeArea', name: 'Regional Northern Territory'},
       ],
     };
   }
@@ -1422,9 +1522,15 @@ function areaContained(area) {
     const parent = SA_REGIONS.includes(area.region) ? 'Greater Adelaide' : 'Regional South Australia';
     return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: parent, containedInPlace: {'@type': 'State', name: 'South Australia'}}};
   }
-  if (area.state === 'TAS') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'State', name: 'Tasmania'}};
+  if (area.state === 'TAS') {
+    if (TAS_REGIONS.includes(area.region)) return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'State', name: 'Tasmania'}};
+    return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: 'Regional Tasmania', containedInPlace: {'@type': 'State', name: 'Tasmania'}}};
+  }
   if (area.state === 'ACT') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: 'Canberra', containedInPlace: {'@type': 'State', name: 'Australian Capital Territory'}}};
-  if (area.state === 'NT') return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: 'Greater Darwin', containedInPlace: {'@type': 'State', name: 'Northern Territory'}}};
+  if (area.state === 'NT') {
+    const parent = NT_REGIONS.includes(area.region) ? 'Greater Darwin' : 'Regional Northern Territory';
+    return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'AdministrativeArea', name: parent, containedInPlace: {'@type': 'State', name: 'Northern Territory'}}};
+  }
   return {'@type': 'AdministrativeArea', name: area.region, containedInPlace: {'@type': 'State', name: 'Victoria'}};
 }
 
