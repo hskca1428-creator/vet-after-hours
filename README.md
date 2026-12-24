@@ -31,7 +31,7 @@ Preview: http://127.0.0.1:4173. The dev server also serves generated clinic page
 - Coordinates refer to suburb centres, not clinic street entrances. Distances are approximate straight-line estimates. Geocode actual treatment addresses before claiming nearest-clinic precision.
 - Geolocation uses proximity to Victorian, Greater Sydney, regional New South Wales, South East Queensland, regional Queensland, Greater Perth, regional Western Australia, Greater Adelaide, regional South Australia, Greater Hobart, regional Tasmania, Canberra (including Queanbeyan-area NSW), Greater Darwin and regional Northern Territory localities as a coarse service-area check, not a legal state-boundary polygon.
 - Species eligibility and public-holiday schedules need confirmation. Scheduled-open status, when a record enables it, uses that clinic’s IANA timezone. Every current record keeps `automated_open_now_enabled` false, so the site does not show an open-now badge.
-- No analytics, newsletters, third-party AI calls or accounts have been enabled.
+- Pages load Google tag GTM-MFWLPFSS immediately after `<head>`. No newsletters, third-party AI calls or accounts have been enabled.
 - Review public privacy wording against actual hosting and email handling before launch.
 
 ## Pages

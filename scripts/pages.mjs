@@ -18,7 +18,14 @@ export {openingHoursFor};
 
 export const SITE = 'https://www.vetafterhours.au';
 /** Sitemap lastmod for information.html. The Victorian locality note on that page is still 15 September 2026. */
-export const INFORMATION_LASTMOD = '2026-12-11';
+export const INFORMATION_LASTMOD = '2026-12-24';
+/** Google tag for container GTM-MFWLPFSS. Place immediately after the opening <head> on every page. */
+export const GOOGLE_TAG = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MFWLPFSS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>`;
 
 export const AREA_REDIRECTS = [
   {source: '/areas/warragul', destination: '/areas/gippsland'},
@@ -1249,6 +1256,7 @@ function pageShell({title, description, path, jsonLd, body, robots}) {
   return `<!doctype html>
 <html lang="en-AU">
 <head>
+${GOOGLE_TAG}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>

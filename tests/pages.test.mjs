@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync, spawn} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync, statSync} from 'node:fs';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hoursClarifiedLabel, reviewMeta, schemaTelephone, serviceLabel} from '../public/present.js';
-import {AREA_REDIRECTS, INFORMATION_LASTMOD, SITE, generateSite, openingHoursFor} from '../scripts/pages.mjs';
+import {AREA_REDIRECTS, GOOGLE_TAG, INFORMATION_LASTMOD, SITE, generateSite, openingHoursFor} from '../scripts/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const clinicsDoc = JSON.parse(readFileSync(new URL('../public/data/clinics.json', import.meta.url)));
@@ -42,6 +43,15 @@ function veterinary(html) {
 }
 function sitemapEntries(xml) {
   return [...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)].map(match => ({loc: match[1], lastmod: match[2]}));
+}
+function assertGoogleTagOnce(html, label) {
+  const headIndex = html.indexOf('<head>');
+  assert.notEqual(headIndex, -1, `${label} missing <head>`);
+  const afterHead = html.slice(headIndex + '<head>'.length).replace(/^\s*/, '');
+  assert.equal(afterHead.startsWith(GOOGLE_TAG), true, `${label} Google tag is not immediately after <head>`);
+  assert.equal((html.match(/googletagmanager\.com\/gtm\.js/g) || []).length, 1, `${label} GTM script count`);
+  assert.equal((html.match(/function gtag\(/g) || []).length, 1, `${label} gtag function count`);
+  assert.equal((html.match(/<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-MFWLPFSS"><\/script>/g) || []).length, 1, `${label} Google tag script count`);
 }
 
 test('hours clarified text uses the record date and is omitted when absent', () => {
@@ -928,6 +938,18 @@ test('sitemap lists every public URL with data-derived lastmod', () => {
   assert.throws(() => generateSite({clinics, indexHtml: '<html></html>'}), /homepage results marker/);
 });
 
+test('every HTML page includes the Google tag once immediately after <head>', () => {
+  const information = readFileSync(new URL('../public/information.html', import.meta.url), 'utf8');
+  assertGoogleTagOnce(indexHtml, 'source homepage');
+  assertGoogleTagOnce(site.indexHtml, 'prerendered homepage');
+  assertGoogleTagOnce(site.notFoundHtml, '404');
+  assertGoogleTagOnce(information, 'information');
+  for (const item of site.pages) assertGoogleTagOnce(item.html, item.path);
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
+  assert.equal(JSON.stringify(vercel).includes('Content-Security-Policy'), false);
+  assert.equal(JSON.stringify(vercel).includes('googletagmanager.com'), false);
+});
+
 test('existing pages carry descriptions and share cards', () => {
   const information = readFileSync(new URL('../public/information.html', import.meta.url), 'utf8');
   assert.match(information, /name="description"/);
@@ -959,6 +981,17 @@ test('build writes the prerendered site', () => {
   assert.equal(readFileSync(new URL('../dist/clinics/advanced-kensington.html', import.meta.url), 'utf8'), page('/clinics/advanced-kensington').html);
   assert.match(readFileSync(new URL('../dist/robots.txt', import.meta.url), 'utf8'), /sitemap\.xml/);
   assert.match(readFileSync(new URL('../dist/information.html', import.meta.url), 'utf8'), /name="description"/);
+  const distHtml = [];
+  const walk = dir => {
+    for (const name of readdirSync(dir)) {
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) walk(path);
+      else if (name.endsWith('.html')) distHtml.push(path);
+    }
+  };
+  walk(join(root, 'dist'));
+  assert.ok(distHtml.length > site.pages.length);
+  for (const file of distHtml) assertGoogleTagOnce(readFileSync(file, 'utf8'), file);
 });
 
 test('dev server serves crawlable HTML and a custom 404', async () => {
