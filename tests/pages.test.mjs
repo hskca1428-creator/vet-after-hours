@@ -938,6 +938,15 @@ test('sitemap lists every public URL with data-derived lastmod', () => {
   assert.throws(() => generateSite({clinics, indexHtml: '<html></html>'}), /homepage results marker/);
 });
 
+test('homepage includes the Commission Factory verification meta tag', () => {
+  const tag = '<meta name="commission-factory-verification" content="09ae31498855426bb1bf0a7e4e9503d4" />';
+  assert.equal(indexHtml.includes(tag), true, 'public/index.html');
+  execFileSync(process.execPath, ['scripts/build.mjs'], {cwd: root, stdio: 'pipe'});
+  const distHtml = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  assert.equal(distHtml.includes(tag), true, 'dist/index.html');
+  assert.equal(site.indexHtml.includes(tag), true, 'prerendered homepage');
+});
+
 test('every HTML page includes the Google tag once immediately after <head>', () => {
   const information = readFileSync(new URL('../public/information.html', import.meta.url), 'utf8');
   assertGoogleTagOnce(indexHtml, 'source homepage');
