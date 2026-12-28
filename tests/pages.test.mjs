@@ -4,14 +4,16 @@ import {execFileSync, spawn} from 'node:child_process';
 import {readdirSync, readFileSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {hoursClarifiedLabel, reviewMeta, schemaTelephone, serviceLabel} from '../public/present.js';
-import {AREA_REDIRECTS, GOOGLE_TAG, INFORMATION_LASTMOD, SITE, generateSite, openingHoursFor} from '../scripts/pages.mjs';
+import {escapeHtml, hoursClarifiedLabel, reviewMeta, schemaTelephone, serviceLabel} from '../public/present.js';
+import {AREA_REDIRECTS, GOOGLE_TAG, GUIDES_LASTMOD, INFORMATION_LASTMOD, SITE, generateSite, openingHoursFor} from '../scripts/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const clinicsDoc = JSON.parse(readFileSync(new URL('../public/data/clinics.json', import.meta.url)));
 const clinics = clinicsDoc.clinics;
+const guidesDoc = JSON.parse(readFileSync(new URL('../public/data/guides.json', import.meta.url)));
 const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
 const site = generateSite({clinics, indexHtml});
+const GUIDE_SLUGS = ['emergency-vet-or-wait', 'paralysis-ticks-australia', 'snake-bites-pets-australia', 'toxic-foods-plants-pets-australia', 'pet-heatstroke-australia', 'pet-emergency-kit-australia'];
 
 function unescapeAttr(value) {
   return value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
@@ -137,6 +139,9 @@ test('homepage HTML lists every clinic without waiting for JavaScript', () => {
   assert.match(site.indexHtml, /Postcode 6017 is inferred/);
   assert.match(readFileSync(new URL('../public/app.js', import.meta.url), 'utf8'), /\$\{escape\(s\.name\)\}<span>\$\{escape\(s\.state\)\} \$\{escape\(s\.postcode\)\}<\/span>/);
   assert.match(site.indexHtml, /Hours clarified 19 Sept 2026/);
+  assert.match(site.indexHtml, /href="\/guides"/);
+  assert.match(site.indexHtml, /Emergency pet care guides/);
+  for (const slug of GUIDE_SLUGS) assert.match(site.indexHtml, new RegExp(`href="/guides/${slug}"`));
   assert.equal(site.indexHtml.includes('Hours clarified 5 Sept 2026'), false);
   const blocks = jsonLdBlocks(site.indexHtml);
   const list = blocks[0]['@graph'].find(node => node['@type'] === 'ItemList');
@@ -840,7 +845,9 @@ test('sitemap lists every public URL with data-derived lastmod', () => {
   assert.equal(byLoc[`${SITE}/areas/sunshine-coast`], '2026-11-28');
   assert.equal(byLoc[`${SITE}/clinics/aec-noosa`], '2026-11-28');
   assert.equal(byLoc[`${SITE}/clinics/pet-emergency-stafford`], '2026-11-28');
-  assert.equal(entries.length, 368);
+  assert.equal(entries.length, 375);
+  assert.equal(byLoc[`${SITE}/guides`], GUIDES_LASTMOD);
+  for (const slug of GUIDE_SLUGS) assert.equal(byLoc[`${SITE}/guides/${slug}`], '2026-12-28');
   assert.equal(byLoc[`${SITE}/states/sa`], '2026-12-11');
   assert.equal(byLoc[`${SITE}/areas/barossa-and-light`], '2026-12-11');
   assert.equal(byLoc[`${SITE}/areas/whyalla-and-upper-spencer-gulf`], '2026-12-11');
@@ -982,12 +989,106 @@ test('existing pages carry descriptions and share cards', () => {
   assert.match(readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8'), /Sitemap: https:\/\/www\.vetafterhours\.au\/sitemap\.xml/);
 });
 
+test('guides index and article pages include editorial content, share tags and JSON-LD', () => {
+  const information = readFileSync(new URL('../public/information.html', import.meta.url), 'utf8');
+  assert.match(indexHtml, /href="\/guides"/);
+  assert.match(information, /href="\/guides"/);
+  const index = page('/guides').html;
+  assert.match(index, /<link rel="canonical" href="https:\/\/www\.vetafterhours\.au\/guides">/);
+  assert.match(index, /property="og:image" content="https:\/\/www\.vetafterhours\.au\/images\/guides\/emergency-vet-or-wait\.jpg"/);
+  assert.match(index, /name="twitter:card" content="summary_large_image"/);
+  assert.match(index, /name="twitter:image" content="https:\/\/www\.vetafterhours\.au\/images\/guides\/emergency-vet-or-wait\.jpg"/);
+  assert.match(index, /<a href="\/">Home<\/a> \/ <span>Guides<\/span>/);
+  assert.match(index, /Find a nearby after-hours vet/);
+  assert.match(index, /href="\/"/);
+  assert.equal((index.match(/class="guide-card"/g) || []).length, 6);
+  for (const guide of guidesDoc.guides) {
+    assert.match(index, new RegExp(`href="${guide.path}"`));
+    assert.match(index, new RegExp(escapeHtml(guide.title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(index, new RegExp(`src="${guide.image}"`));
+    assert.match(index, new RegExp(guide.eyebrow));
+    assert.match(index, new RegExp(guide.readingTime));
+  }
+  const indexLd = jsonLdBlocks(index)[0]['@graph'];
+  assert.equal(indexLd.find(node => node['@type'] === 'CollectionPage').url, `${SITE}/guides`);
+  const indexList = indexLd.find(node => node['@type'] === 'ItemList');
+  assert.equal(indexList.numberOfItems, 6);
+  assert.deepEqual(indexList.itemListElement.map(item => item.url), GUIDE_SLUGS.map(slug => `${SITE}/guides/${slug}`));
+  assert.equal(indexLd.find(node => node['@type'] === 'BreadcrumbList').itemListElement[1].name, 'Guides');
+  assert.doesNotMatch(index, /futureModules|fridgeSheet|productLinks|Pet emergency fridge sheet/);
+
+  for (const guide of guidesDoc.guides) {
+    const html = page(guide.path).html;
+    assert.match(html, new RegExp(`<link rel="canonical" href="${SITE}${guide.path}">`));
+    assert.match(html, /property="og:type" content="article"/);
+    assert.match(html, new RegExp(`property="og:image" content="https://www\\.vetafterhours\\.au/images/guides/${guide.slug}\\.jpg"`));
+    assert.match(html, /name="twitter:card" content="summary_large_image"/);
+    assert.match(html, new RegExp(`name="twitter:image" content="https://www\\.vetafterhours\\.au/images/guides/${guide.slug}\\.jpg"`));
+    assert.match(html, /<a href="\/">Home<\/a> \/ <a href="\/guides">Guides<\/a> \/ <span>/);
+    assert.match(html, new RegExp(`<h1>${escapeHtml(guide.title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`));
+    assert.match(html, new RegExp(guide.readingTime));
+    assert.match(html, /Updated 28 December 2026/);
+    assert.match(html, new RegExp(`<img class="guide-hero" src="${guide.image}" width="1200" height="675" alt="${escapeHtml(guide.imageAlt).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">`));
+    const heroIndex = html.indexOf('class="guide-hero"');
+    const actionIndex = html.indexOf('class="guide-quick-action"');
+    assert.ok(heroIndex !== -1 && actionIndex > heroIndex, `${guide.slug} quick action follows the hero`);
+    assert.match(html, /Find your nearest after-hours vet/);
+    assert.match(html, /href="\/"/);
+    for (const section of guide.sections) {
+      assert.match(html, new RegExp(`<h2>${escapeHtml(section.heading).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h2>`));
+      for (const paragraph of section.paragraphs || []) assert.equal(html.includes(escapeHtml(paragraph)), true, paragraph);
+      for (const bullet of section.bullets || []) assert.equal(html.includes(escapeHtml(bullet)), true, bullet);
+      if (section.warning) assert.equal(html.includes(escapeHtml(section.warning)), true, section.warning);
+      if (section.tip) assert.equal(html.includes(escapeHtml(section.tip)), true, section.tip);
+    }
+    assert.match(html, /Frequently asked questions/);
+    for (const faq of guide.faqs) {
+      assert.equal(html.includes(escapeHtml(faq.q)), true, faq.q);
+      assert.equal(html.includes(escapeHtml(faq.a)), true, faq.a);
+    }
+    for (const state of guide.relatedStates) assert.match(html, new RegExp(`href="${state.href}"`));
+    for (const source of guide.sources) assert.equal(html.includes(escapeHtml(source.url)), true, source.url);
+    for (const related of guide.relatedGuides) assert.match(html, new RegExp(`href="${related.href}"`));
+    assert.equal(html.includes(escapeHtml(guide.disclaimer)), true);
+    assert.match(html, /href="\/guides"/);
+    assert.doesNotMatch(html, /futureModules|fridgeSheet|productLinks|Pet emergency fridge sheet|downloadUrl/);
+    const graph = jsonLdBlocks(html)[0]['@graph'];
+    const article = graph.find(node => node['@type'] === 'Article');
+    const faqPage = graph.find(node => node['@type'] === 'FAQPage');
+    const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
+    assert.equal(article.headline, guide.title);
+    assert.equal(article.image, `${SITE}${guide.image}`);
+    assert.equal(article.dateModified, '2026-12-28');
+    assert.equal(faqPage.mainEntity.length, guide.faqs.length);
+    assert.equal(faqPage.mainEntity[0].name, guide.faqs[0].q);
+    assert.equal(crumbs.itemListElement[0].name, 'Home');
+    assert.equal(crumbs.itemListElement[1].name, 'Guides');
+    assert.equal(crumbs.itemListElement[2].name, guide.title);
+    assertGoogleTagOnce(html, guide.path);
+  }
+  const kit = page('/guides/pet-emergency-kit-australia').html;
+  assert.match(kit, /Pet emergency kit checklist/);
+  assert.match(kit, /Sterile gauze pads and non-stick dressings/);
+  assert.doesNotMatch(kit, /Pet name|Species and breed/);
+  assertGoogleTagOnce(index, '/guides');
+});
+
 test('build writes the prerendered site', () => {
   execFileSync(process.execPath, ['scripts/build.mjs'], {cwd: root, stdio: 'pipe'});
   assert.equal(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'), site.indexHtml);
   assert.equal(readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8'), site.sitemap);
   assert.equal(readFileSync(new URL('../dist/404.html', import.meta.url), 'utf8'), site.notFoundHtml);
   assert.equal(readFileSync(new URL('../dist/clinics/advanced-kensington.html', import.meta.url), 'utf8'), page('/clinics/advanced-kensington').html);
+  assert.equal(readFileSync(new URL('../dist/guides.html', import.meta.url), 'utf8'), page('/guides').html);
+  for (const slug of GUIDE_SLUGS) {
+    assert.equal(readFileSync(new URL(`../dist/guides/${slug}.html`, import.meta.url), 'utf8'), page(`/guides/${slug}`).html);
+    const image = readFileSync(new URL(`../dist/images/guides/${slug}.jpg`, import.meta.url));
+    assert.equal(image[0], 0xff);
+    assert.equal(image[1], 0xd8);
+    assert.ok(image.length > 10000, slug);
+    assert.equal(readFileSync(new URL(`../public/images/guides/${slug}.jpg`, import.meta.url)).equals(image), true, slug);
+  }
+  assert.match(readFileSync(new URL('../dist/data/guides.json', import.meta.url), 'utf8'), /emergency-vet-or-wait/);
   assert.match(readFileSync(new URL('../dist/robots.txt', import.meta.url), 'utf8'), /sitemap\.xml/);
   assert.match(readFileSync(new URL('../dist/information.html', import.meta.url), 'utf8'), /name="description"/);
   const distHtml = [];
@@ -1103,6 +1204,19 @@ test('dev server serves crawlable HTML and a custom 404', async () => {
     const oldArea = await fetch('http://127.0.0.1:47823/areas/warragul', {redirect: 'manual'});
     assert.equal(oldArea.status, 301);
     assert.equal(oldArea.headers.get('location'), '/areas/gippsland');
+    const guidesIndex = await fetch('http://127.0.0.1:47823/guides');
+    assert.equal(guidesIndex.status, 200);
+    const guidesHtml = await guidesIndex.text();
+    assert.match(guidesHtml, /Pet emergency guides for Australian dog and cat owners/);
+    assert.match(guidesHtml, /href="\/guides\/paralysis-ticks-australia"/);
+    const tickGuide = await fetch('http://127.0.0.1:47823/guides/paralysis-ticks-australia');
+    assert.equal(tickGuide.status, 200);
+    assert.match(await tickGuide.text(), /How to remove a tick safely/);
+    const tickHtmlExt = await fetch('http://127.0.0.1:47823/guides/paralysis-ticks-australia.html');
+    assert.equal(tickHtmlExt.status, 200);
+    const guideImage = await fetch('http://127.0.0.1:47823/images/guides/paralysis-ticks-australia.jpg');
+    assert.equal(guideImage.status, 200);
+    assert.match(guideImage.headers.get('content-type'), /^image\/jpeg/);
     const missing = await fetch('http://127.0.0.1:47823/no-such-page');
     assert.equal(missing.status, 404);
     assert.match(await missing.text(), /Page not found/);
