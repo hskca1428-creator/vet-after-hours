@@ -13,8 +13,10 @@ import {
   schemaTelephone,
   serviceLabel,
 } from '../public/present.js';
+import {generateGuidePages, GUIDES_LASTMOD, loadGuidesDoc} from './guides.mjs';
 
 export {openingHoursFor};
+export {GUIDES_LASTMOD};
 
 export const SITE = 'https://www.vetafterhours.au';
 /** Sitemap lastmod for information.html. The Victorian locality note on that page is still 15 September 2026. */
@@ -338,11 +340,14 @@ export function generateSite({clinics, indexHtml}) {
   });
 
   const twentyFour = sortClinics(clinics.filter(clinic => clinic.service_type === 'hospital_24h'));
+  const guidesDoc = loadGuidesDoc();
+  const guidePages = generateGuidePages(guidesDoc, {pageShell, crumbs, jsonLdHelpers: {canonicalUrl, breadcrumbNode}});
   const pages = [
     ...states.map(state => statePage(state)),
     ...areas.map(area => areaPage(area, areas)),
     twentyFourPage(twentyFour, areas),
     ...sortClinics(clinics).map(clinic => clinicPage(clinic, areas)),
+    ...guidePages,
   ];
   const entries = [
     {path: '/', lastmod: maxDate(clinics.map(clinicLastmod))},
@@ -1104,7 +1109,7 @@ function notFoundPage(areas) {
   const body = `<h1>Page not found</h1>
 <p class="lede">That address isn’t part of Vet After Hours. The directory, area pages and published 24-hour list are linked below.</p>
 ${CALLOUT}
-<ul class="related"><li><a href="/">Veterinary directory</a></li>${STATES.map(state => `<li><a href="${state.path}">${escapeHtml(state.nav)}</a></li>`).join('')}${areas.map(area => `<li><a href="${area.path}">${escapeHtml(area.nav)}</a></li>`).join('')}<li><a href="${TWENTY_FOUR.path}">${escapeHtml(TWENTY_FOUR.nav)}</a></li><li><a href="/information">Privacy and data sources</a></li></ul>`;
+<ul class="related"><li><a href="/">Veterinary directory</a></li>${STATES.map(state => `<li><a href="${state.path}">${escapeHtml(state.nav)}</a></li>`).join('')}${areas.map(area => `<li><a href="${area.path}">${escapeHtml(area.nav)}</a></li>`).join('')}<li><a href="${TWENTY_FOUR.path}">${escapeHtml(TWENTY_FOUR.nav)}</a></li><li><a href="/guides">Pet emergency guides</a></li><li><a href="/information">Privacy and data sources</a></li></ul>`;
   return pageShell({
     title: 'Page not found — Vet After Hours',
     description: 'This address isn’t a Vet After Hours page. Search the directory or browse Victoria, New South Wales, Queensland, Western Australia, South Australia, Tasmania, Canberra or the Northern Territory.',
@@ -1249,7 +1254,7 @@ function crumbs(items) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${html}</nav>`;
 }
 
-function pageShell({title, description, path, jsonLd, body, robots}) {
+function pageShell({title, description, path, jsonLd, body, robots, ogType, image, imageAlt, twitterCard, mainClass}) {
   const canonical = path ? `<link rel="canonical" href="${canonicalUrl(path)}">` : '';
   const robotsMeta = robots ? `<meta name="robots" content="${escapeHtml(robots)}">` : '';
   const url = path ? canonicalUrl(path) : `${SITE}/`;
@@ -1264,31 +1269,32 @@ ${GOOGLE_TAG}
 ${robotsMeta}
 ${canonical}
 <meta name="theme-color" content="#124e46">
-${socialMeta({title, description, url})}
+${socialMeta({title, description, url, ogType, image, imageAlt, twitterCard})}
 ${jsonLd ? jsonLdScript(jsonLd) : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="header wrap"><a class="brand" href="/" aria-label="Vet After Hours home"><img src="/favicon.svg" width="43" height="43" alt="">vetafterhours</a><a href="/">Back to the directory</a></header>
-<main id="content" class="wrap info-page">
+<header class="header wrap"><a class="brand" href="/" aria-label="Vet After Hours home"><img src="/favicon.svg" width="43" height="43" alt="">vetafterhours</a><nav aria-label="Main navigation"><a class="nav-keep" href="/guides">Guides</a><a href="/">Back to the directory</a></nav></header>
+<main id="content" class="${escapeHtml(mainClass || 'wrap info-page')}">
 ${body}
 </main>
-<footer class="footer wrap"><div><strong>vetafterhours.au</strong><p>Helping you find the next step.</p></div><div><a href="mailto:hello@vetafterhours.au">hello@vetafterhours.au</a><a href="/information">Privacy &amp; data sources</a></div><p class="pilot">Victoria, New South Wales, Queensland, Western Australia, South Australia, Tasmania, Canberra and the Northern Territory<br>Website-checked listings. Not every town is covered.</p></footer>
+<footer class="footer wrap"><div><strong>vetafterhours.au</strong><p>Helping you find the next step.</p></div><div><a href="mailto:hello@vetafterhours.au">hello@vetafterhours.au</a><a href="/guides">Guides</a><a href="/information">Privacy &amp; data sources</a></div><p class="pilot">Victoria, New South Wales, Queensland, Western Australia, South Australia, Tasmania, Canberra and the Northern Territory<br>Website-checked listings. Not every town is covered.</p></footer>
 </body>
 </html>
 `;
 }
 
-function socialMeta({title, description, url}) {
-  return `<meta property="og:type" content="website">
+function socialMeta({title, description, url, ogType, image, imageAlt, twitterCard}) {
+  const imageTags = image ? `<meta property="og:image" content="${escapeHtml(image)}">${imageAlt ? `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}">` : ''}<meta name="twitter:image" content="${escapeHtml(image)}">` : '';
+  return `<meta property="og:type" content="${escapeHtml(ogType || 'website')}">
 <meta property="og:site_name" content="Vet After Hours">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${escapeHtml(url)}">
-<meta name="twitter:card" content="summary">
+${imageTags}<meta name="twitter:card" content="${escapeHtml(twitterCard || 'summary')}">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">`;
 }

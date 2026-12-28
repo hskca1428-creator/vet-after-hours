@@ -1,0 +1,1305 @@
+{
+  "language": "en-AU",
+  "index": {
+    "path": "/guides",
+    "title": "Pet emergency guides for Australian dog and cat owners",
+    "metaTitle": "Pet Emergency Guides — Vet After Hours",
+    "metaDescription": "Practical Australian guides to pet emergencies, including paralysis ticks, snake bites, poisoning, heatstroke and preparing a pet emergency kit.",
+    "eyebrow": "Pet emergency guides",
+    "summary": "Clear, practical advice to help you recognise a pet emergency, give safe first aid and know when to contact an after-hours vet.",
+    "intro": [
+      "Knowing what to do can make a stressful situation a little easier. These guides explain common emergencies affecting dogs and cats in Australia, based on published advice from Australian animal welfare organisations, veterinary hospitals and the Animal Poisons Helpline.",
+      "If your pet is seriously unwell, contact a vet straight away. Use Vet After Hours to find an after-hours clinic near you, and call the clinic before travelling."
+    ],
+    "updatedDate": "2026-12-28",
+    "image": "/images/guides/emergency-vet-or-wait.jpg",
+    "imageAlt": "A veterinarian gently listening to a relaxed golden retriever with a stethoscope in a softly lit clinic with teal cabinets",
+    "quickAction": {
+      "heading": "Need a vet now?",
+      "text": "Find an after-hours or 24-hour emergency vet near you.",
+      "link": {
+        "label": "Find your nearest after-hours vet",
+        "href": "/"
+      }
+    },
+    "guideOrder": [
+      "emergency-vet-or-wait",
+      "paralysis-ticks-australia",
+      "snake-bites-pets-australia",
+      "toxic-foods-plants-pets-australia",
+      "pet-heatstroke-australia",
+      "pet-emergency-kit-australia"
+    ],
+    "relatedStates": [
+      {
+        "label": "Queensland after-hours vets",
+        "href": "/states/qld"
+      },
+      {
+        "label": "New South Wales after-hours vets",
+        "href": "/states/nsw"
+      },
+      {
+        "label": "Victoria after-hours vets",
+        "href": "/states/vic"
+      },
+      {
+        "label": "Western Australia after-hours vets",
+        "href": "/states/wa"
+      },
+      {
+        "label": "South Australia after-hours vets",
+        "href": "/states/sa"
+      },
+      {
+        "label": "Tasmania after-hours vets",
+        "href": "/states/tas"
+      },
+      {
+        "label": "ACT after-hours vets",
+        "href": "/states/act"
+      },
+      {
+        "label": "Northern Territory after-hours vets",
+        "href": "/states/nt"
+      }
+    ],
+    "disclaimer": "This guide provides general information for dog and cat owners in Australia. It is not a diagnosis and does not replace advice from a veterinarian who can examine your pet. If you are unsure, call a vet."
+  },
+  "animalPoisonsHelpline": {
+    "name": "Animal Poisons Helpline",
+    "phone": "1300 869 738",
+    "phoneHref": "tel:1300869738",
+    "url": "https://www.animalpoisons.com.au/",
+    "availability": "24 hours a day, 7 days a week, throughout Australia",
+    "cost": "Paid consultations"
+  },
+  "guides": [
+    {
+      "slug": "emergency-vet-or-wait",
+      "path": "/guides/emergency-vet-or-wait",
+      "title": "Emergency vet now, or can my pet wait until morning?",
+      "metaTitle": "Emergency Vet or Wait Until Morning? — Vet After Hours",
+      "metaDescription": "Learn which signs in dogs and cats need an emergency vet straight away, which minor problems can usually wait until morning, and what to do if unsure.",
+      "eyebrow": "Triage guide",
+      "summary": "How to recognise the warning signs that need immediate veterinary care, and the milder problems that can often wait for your regular vet.",
+      "readingTime": "6 min read",
+      "updatedDate": "2026-12-28",
+      "image": "/images/guides/emergency-vet-or-wait.jpg",
+      "imageAlt": "A veterinarian gently listening to a relaxed golden retriever with a stethoscope in a softly lit clinic with teal cabinets",
+      "quickAction": {
+        "heading": "Need help now?",
+        "text": "If your pet is struggling to breathe, has collapsed, is having a seizure or may have been poisoned, bitten by a snake or affected by a tick, contact an emergency vet now.",
+        "link": {
+          "label": "Find your nearest after-hours vet",
+          "href": "/"
+        }
+      },
+      "sections": [
+        {
+          "heading": "Making the call after hours",
+          "paragraphs": [
+            "It can be hard to judge how serious a problem is when your dog or cat becomes unwell at night or on a weekend. Some problems are minor and can be checked by your regular vet in the morning. Others get worse quickly, and waiting can make treatment harder.",
+            "Start by looking at your pet as a whole. Check how they are breathing, whether they are alert and able to stand, and whether they are in obvious pain. If it is safe to lift their lip, look at their gums. Healthy gums are usually pink, although some pets have naturally dark pigmentation, so it helps to know what is normal for your animal.",
+            "This guide covers common situations in dogs and cats. It cannot cover every condition, and a vet who examines your pet is always the best judge."
+          ]
+        },
+        {
+          "heading": "Signs that need an emergency vet now",
+          "paragraphs": [
+            "Contact an emergency vet immediately if you notice any of the following. Do not wait to see whether these signs settle overnight."
+          ],
+          "bullets": [
+            "Breathing trouble: laboured, noisy or very fast breathing, gasping, or a cat breathing with its mouth open.",
+            "Collapse, sudden weakness, paralysis or loss of consciousness.",
+            "Seizures, especially a first seizure, repeated seizures or a seizure that does not stop quickly.",
+            "Pale, white, grey or blue gums, which can point to shock, blood loss or a lack of oxygen.",
+            "Bloat: repeated retching or gagging without bringing anything up, often with a swollen, hard belly. This is particularly a concern in large, deep-chested dogs, but it can affect any dog.",
+            "Heavy bleeding, or bleeding that does not stop with firm, steady pressure.",
+            "Straining to urinate with little or no urine produced. This is especially urgent in male cats, whose urinary tract can become blocked.",
+            "A suspected poisoning, snake bite or paralysis tick, even if your pet still seems well.",
+            "Trauma, such as being hit by a car, a serious fall or an attack by another animal. Internal injuries may not be visible.",
+            "Severe pain, repeated vomiting, or vomiting or diarrhoea with blood."
+          ],
+          "warning": "A cat that keeps visiting the litter tray and straining may look constipated. If the cat cannot pass urine normally, treat it as an emergency. A urinary blockage can be fatal without prompt treatment."
+        },
+        {
+          "heading": "Problems that can often wait until morning",
+          "paragraphs": [
+            "Some milder changes can usually wait for an appointment with your regular vet, provided your pet is otherwise alert, breathing normally, eating or drinking as usual, and passing urine."
+          ],
+          "bullets": [
+            "A single episode of vomiting or soft stools, with your pet returning to their normal behaviour afterwards.",
+            "A mild limp where your pet still puts weight on the leg and seems comfortable at rest.",
+            "Mild itching, a small area of irritated skin or occasional head shaking.",
+            "A small, superficial graze where bleeding has stopped quickly.",
+            "A new lump that is not causing pain, swelling or distress."
+          ],
+          "tip": "If you are unsure which group your pet falls into, call an after-hours vet and describe what you see. A short phone call can help you decide whether to come in now or book a morning appointment."
+        },
+        {
+          "heading": "When a mild problem needs extra care",
+          "paragraphs": [
+            "The same sign can mean different things for different animals. Puppies, kittens, senior pets and animals with existing conditions such as diabetes, kidney disease or heart disease are more vulnerable and should be discussed with a vet sooner. Cats that stop eating also deserve prompt attention.",
+            "If you decide to wait until morning, keep your pet indoors in a quiet, comfortable space and check on them regularly. Write down when the problem started and how often your pet vomits, passes stools or urinates. A short video of unusual breathing, limping or behaviour can be very useful to show the vet.",
+            "Change your plan if anything worsens. Repeated vomiting, increasing pain, lethargy or any of the emergency signs above means it is time to call straight away. If the problem has not resolved by morning, book a check-up rather than continuing to wait."
+          ]
+        },
+        {
+          "heading": "What to do while you arrange care",
+          "paragraphs": [
+            "Call the clinic before you leave. Some after-hours services are not open 24 hours, and some only see their own clients or operate on call. Calling ahead confirms the clinic can see your pet and lets the team prepare. If your pet is in a critical condition and someone else can drive, make the call on the way.",
+            "Approach a sick or injured animal calmly. Even a gentle pet may bite or scratch when frightened or in pain. Carry cats and small dogs in a carrier, and keep dogs on a lead or carry them if they cannot walk."
+          ],
+          "bullets": [
+            "Bleeding: apply firm, steady pressure with clean gauze or a towel. If blood soaks through, add more material on top rather than removing the first layer.",
+            "Seizures: move furniture and other hazards away, keep the room quiet and time the seizure. Do not put your hands in your pet's mouth or try to restrain them.",
+            "Suspected poisoning: bring the packaging or a photo of the substance, if you can do so without delaying the trip.",
+            "Suspected snake bite: keep your pet as still as possible and carry them to the car."
+          ],
+          "warning": "Never give human painkillers such as paracetamol or ibuprofen to a dog or cat. These medicines can be seriously toxic to pets."
+        },
+        {
+          "heading": "Preparing before you need an emergency vet",
+          "paragraphs": [
+            "Save the phone numbers of your regular vet and at least one nearby after-hours clinic in your phone, and keep a printed copy at home. Ask your regular vet where they refer patients after hours. Keep a carrier somewhere easy to reach, and store copies of your pet's medical records and a list of their current medications together.",
+            "In regional areas, the nearest emergency hospital may be a long drive away. Knowing the route in advance, and having a back-up clinic in mind, saves time when every minute matters."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should I call an emergency vet before going in?",
+          "a": "Yes, whenever possible. Calling ahead confirms that the clinic is open and able to see your pet, and gives the veterinary team time to prepare. If your pet is critically unwell, do not let an unanswered call stop you from seeking care."
+        },
+        {
+          "q": "My pet had one seizure and now seems normal. Do they still need a vet?",
+          "a": "Yes, contact a vet for advice even if the seizure has stopped. Note how long it lasted and what happened before and afterwards. Repeated seizures, a prolonged seizure or failure to recover normally need immediate emergency care."
+        },
+        {
+          "q": "Can I give my dog or cat pain relief overnight?",
+          "a": "Do not give any medicine unless a vet has prescribed it for that pet and that problem. Human painkillers, including paracetamol and ibuprofen, can poison dogs and cats."
+        },
+        {
+          "q": "What if the nearest after-hours clinic is far away?",
+          "a": "Call that clinic and your regular vet's after-hours number for advice. They may be able to direct you to another service or tell you how to care for your pet during the journey."
+        }
+      ],
+      "relatedStates": [
+        {
+          "label": "Queensland after-hours vets",
+          "href": "/states/qld"
+        },
+        {
+          "label": "New South Wales after-hours vets",
+          "href": "/states/nsw"
+        },
+        {
+          "label": "Victoria after-hours vets",
+          "href": "/states/vic"
+        },
+        {
+          "label": "Western Australia after-hours vets",
+          "href": "/states/wa"
+        },
+        {
+          "label": "South Australia after-hours vets",
+          "href": "/states/sa"
+        },
+        {
+          "label": "Tasmania after-hours vets",
+          "href": "/states/tas"
+        },
+        {
+          "label": "ACT after-hours vets",
+          "href": "/states/act"
+        },
+        {
+          "label": "Northern Territory after-hours vets",
+          "href": "/states/nt"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "label": "Paralysis ticks in Australia",
+          "href": "/guides/paralysis-ticks-australia"
+        },
+        {
+          "label": "Snake bites in dogs and cats",
+          "href": "/guides/snake-bites-pets-australia"
+        },
+        {
+          "label": "Pet emergency kit checklist",
+          "href": "/guides/pet-emergency-kit-australia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "SASH Vets: Emergency vet hospital",
+          "url": "https://sashvets.com/services/emergency-vet-hospital/"
+        },
+        {
+          "name": "University of Sydney Veterinary Teaching Hospital: Emergency and critical care",
+          "url": "https://www.sydney.edu.au/vet-hospital/emergency/sydney-emergency.html"
+        },
+        {
+          "name": "Animal Emergency Centre: First Aid – Hints & Tips on Medical Pet Care",
+          "url": "https://www.emergencyvet.com.au/content/dam/pdfs/AEC%20First%20Aid%20Booklet_2023_Update_Online.pdf"
+        },
+        {
+          "name": "Australian Red Cross: Essential Pet First Aid Guide",
+          "url": "https://www.redcross.org.au/globalassets/corporatecms-migration/first-aid/pet-first-aid/essential-pet-first-aid-guide-2022.pdf"
+        },
+        {
+          "name": "Animal Referral & Emergency Network: Gastric dilation and volvulus in dogs",
+          "url": "https://www.emergencyvet.com.au/resource-centre/diseases-conditions/gastric-dilation-in-dogs.html"
+        },
+        {
+          "name": "RSPCA Knowledgebase: Why is my cat urinating inappropriately?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/cats/behaviour/why-is-my-cat-urinating-inappropriately"
+        }
+      ],
+      "disclaimer": "This guide provides general information for dog and cat owners in Australia. It is not a diagnosis and does not replace advice from a veterinarian who can examine your pet. If you are unsure, call a vet."
+    },
+    {
+      "slug": "paralysis-ticks-australia",
+      "path": "/guides/paralysis-ticks-australia",
+      "title": "Paralysis ticks in Australia: signs, removal and prevention",
+      "metaTitle": "Paralysis Ticks in Dogs and Cats in Australia — Vet After Hours",
+      "metaDescription": "Where and when paralysis ticks affect Australian dogs and cats, the early warning signs, how to do a daily tick search and how to remove a tick safely.",
+      "eyebrow": "Seasonal hazard",
+      "summary": "Where paralysis ticks are found, how to spot early signs in dogs and cats, and what to do if you find a tick on your pet.",
+      "readingTime": "6 min read",
+      "updatedDate": "2026-12-28",
+      "image": "/images/guides/paralysis-ticks-australia.jpg",
+      "imageAlt": "A pet owner gently checking behind the ears of a calm tan dog on a timber veranda with eucalyptus trees in the background",
+      "quickAction": {
+        "heading": "Need help now?",
+        "text": "If you find a tick on your pet, or your pet has wobbly back legs, a changed bark or meow, gagging or trouble breathing, contact a vet now. Do not offer food or water if your pet shows signs of tick paralysis.",
+        "link": {
+          "label": "Find your nearest after-hours vet",
+          "href": "/"
+        }
+      },
+      "sections": [
+        {
+          "heading": "Where and when paralysis ticks are found",
+          "paragraphs": [
+            "The Australian paralysis tick (Ixodes holocyclus) attaches to dogs, cats and other animals and releases a toxin as it feeds. The toxin gradually weakens the muscles, including those used for swallowing and breathing. A single tick can make a pet seriously ill.",
+            "Paralysis ticks are mainly found along the east coast, from northern Queensland through New South Wales to eastern Victoria. They also occur in some inland areas. A related species, the southern paralysis tick (Ixodes cornuatus), occurs in central and eastern Victoria, south-eastern New South Wales, the ACT and Tasmania.",
+            "Cases peak in spring and summer. In southern areas the season generally runs from spring into late autumn, while in the warmer north ticks can be active all year. The season varies with the weather and can start earlier after a mild winter.",
+            "Your pet does not need to go bushwalking to pick up a tick. Bandicoots, possums and birds carry ticks into suburban backyards. Pets travelling to the east coast can also pick up a tick and become unwell after returning home to another state, so keep checking them for several days after the trip and tell your vet where you have been."
+          ]
+        },
+        {
+          "heading": "Signs of tick paralysis in dogs and cats",
+          "paragraphs": [
+            "Signs often appear a few days after the tick attaches, and the first changes can be subtle. Your pet may simply seem quieter than usual. As the toxin takes effect, weakness typically starts in the back legs and progresses towards the front of the body."
+          ],
+          "bullets": [
+            "Wobbly, weak or uncoordinated back legs, stumbling, or difficulty jumping or standing.",
+            "A change in the sound of your dog's bark or your cat's meow.",
+            "Gagging, coughing, retching, vomiting or regurgitating food.",
+            "Drooling or loss of appetite.",
+            "Weakness spreading to the front legs, or an inability to stand.",
+            "Fast, noisy or laboured breathing, including grunting sounds."
+          ],
+          "warning": "If your pet is gagging, vomiting, weak or having trouble breathing, do not offer food or water and do not give anything by mouth. Affected pets may be unable to swallow safely and can breathe food or liquid into their lungs."
+        },
+        {
+          "heading": "How to do a daily tick search",
+          "paragraphs": [
+            "Run your fingertips slowly through your pet's coat, feeling right down to the skin. Ticks are often easier to feel than to see, particularly before they swell with blood. A tick may feel like a small lump or scab. A fully fed tick is larger and can look bluish or light grey.",
+            "A University of Queensland study of more than 10,000 cases found that most paralysis ticks were attached to the head, neck or ears. Start there, then check the rest of the body."
+          ],
+          "bullets": [
+            "Face: around the nose, lips and eyes, the forehead, and inside and outside both ears. Check skin folds carefully.",
+            "Neck and shoulders: remove the collar and harness and check underneath them.",
+            "Front legs: under the armpits, down each leg, between every toe and under the paws.",
+            "Body: the chest, back, sides, belly and groin.",
+            "Back end: around the tail and anus, then down the back legs to the back paws."
+          ],
+          "tip": "Make the tick search part of a daily routine, such as after the evening walk, and check again after time in bushland. Look for small red, raised craters as well as ticks, because a crater can show where a tick was attached before it dropped off."
+        },
+        {
+          "heading": "How to remove a tick safely",
+          "paragraphs": [
+            "Remove an attached tick as soon as you can, while keeping your pet calm and quiet. Wear disposable gloves if you have them."
+          ],
+          "bullets": [
+            "Use a tick remover or tweezers and grip the tick as close to the skin as possible, at the point where it attaches.",
+            "Avoid squeezing or disturbing the tick's body. Pull it out firmly, following the instructions for your tick removal tool.",
+            "Place the tick in a sealed container or zip-lock bag and take it to the vet. Vets identify ticks by features that are difficult to assess at home.",
+            "Quickly search the rest of your pet for more ticks, as some animals carry several at once.",
+            "Contact a vet immediately, even if your pet seems completely normal."
+          ],
+          "warning": "Removing the tick does not remove the toxin already in your pet's body. A pet can become ill, or get worse, over the following two to three days. Do not wait until morning to call a vet."
+        },
+        {
+          "heading": "If you cannot find the tick",
+          "paragraphs": [
+            "Sometimes the tick is hidden, or it has already fallen off by the time signs appear. If your pet shows signs of tick paralysis, go to a vet even if you cannot find a tick. Do not spend a long time searching if your pet is weak or struggling to breathe.",
+            "Carry your pet to the car where possible and keep them cool and calm during the journey. Call ahead so the clinic knows you are coming and can tell you what to do before arrival."
+          ]
+        },
+        {
+          "heading": "Reducing the risk of tick paralysis",
+          "paragraphs": [
+            "Ask your vet about a tick preventive suited to your pet and your area. Use it exactly as directed, and arrange protection before travelling to tick-prone regions. No preventive is completely reliable, so continue daily tick searches even when your pet is treated.",
+            "During tick season, avoid walking through long grass and dense scrub where ticks are common, and keep your dog on a lead and on marked paths in bushland. At home, keep lawns and shrubs trimmed and clear away leaf litter and compost.",
+            "If you find a tick on your pet, check yourself and other household members too, because paralysis ticks can also attach to people."
+          ],
+          "warning": "Never use a dog tick or flea product on a cat. Some dog products, particularly those containing permethrin, are highly toxic to cats and can kill them."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "I removed a tick and my pet seems fine. Do I still need to call a vet?",
+          "a": "Yes. Contact a vet immediately after finding a tick. Signs can develop after the tick has been removed because the toxin already released continues to act."
+        },
+        {
+          "q": "Does my pet need tick prevention all year?",
+          "a": "It depends on where you live and travel. In northern Australia, paralysis ticks can be present year-round. Ask your vet which schedule suits your pet, and start or confirm protection before visiting the east coast."
+        },
+        {
+          "q": "Can indoor cats get paralysis ticks?",
+          "a": "The risk is lower for cats that stay indoors, but ticks are carried by wildlife and other animals. If an indoor cat in a tick area shows signs of tick paralysis, contact a vet."
+        },
+        {
+          "q": "How do I know whether a tick is a paralysis tick?",
+          "a": "It is difficult to tell from appearance alone. Keep the tick in a sealed container, take it to your vet and treat any tick found in a paralysis tick area as potentially dangerous until a vet advises otherwise."
+        }
+      ],
+      "relatedStates": [
+        {
+          "label": "Queensland after-hours vets",
+          "href": "/states/qld"
+        },
+        {
+          "label": "New South Wales after-hours vets",
+          "href": "/states/nsw"
+        },
+        {
+          "label": "Victoria after-hours vets",
+          "href": "/states/vic"
+        },
+        {
+          "label": "ACT after-hours vets",
+          "href": "/states/act"
+        },
+        {
+          "label": "Tasmania after-hours vets",
+          "href": "/states/tas"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "label": "Emergency vet or wait until morning?",
+          "href": "/guides/emergency-vet-or-wait"
+        },
+        {
+          "label": "Snake bites in dogs and cats",
+          "href": "/guides/snake-bites-pets-australia"
+        },
+        {
+          "label": "Pet emergency kit checklist",
+          "href": "/guides/pet-emergency-kit-australia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RSPCA Knowledgebase: How can I protect my dog or cat from tick paralysis?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/dogs/caring-for-my-dog/how-can-i-protect-my-dog-or-cat-from-tick-paralysis"
+        },
+        {
+          "name": "RSPCA NSW: How to protect your pets from deadly paralysis ticks this season",
+          "url": "https://www.rspcansw.org.au/animal-care-information/how-to-protect-your-pets-from-deadly-paralysis-ticks-this-season/"
+        },
+        {
+          "name": "University of Queensland: Paralysis ticks prefer heads and necks of pets",
+          "url": "https://news.uq.edu.au/2025-10-paralysis-ticks-prefer-heads-and-necks-pets"
+        },
+        {
+          "name": "Animal Emergency Centre: First Aid – Hints & Tips on Medical Pet Care",
+          "url": "https://www.emergencyvet.com.au/content/dam/pdfs/AEC%20First%20Aid%20Booklet_2023_Update_Online.pdf"
+        },
+        {
+          "name": "Australian Paralysis Tick Advisory Panel: 2024 update on tick paralysis of dogs and cats",
+          "url": "https://vetapedia.com.au/wp-content/uploads/2024/08/2024_Guidelines_Tick_Paralysis.pdf"
+        }
+      ],
+      "disclaimer": "This guide provides general information for dog and cat owners in Australia. It is not a diagnosis and does not replace advice from a veterinarian who can examine your pet. If you are unsure, call a vet."
+    },
+    {
+      "slug": "snake-bites-pets-australia",
+      "path": "/guides/snake-bites-pets-australia",
+      "title": "Snake bites in dogs and cats: what to do in Australia",
+      "metaTitle": "Snake Bites in Dogs and Cats: Australian Guide — Vet After Hours",
+      "metaDescription": "Recognise snake bite signs in dogs and cats and learn the first-aid steps to take in Australia, including why a pet that seems to recover still needs a vet.",
+      "eyebrow": "First aid",
+      "summary": "The warning signs of snake bite in dogs and cats, and the calm, simple steps that help you get your pet to treatment quickly.",
+      "readingTime": "6 min read",
+      "updatedDate": "2026-12-28",
+      "image": "/images/guides/snake-bites-pets-australia.jpg",
+      "imageAlt": "A golden dog walking calmly on a lead beside its owner along a grassy Australian bushland trail in golden afternoon light",
+      "quickAction": {
+        "heading": "Need help now?",
+        "text": "If you suspect a snake bite, keep your pet as calm and still as possible, carry them to the car and call an emergency vet on the way. Go even if your pet seems to have recovered.",
+        "link": {
+          "label": "Find your nearest after-hours vet",
+          "href": "/"
+        }
+      },
+      "sections": [
+        {
+          "heading": "Venomous snakes and Australian pets",
+          "paragraphs": [
+            "Venomous snakes live throughout Australia, in rural areas, outer suburbs and city backyards. Snakes are generally more active in warmer weather, although in parts of the north they can be active throughout the year. Most snakes prefer to avoid people and animals, but a curious dog or a hunting cat can get too close.",
+            "Brown snakes, including the eastern brown snake, and tiger snakes cause many of the serious snake bites seen in Australian pets. Red-bellied black snakes are another common cause. Taipans and death adders bite pets less often, but their venom is also dangerous. The species vary by region: for example, dugites are found in south-western Western Australia, and tiger snakes occur in Tasmania.",
+            "You may never see the snake or find a bite mark. Snake teeth are small, and fang marks can be hidden by fur or swelling. Bites are often around the head, neck and front legs, but they can occur anywhere."
+          ]
+        },
+        {
+          "heading": "The trap of apparent recovery",
+          "paragraphs": [
+            "Some pets, particularly dogs, suddenly collapse, vomit or become weak within minutes of a venomous bite. They may then appear to get back to normal for a while. These early signs are known as pre-paralytic signs.",
+            "This apparent recovery is misleading. The venom can still be affecting the body, and paralysis and breathing problems may follow. If your pet collapses or vomits suddenly outdoors and then seems better, treat it as a possible snake bite and seek emergency care immediately."
+          ],
+          "warning": "Do not wait at home to see whether symptoms return. Early treatment gives a pet the best chance of recovery."
+        },
+        {
+          "heading": "Signs of snake bite in dogs",
+          "paragraphs": [
+            "The signs depend on the snake, the amount of venom and where the pet was bitten. Dogs may cry out or suddenly become anxious, or they may show no obvious reaction at the moment of the bite. Common signs include:"
+          ],
+          "bullets": [
+            "Sudden weakness, wobbliness or collapse, sometimes followed by apparent recovery.",
+            "Vomiting, panting or excessive drooling.",
+            "Muscle shaking or twitching.",
+            "Dilated pupils or reduced blinking.",
+            "Loss of bladder or bowel control.",
+            "Fast or difficult breathing, or paralysis.",
+            "Bleeding from the nose, mouth or bite site, or dark or bloody urine."
+          ]
+        },
+        {
+          "heading": "Signs of snake bite in cats",
+          "paragraphs": [
+            "Cats are often bitten when nobody is watching, and their signs can be quieter and more varied. A cat may come inside unusually subdued, hide, or refuse food. Loss of appetite is a particularly common sign in cats.",
+            "Other signs in cats include weakness in the back legs, an unsteady walk, disorientation, widely dilated pupils, drooling and laboured breathing. Some cats develop swelling around the face or head. In severe cases, a cat may be unable to move normally while still being able to vocalise or move its tail.",
+            "Signs usually begin within minutes to hours, but they can occasionally be delayed. If your cat becomes suddenly weak or unusually quiet after being outside, contact a vet and mention that a snake bite is possible."
+          ]
+        },
+        {
+          "heading": "What to do immediately",
+          "paragraphs": [
+            "Movement helps venom spread through the body, so the main goal of first aid is to keep your pet still and get them to a vet as quickly as possible."
+          ],
+          "bullets": [
+            "Move yourself and your pet away from the snake if it is safe to do so.",
+            "Keep your pet calm and quiet. Speak gently and restrict their movement.",
+            "Carry your pet to the car. Put cats and small dogs in a carrier, and use a blanket to lift a large dog with another person's help.",
+            "Call an emergency vet ahead of time. Tell them you suspect a snake bite so they can prepare for your arrival, including having antivenom ready if it is needed.",
+            "Note the time of the bite, or the time you first noticed signs, and write down any changes you see.",
+            "If you can clearly see a bite on a lower leg and know how to apply a firm pressure bandage, you can do so without delaying the trip. Never bandage around the neck, chest or head."
+          ],
+          "tip": "If your pet is wearing a collar and the bite may be on the face or neck, remove the collar in case the area swells. Approach an injured pet carefully, because pain can cause even a calm animal to bite."
+        },
+        {
+          "heading": "What not to do",
+          "paragraphs": [
+            "Well-meant first aid can waste time or cause harm. Avoid the following:"
+          ],
+          "bullets": [
+            "Do not try to catch, kill or closely approach the snake to identify it. Snakes are protected native animals, and even a snake that appears dead can still bite.",
+            "Do not wash or clean the bite site. Venom left on the fur or skin may help the vet identify the type of snake.",
+            "Do not cut the wound or try to suck out the venom.",
+            "Do not apply a tourniquet.",
+            "Do not let your pet walk to the car or exercise.",
+            "Do not give food, water or any medication unless a vet tells you to."
+          ]
+        },
+        {
+          "heading": "What happens at the vet",
+          "paragraphs": [
+            "The vet will examine your pet and may run tests to look for signs of envenomation. Treatment can include antivenom, intravenous fluids, oxygen and, in severe cases, help with breathing. Pets are usually monitored in hospital because signs can progress after arrival.",
+            "If you happened to see the snake, describe it to the vet. A photo taken from a safe distance can help, but it is not essential. Do not delay leaving to take one. Bites from non-venomous snakes should also be checked, as any bite can cause a wound or infection."
+          ]
+        },
+        {
+          "heading": "Reducing the chance of a snake bite",
+          "paragraphs": [
+            "Keep grass short and clear away woodpiles, sheets of metal and other clutter where snakes can shelter. Pick up leftover pet food, which can attract rodents. On walks, keep dogs on a lead near long grass, dense vegetation and water.",
+            "Keeping cats indoors or in a secure enclosure is the safest option for them. If you find a snake in your yard, bring pets inside and contact a licensed snake catcher if the snake needs to be removed."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "My dog collapsed and then seemed fine. Could it still be a snake bite?",
+          "a": "Yes. Some pets collapse or vomit shortly after a snake bite and then appear to recover before becoming paralysed. Take your pet to an emergency vet immediately."
+        },
+        {
+          "q": "Do I need to identify the snake before going to the vet?",
+          "a": "No. Vets can assess your pet and use tests to help decide on treatment. Trying to catch or kill a snake puts you at risk and delays care."
+        },
+        {
+          "q": "Can a pet be bitten by a snake in winter?",
+          "a": "Yes, although bites are more common in warmer months. Snakes may still be active on warm winter days, and in northern Australia they can be active all year."
+        },
+        {
+          "q": "Should I wash a snake bite on my pet?",
+          "a": "No. Leave the bite site alone, keep your pet still and go straight to a vet. Washing can remove venom traces that may help with identification."
+        }
+      ],
+      "relatedStates": [
+        {
+          "label": "Queensland after-hours vets",
+          "href": "/states/qld"
+        },
+        {
+          "label": "New South Wales after-hours vets",
+          "href": "/states/nsw"
+        },
+        {
+          "label": "Victoria after-hours vets",
+          "href": "/states/vic"
+        },
+        {
+          "label": "Western Australia after-hours vets",
+          "href": "/states/wa"
+        },
+        {
+          "label": "South Australia after-hours vets",
+          "href": "/states/sa"
+        },
+        {
+          "label": "Tasmania after-hours vets",
+          "href": "/states/tas"
+        },
+        {
+          "label": "ACT after-hours vets",
+          "href": "/states/act"
+        },
+        {
+          "label": "Northern Territory after-hours vets",
+          "href": "/states/nt"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "label": "Emergency vet or wait until morning?",
+          "href": "/guides/emergency-vet-or-wait"
+        },
+        {
+          "label": "Paralysis ticks in Australia",
+          "href": "/guides/paralysis-ticks-australia"
+        },
+        {
+          "label": "Pet emergency kit checklist",
+          "href": "/guides/pet-emergency-kit-australia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RSPCA Knowledgebase: My pet has been bitten by a snake, what should I do?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/my-pet-has-been-bitten-by-a-snake-what-should-i-do"
+        },
+        {
+          "name": "RSPCA Australia: Protecting your pets from snakes",
+          "url": "https://www.rspca.org.au/latest-news/blog/protecting-pets-from-snakes/"
+        },
+        {
+          "name": "Lort Smith Animal Hospital: Snake bite in cats",
+          "url": "https://lortsmith.com/need-help-now/cat/bites-stings/snake-bite/"
+        },
+        {
+          "name": "Padula Serums: Snakebite in animals in Australia",
+          "url": "https://www.padulaserums.com.au/info/snakebite"
+        },
+        {
+          "name": "Animal Emergency Centre: First Aid – Hints & Tips on Medical Pet Care",
+          "url": "https://www.emergencyvet.com.au/content/dam/pdfs/AEC%20First%20Aid%20Booklet_2023_Update_Online.pdf"
+        },
+        {
+          "name": "Australian Red Cross: Essential Pet First Aid Guide",
+          "url": "https://www.redcross.org.au/globalassets/corporatecms-migration/first-aid/pet-first-aid/essential-pet-first-aid-guide-2022.pdf"
+        }
+      ],
+      "disclaimer": "This guide provides general information for dog and cat owners in Australia. It is not a diagnosis and does not replace advice from a veterinarian who can examine your pet. If you are unsure, call a vet."
+    },
+    {
+      "slug": "toxic-foods-plants-pets-australia",
+      "path": "/guides/toxic-foods-plants-pets-australia",
+      "title": "Toxic foods, plants and household poisons for pets in Australia",
+      "metaTitle": "Toxic Foods and Plants for Pets in Australia — Vet After Hours",
+      "metaDescription": "Common poisons for Australian dogs and cats, from grapes, xylitol and lilies to rat bait and medicines, and what to do if your pet is exposed.",
+      "eyebrow": "Poisons",
+      "summary": "Everyday foods, garden plants and household products that can poison dogs and cats, and the steps to take if your pet eats something harmful.",
+      "readingTime": "5 min read",
+      "updatedDate": "2026-12-28",
+      "image": "/images/guides/toxic-foods-plants-pets-australia.jpg",
+      "imageAlt": "A curious tabby cat sitting on a chair beside a sunny kitchen benchtop, looking towards a vase of white lilies and a bowl of grapes",
+      "quickAction": {
+        "heading": "Need help now?",
+        "text": "If your pet has eaten something potentially poisonous, call a vet now, even if they seem well. The Animal Poisons Helpline is also available 24/7 on 1300 869 738. Do not make your pet vomit unless a vet tells you to.",
+        "link": {
+          "label": "Find your nearest after-hours vet",
+          "href": "/"
+        }
+      },
+      "sections": [
+        {
+          "heading": "What to do if your pet may have been poisoned",
+          "paragraphs": [
+            "Many poisonings happen at home, often with ordinary food, flowers or medicines. Some poisons cause serious damage before any signs appear, so act as soon as you suspect an exposure.",
+            "Move your pet away from the substance and remove any remaining material if you can do so safely. Then call your vet or an emergency vet. The Animal Poisons Helpline (animalpoisons.com.au) also provides advice across Australia on 1300 869 738, 24 hours a day, seven days a week. Its consultations are a paid service.",
+            "If your pet has collapsed, is having a seizure, is unconscious or is struggling to breathe, go straight to an emergency vet and call ahead."
+          ],
+          "bullets": [
+            "Keep the packaging, or take a photo of the food, plant or product.",
+            "Estimate how much your pet may have eaten and note when it happened.",
+            "Have your pet's approximate weight, age and current symptoms ready.",
+            "Tell the vet about any treatment you have already given."
+          ],
+          "warning": "Do not induce vomiting or give home remedies such as salt, milk or oil unless a veterinarian or the Animal Poisons Helpline specifically instructs you to. For some substances, vomiting can cause further injury."
+        },
+        {
+          "heading": "Foods that are dangerous to dogs and cats",
+          "paragraphs": [
+            "The effect of a food depends on the type and amount eaten and on your pet's size and health. There is no need to work out a safe amount yourself; call for advice."
+          ],
+          "bullets": [
+            "Grapes, raisins, sultanas and currants: these can cause kidney injury in dogs. They are also hidden in fruit cake, mince pies, hot cross buns, muesli and trail mix.",
+            "Xylitol: this sweetener, sometimes labelled 967, is found in some sugar-free gum, lollies, baked goods, toothpaste and peanut butter. In dogs it can cause a dangerous drop in blood sugar and liver damage. Check the label before sharing any peanut butter.",
+            "Chocolate: contains theobromine, which dogs process poorly. Cocoa powder, baking chocolate and dark chocolate are the most dangerous. Signs include vomiting, restlessness, tremors and seizures.",
+            "Onions, garlic, leeks and chives: raw, cooked or powdered, these can damage red blood cells and lead to anaemia. Watch for them in leftovers, gravy, stuffing and sauces.",
+            "Macadamia nuts: these can make dogs unwell, causing weakness, vomiting and tremors. They may also be mixed into chocolate products.",
+            "Cooked bones and fatty leftovers: cooked bones can splinter and cause choking, internal injury or a blockage. Fatty scraps from the barbecue or roast can trigger pancreatitis, a painful inflammation of the pancreas."
+          ]
+        },
+        {
+          "heading": "Poisonous plants in homes and gardens",
+          "paragraphs": [
+            "Lilies are extremely dangerous to cats. True lilies (Lilium), such as Easter, Asiatic, tiger and Stargazer lilies, and daylilies (Hemerocallis) can cause kidney failure. All parts of the plant are toxic, including the petals, leaves, stems and pollen. Pollen that lands on a cat's coat can be swallowed during grooming, and the water in a vase of lilies is also considered a risk. If you have cats, the safest choice is to keep these flowers out of your home and garden.",
+            "Other plants sold as lilies, such as peace lilies, can also harm pets by irritating the mouth and throat. If a cat has had any contact with a lily, seek veterinary care immediately.",
+            "Sago palms and other cycads, including zamia palms, are common in Australian gardens. Every part of these plants is toxic, and the seeds are especially dangerous. Eating them can cause vomiting and severe liver failure.",
+            "Before bringing a new indoor plant or bouquet home, check whether it is safe for your pets. Wild mushrooms appearing on lawns after rain should also be kept away from animals."
+          ]
+        },
+        {
+          "heading": "Household and garden poisons",
+          "paragraphs": [
+            "Many household products are harmful if swallowed, inhaled or absorbed through the skin."
+          ],
+          "bullets": [
+            "Rat and mouse bait: many baits stop blood from clotting normally. Signs such as weakness, bruising or bleeding may not appear for several days, so call a vet as soon as you know your pet has eaten bait.",
+            "Snail and slug pellets: some contain metaldehyde, which can cause drooling, wobbliness, tremors and seizures.",
+            "Human medications: paracetamol and ibuprofen are toxic to dogs and cats, and cats are particularly sensitive. Never give your pet human medicine unless a vet directs you to.",
+            "Dog flea and tick treatments: products containing permethrin can seriously poison cats, including through contact with a recently treated dog.",
+            "Other hazards: cleaning products, fertilisers, insecticides, car coolant and essential oils should all be stored securely."
+          ]
+        },
+        {
+          "heading": "Signs of poisoning to watch for",
+          "paragraphs": [
+            "Possible signs include drooling, vomiting, diarrhoea, restlessness, weakness, wobbliness, tremors, pale gums, changes in thirst or urination, seizures and collapse. These signs have many possible causes, but any sudden change after a possible exposure needs urgent advice.",
+            "A pet that looks normal is not necessarily out of danger. With grapes, lilies and some rat baits, serious effects can be delayed."
+          ]
+        },
+        {
+          "heading": "Making your home safer",
+          "paragraphs": [
+            "Store food, medicines and chemicals in closed cupboards, and keep handbags and backpacks off the floor, as they often contain gum, lollies or tablets. Use bins with secure lids, especially after barbecues and holidays, and ask visitors not to feed your pets.",
+            "Choose pet-safe pest control where possible, and keep pets out of areas where baits or garden chemicals have been applied. Save your vet's number and the Animal Poisons Helpline number in your phone so they are easy to find."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is the Animal Poisons Helpline available after hours?",
+          "a": "Yes. The Animal Poisons Helpline is available 24 hours a day, seven days a week, throughout Australia on 1300 869 738. Consultations are charged, and you can also call your vet or an emergency veterinary clinic directly."
+        },
+        {
+          "q": "Should I make my dog vomit after eating chocolate?",
+          "a": "No, not unless a vet or the Animal Poisons Helpline tells you to. Whether vomiting is appropriate depends on what was eaten, how long ago and how your dog is behaving."
+        },
+        {
+          "q": "Can lily pollen really harm a cat?",
+          "a": "Yes. Pollen from true lilies and daylilies can fall onto a cat's fur and be swallowed when the cat grooms. Even a small exposure can cause kidney failure, so seek veterinary care immediately."
+        },
+        {
+          "q": "My pet ate something toxic but seems fine. Should I still call?",
+          "a": "Yes. Some poisons take hours or days to cause visible signs, and early treatment is often more effective. Call a vet or the Animal Poisons Helpline for advice."
+        }
+      ],
+      "relatedStates": [
+        {
+          "label": "Queensland after-hours vets",
+          "href": "/states/qld"
+        },
+        {
+          "label": "New South Wales after-hours vets",
+          "href": "/states/nsw"
+        },
+        {
+          "label": "Victoria after-hours vets",
+          "href": "/states/vic"
+        },
+        {
+          "label": "Western Australia after-hours vets",
+          "href": "/states/wa"
+        },
+        {
+          "label": "South Australia after-hours vets",
+          "href": "/states/sa"
+        },
+        {
+          "label": "Tasmania after-hours vets",
+          "href": "/states/tas"
+        },
+        {
+          "label": "ACT after-hours vets",
+          "href": "/states/act"
+        },
+        {
+          "label": "Northern Territory after-hours vets",
+          "href": "/states/nt"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "label": "Emergency vet or wait until morning?",
+          "href": "/guides/emergency-vet-or-wait"
+        },
+        {
+          "label": "Snake bites in dogs and cats",
+          "href": "/guides/snake-bites-pets-australia"
+        },
+        {
+          "label": "Pet emergency kit checklist",
+          "href": "/guides/pet-emergency-kit-australia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Animal Poisons Helpline",
+          "url": "https://www.animalpoisons.com.au/"
+        },
+        {
+          "name": "Animal Poisons Helpline: Frequently asked questions",
+          "url": "https://www.animalpoisons.com.au/faqs/"
+        },
+        {
+          "name": "Animal Poisons Helpline: Calling the Animal Poisons Helpline",
+          "url": "https://www.animalpoisons.com.au/calling-the-animal-poisons-centre/"
+        },
+        {
+          "name": "Animal Poisons Helpline: Xylitol",
+          "url": "https://www.animalpoisons.com.au/commonpoisons/xylitol/"
+        },
+        {
+          "name": "RSPCA Australia: Sharing is not always caring – foods to keep away from your pets",
+          "url": "https://www.rspca.org.au/latest-news/blog/sharing-is-not-always-caring-foods-to-keep-away-from-your-pets/"
+        },
+        {
+          "name": "RSPCA Knowledgebase: What are common household dangers for pets?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/what-are-common-household-dangers-for-pets"
+        },
+        {
+          "name": "RSPCA Knowledgebase: Are lilies toxic to cats?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/household-and-garden-dangers/are-lilies-toxic-to-cats"
+        },
+        {
+          "name": "WAVES: Cycads, sago palm and zamia palm toxicity",
+          "url": "https://wavets.com.au/cycads-sago-palm-and-zamia-palm-toxicity/"
+        },
+        {
+          "name": "Animal Emergency Centre: First Aid – Hints & Tips on Medical Pet Care",
+          "url": "https://www.emergencyvet.com.au/content/dam/pdfs/AEC%20First%20Aid%20Booklet_2023_Update_Online.pdf"
+        },
+        {
+          "name": "SASH Vets: Emergency vet hospital",
+          "url": "https://sashvets.com/services/emergency-vet-hospital/"
+        }
+      ],
+      "disclaimer": "This guide provides general information for dog and cat owners in Australia. It is not a diagnosis and does not replace advice from a veterinarian who can examine your pet. If you are unsure, call a vet."
+    },
+    {
+      "slug": "pet-heatstroke-australia",
+      "path": "/guides/pet-heatstroke-australia",
+      "title": "Heatstroke in dogs and cats: warning signs and first aid",
+      "metaTitle": "Heatstroke in Dogs and Cats: Signs and First Aid — Vet After Hours",
+      "metaDescription": "Recognise heatstroke in dogs and cats during Australian summers, learn how to cool your pet safely and find out when to seek emergency veterinary care.",
+      "eyebrow": "Summer safety",
+      "summary": "How to recognise overheating, cool your pet safely and prevent heatstroke during hot and humid Australian weather.",
+      "readingTime": "6 min read",
+      "updatedDate": "2026-12-28",
+      "image": "/images/guides/pet-heatstroke-australia.jpg",
+      "imageAlt": "A golden retriever drinking water from a ceramic bowl in the shade of an Australian backyard veranda on a sunny day",
+      "quickAction": {
+        "heading": "Need help now?",
+        "text": "If your pet may have heatstroke, move them out of the heat and start cooling them with cool tap water and airflow straight away. Call an emergency vet and take your pet in, even if they seem to improve.",
+        "link": {
+          "label": "Find your nearest after-hours vet",
+          "href": "/"
+        }
+      },
+      "sections": [
+        {
+          "heading": "Why Australian summers put pets at risk",
+          "paragraphs": [
+            "Heatstroke happens when a pet's body temperature rises beyond the point where they can cool themselves. Dogs and cats mainly cool down by panting, which becomes less effective in hot, humid weather. Heatstroke can damage the brain, kidneys and other organs, and it is always an emergency.",
+            "Any dog or cat can overheat, but some are at greater risk. Flat-faced breeds such as pugs, French bulldogs and bulldogs, and flat-faced cats such as Persians, have narrower airways and struggle to pant effectively. Puppies, kittens, senior pets, overweight animals, pets with thick coats and those with heart or breathing problems also need extra care.",
+            "Heatstroke does not only happen on extreme days. A dog playing fetch or running on a warm afternoon can overheat through exercise, and humid conditions make it harder to cool down. Pets can also become trapped in hot sheds, laundries, enclosed verandas or caravans."
+          ]
+        },
+        {
+          "heading": "Warning signs of heatstroke",
+          "paragraphs": [
+            "Panting after exercise or on a warm day can be normal if your pet settles quickly once resting in a cool place. Be concerned if panting is heavy, frantic or does not ease."
+          ],
+          "bullets": [
+            "Excessive, relentless panting or rapid breathing.",
+            "Heavy drooling, sometimes with thick saliva.",
+            "Bright red gums or tongue. As the condition worsens, gums may become pale, grey or blue.",
+            "Restlessness, agitation or unusual lethargy.",
+            "Wobbliness, weakness, confusion or stumbling.",
+            "Vomiting or diarrhoea, which may contain blood.",
+            "Tremors, seizures or collapse."
+          ],
+          "warning": "Cats usually show heat stress less obviously than dogs. A cat that is panting or breathing with its mouth open, lying flat and unresponsive, or unusually weak in hot weather needs urgent attention. You do not need to measure your pet's temperature before acting."
+        },
+        {
+          "heading": "How to cool your pet safely",
+          "paragraphs": [
+            "Start cooling immediately. Cooling your pet before and during the trip to the vet limits further harm, so do not wait until you arrive at the clinic to begin."
+          ],
+          "bullets": [
+            "Stop all activity and move your pet into shade or a cool indoor area.",
+            "Wet your pet's coat thoroughly with cool or tepid tap water. Use a hose, shower, or pour water over them, paying attention to the neck, belly, groin and inner thighs.",
+            "Create airflow with a fan, the car's air conditioning or a breeze. Moving air helps the water evaporate and carry heat away.",
+            "Call an emergency vet while cooling, or ask someone else to call, and tell them you are coming with a suspected heatstroke.",
+            "Continue cooling during the journey if another person can do so safely, and keep the air conditioning on."
+          ],
+          "warning": "Do not use ice or ice-cold water. Do not drape wet towels over your pet and leave them there, because towels can warm up and trap heat. Keep pouring or applying fresh cool water instead.",
+          "tip": "If your pet is alert and wants to drink, offer small amounts of cool water. Never force water into your pet's mouth, especially if they are weak, drowsy or vomiting."
+        },
+        {
+          "heading": "Why your pet still needs a vet",
+          "paragraphs": [
+            "A pet may look much better once they have been cooled, but heatstroke can cause internal problems that appear hours later. These include kidney injury, damage to the gut, abnormal heart rhythms and problems with blood clotting. A vet can assess your pet, provide fluids and other treatment, and monitor for complications.",
+            "Tell the clinic what happened, roughly how long your pet was exposed to the heat and what cooling you have done. If you have taken a temperature reading without delaying care, share that too.",
+            "If your pet is collapsed or having a seizure, keep cooling and get to a vet as quickly as possible. Carry your pet if you can, rather than making them walk."
+          ]
+        },
+        {
+          "heading": "Never leave a pet in a parked car",
+          "paragraphs": [
+            "The inside of a parked car heats up very quickly, even on a mild day. Parking in the shade or leaving the windows slightly open does not keep a pet safe. Dogs travelling on the back of a ute can also suffer from heat and burn their paws on a hot tray.",
+            "If you cannot take your pet with you, leave them at home in a cool place. If you see an animal in distress in a hot car, contact your local RSPCA or the police urgently.",
+            "The same care applies to caravans, camper trailers and tents. Check how hot they become during the day, and do not rely on ventilation alone if the weather is warm."
+          ]
+        },
+        {
+          "heading": "Preventing heatstroke at home and on walks",
+          "paragraphs": [
+            "A few changes to your routine can greatly reduce the risk during summer."
+          ],
+          "bullets": [
+            "Walk dogs early in the morning or later in the evening, when the air and ground are cooler. On very hot or humid days, skip strenuous exercise altogether.",
+            "Test the pavement with the back of your hand. If you cannot hold it there comfortably for a few seconds, it is too hot for your pet's paws. Hot sand can also burn.",
+            "Provide several bowls of fresh water in the shade, and refill them often.",
+            "Make sure outdoor pets always have shade that moves with the sun, along with good airflow. Bring pets inside during heatwaves if indoors is cooler.",
+            "Brush out loose fur regularly to help air circulate through the coat.",
+            "Take water on walks, outings and road trips, and rest often in the shade.",
+            "Give cats access to a cool room, and never leave them shut in a hot sunroom or garage."
+          ],
+          "tip": "Check the Bureau of Meteorology forecast before planning longer walks or trips. If a heatwave is expected, decide in advance where your pets will spend the hottest part of the day."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should I cool my dog first or drive straight to the vet?",
+          "a": "Start cooling immediately, then continue cooling on the way to the vet where possible. Call the clinic to let them know you are coming. Do not delay the trip for a prolonged cooling session at home."
+        },
+        {
+          "q": "Can I use ice to cool down an overheated pet?",
+          "a": "RSPCA Australia advises using tepid or cool water rather than ice or ice-cold water. Combine cool water with airflow from a fan or air conditioning."
+        },
+        {
+          "q": "Can cats get heatstroke?",
+          "a": "Yes. Cats are less commonly affected than dogs, but they can overheat, particularly in enclosed spaces without ventilation. Flat-faced, long-haired and senior cats are more vulnerable."
+        },
+        {
+          "q": "My pet seems normal after cooling down. Do they still need a vet?",
+          "a": "Yes. Heatstroke can cause internal damage that is not immediately obvious. Have your pet checked by a vet even if they appear to recover."
+        }
+      ],
+      "relatedStates": [
+        {
+          "label": "Queensland after-hours vets",
+          "href": "/states/qld"
+        },
+        {
+          "label": "New South Wales after-hours vets",
+          "href": "/states/nsw"
+        },
+        {
+          "label": "Victoria after-hours vets",
+          "href": "/states/vic"
+        },
+        {
+          "label": "Western Australia after-hours vets",
+          "href": "/states/wa"
+        },
+        {
+          "label": "South Australia after-hours vets",
+          "href": "/states/sa"
+        },
+        {
+          "label": "Tasmania after-hours vets",
+          "href": "/states/tas"
+        },
+        {
+          "label": "ACT after-hours vets",
+          "href": "/states/act"
+        },
+        {
+          "label": "Northern Territory after-hours vets",
+          "href": "/states/nt"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "label": "Emergency vet or wait until morning?",
+          "href": "/guides/emergency-vet-or-wait"
+        },
+        {
+          "label": "Pet emergency kit checklist",
+          "href": "/guides/pet-emergency-kit-australia"
+        },
+        {
+          "label": "Snake bites in dogs and cats",
+          "href": "/guides/snake-bites-pets-australia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RSPCA Australia: Keeping your pet safe during the heat",
+          "url": "https://www.rspca.org.au/latest-news/blog/keeping-your-pet-safe-during-heat/"
+        },
+        {
+          "name": "RSPCA NSW: Heat stress",
+          "url": "https://www.rspcansw.org.au/information-and-advice/caring-for-animals/pet-hazards/heat-stress/"
+        },
+        {
+          "name": "VECA: Canine heat stroke",
+          "url": "https://www.veca.com.au/post/canine-heat-stroke"
+        },
+        {
+          "name": "Animal Referral & Emergency Network: First aid for dogs and cats with heat stroke",
+          "url": "https://www.emergencyvet.com.au/resource-centre/emergency-first-aid/heat-stroke-in-pets.html"
+        },
+        {
+          "name": "Australian Red Cross: Essential Pet First Aid Guide",
+          "url": "https://www.redcross.org.au/globalassets/corporatecms-migration/first-aid/pet-first-aid/essential-pet-first-aid-guide-2022.pdf"
+        }
+      ],
+      "disclaimer": "This guide provides general information for dog and cat owners in Australia. It is not a diagnosis and does not replace advice from a veterinarian who can examine your pet. If you are unsure, call a vet."
+    },
+    {
+      "slug": "pet-emergency-kit-australia",
+      "path": "/guides/pet-emergency-kit-australia",
+      "title": "Pet emergency kit checklist for Australian homes and road trips",
+      "metaTitle": "Pet Emergency Kit Checklist for Australia — Vet After Hours",
+      "metaDescription": "A practical pet emergency kit checklist for Australian homes, road trips and caravanning, covering vet contacts, records, first-aid supplies and travel.",
+      "eyebrow": "Preparedness",
+      "summary": "What to pack for your dog or cat so you are ready for an after-hours emergency at home, on a road trip or during a bushfire or flood.",
+      "readingTime": "5 min read",
+      "updatedDate": "2026-12-28",
+      "image": "/images/guides/pet-emergency-kit-australia.jpg",
+      "imageAlt": "A neatly arranged pet first-aid kit on a wooden table, with gauze, a plain bottle, a folded towel, a lead, a small metal tool and a collapsible water bowl",
+      "quickAction": {
+        "heading": "Need help now?",
+        "text": "If your pet is injured or seriously unwell right now, call an emergency vet. Take your pet with you rather than spending time gathering supplies.",
+        "link": {
+          "label": "Find your nearest after-hours vet",
+          "href": "/"
+        }
+      },
+      "sections": [
+        {
+          "heading": "Why keep a pet emergency kit",
+          "paragraphs": [
+            "When a pet becomes unwell at night, it helps to have the essentials in one place. A basic kit supports simple first aid, makes transport safer and gives the vet the information they need. It is also useful if you have to leave home quickly because of a bushfire, flood, cyclone or power outage.",
+            "Keep a main kit at home and a smaller version in the car if you travel often with your pet. Store the home kit somewhere cool, dry and easy to reach, and make sure everyone in the household knows where it is. First aid is only a short-term measure: it does not replace veterinary care."
+          ]
+        },
+        {
+          "heading": "Contacts and important records",
+          "paragraphs": [
+            "Write down the details below and keep a printed copy in a waterproof bag. Save the same information on your phone, but do not rely on your phone alone, as batteries run flat and mobile reception can be poor in regional areas."
+          ],
+          "bullets": [
+            "Your regular vet's phone number and address.",
+            "The nearest 24-hour emergency veterinary hospital and at least one back-up after-hours clinic. Check their hours, and note whether you need to call before arriving.",
+            "The Animal Poisons Helpline: 1300 869 738, available 24/7.",
+            "Your pet's microchip number and the microchip registry, plus council registration details.",
+            "Copies of vaccination certificates, relevant medical history and a list of current medications with doses.",
+            "Pet insurance details, if you have a policy.",
+            "Recent photos of your pet, including a photo of you together, which can help prove ownership if you are separated.",
+            "A trusted person who could collect or care for your pet if you are unable to get home."
+          ],
+          "tip": "Put a one-page summary of your pet's details and emergency contacts on the fridge. Include any allergies, existing conditions and the name of each medication."
+        },
+        {
+          "heading": "First-aid supplies",
+          "paragraphs": [
+            "You can assemble a useful first-aid kit from basic supplies. Ask your vet to show you how to use anything you are unsure about, such as a tick remover or a thermometer."
+          ],
+          "bullets": [
+            "Sterile gauze pads and non-stick dressings for covering wounds and applying pressure to bleeding.",
+            "Conforming bandages, a cohesive bandage and adhesive tape. Bandages should be secure but not tight.",
+            "Sterile saline for gently flushing minor grazes.",
+            "A tick remover and a small container with a lid, so you can keep a removed tick for the vet.",
+            "Disposable gloves, blunt-ended scissors and tweezers.",
+            "A digital thermometer kept only for your pet, with water-based lubricant.",
+            "Clean towels and a warm blanket. Towels can be used to wrap a cat, lift an injured animal or keep your pet warm.",
+            "Your pet's prescribed medications, kept in their original packaging."
+          ],
+          "warning": "Do not add human painkillers to your pet's kit for use on your pet. Medicines such as paracetamol and ibuprofen can poison dogs and cats. Do not wash a suspected snake bite with saline or anything else; keep your pet still and go to a vet."
+        },
+        {
+          "heading": "Safe handling and transport",
+          "paragraphs": [
+            "A frightened or painful animal may try to escape, bite or scratch. Keep a carrier or crate accessible for each cat and small dog, and get your pet used to it beforehand by leaving it open with familiar bedding inside.",
+            "Pack a spare collar or harness with an ID tag showing your mobile number, a lead and a slip lead. A well-fitted muzzle can help when handling an injured dog, but introduce it gradually while your dog is calm. Never muzzle an animal that is vomiting, struggling to breathe or overheating. For cats, a towel or carrier is usually the safer option.",
+            "For a large dog that cannot walk, a sturdy blanket can serve as a stretcher for two people."
+          ]
+        },
+        {
+          "heading": "Road trips and caravanning in Australia",
+          "paragraphs": [
+            "Long distances, heat and limited veterinary services make planning especially important when travelling with pets. Before you leave, look up emergency vets along your route and near each stop. In many regional areas there is no 24-hour hospital, and the nearest clinic may require a phone call first."
+          ],
+          "bullets": [
+            "Carry more drinking water than you expect to need, plus a portable bowl. Keep extra water for cooling your pet in hot weather.",
+            "Bring your pet's usual food, enough for the trip plus a few spare days, and all regular medications.",
+            "Ask your vet about tick, flea and worm prevention for the regions you will visit. Check your pet for ticks daily in affected areas.",
+            "Plan rest stops in the shade and never leave your pet in a parked car, even briefly.",
+            "Secure your pet with a suitable harness, crate or carrier while driving.",
+            "Check that your pet's microchip details and ID tag are current before departure.",
+            "Pack waste bags, paper towel and, for cats, a portable litter tray and litter."
+          ]
+        },
+        {
+          "heading": "Bushfires, floods and other disasters",
+          "paragraphs": [
+            "Include your pets in your household emergency plan. RSPCA Australia recommends preparing supplies for each animal, including at least a week's supply of food that does not need refrigeration and a separate supply of water. Arrange somewhere your pets can go, such as a friend's home or a boarding facility, and leave early if an emergency threatens.",
+            "Check your kit every six months and before any long trip. Replace expired food, medication and sterile supplies, refresh stored water, and confirm that the clinic details and contact numbers are still correct."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How often should I check my pet's emergency kit?",
+          "a": "Check it about every six months and before travelling. Replace expired items, update records and confirm that your after-hours vet contacts are still correct."
+        },
+        {
+          "q": "Do I need a separate kit for the car?",
+          "a": "A smaller travel kit is useful if you often take your pet out. At a minimum, carry water, a bowl, a lead or carrier, a towel, basic first-aid supplies and your vet contacts."
+        },
+        {
+          "q": "What should I do if I need to evacuate without much warning?",
+          "a": "Take your pets with you if it is safe to do so, along with their carrier, leads and essential medication. Follow the instructions of emergency services and leave early whenever possible."
+        },
+        {
+          "q": "Can I use a human first-aid kit for my pet?",
+          "a": "Some items, such as gauze, bandages and saline, are useful for both. Keep a separate pet kit so supplies are together, and never give your pet human medicines from a household kit unless a vet tells you to."
+        }
+      ],
+      "relatedStates": [
+        {
+          "label": "Queensland after-hours vets",
+          "href": "/states/qld"
+        },
+        {
+          "label": "New South Wales after-hours vets",
+          "href": "/states/nsw"
+        },
+        {
+          "label": "Victoria after-hours vets",
+          "href": "/states/vic"
+        },
+        {
+          "label": "Western Australia after-hours vets",
+          "href": "/states/wa"
+        },
+        {
+          "label": "South Australia after-hours vets",
+          "href": "/states/sa"
+        },
+        {
+          "label": "Tasmania after-hours vets",
+          "href": "/states/tas"
+        },
+        {
+          "label": "ACT after-hours vets",
+          "href": "/states/act"
+        },
+        {
+          "label": "Northern Territory after-hours vets",
+          "href": "/states/nt"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "label": "Emergency vet or wait until morning?",
+          "href": "/guides/emergency-vet-or-wait"
+        },
+        {
+          "label": "Heatstroke in dogs and cats",
+          "href": "/guides/pet-heatstroke-australia"
+        },
+        {
+          "label": "Paralysis ticks in Australia",
+          "href": "/guides/paralysis-ticks-australia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RSPCA Knowledgebase: What preparations should I make for my pets in case of an emergency?",
+          "url": "https://kb.rspca.org.au/categories/companion-animals/pet-ownership/what-preparations-should-i-make-for-my-pets-in-case-of-an-emergency"
+        },
+        {
+          "name": "Animal Emergency Centre: First Aid – Hints & Tips on Medical Pet Care",
+          "url": "https://www.emergencyvet.com.au/content/dam/pdfs/AEC%20First%20Aid%20Booklet_2023_Update_Online.pdf"
+        },
+        {
+          "name": "Australian Red Cross: Essential Pet First Aid Guide",
+          "url": "https://www.redcross.org.au/globalassets/corporatecms-migration/first-aid/pet-first-aid/essential-pet-first-aid-guide-2022.pdf"
+        },
+        {
+          "name": "Animal Poisons Helpline",
+          "url": "https://www.animalpoisons.com.au/"
+        }
+      ],
+      "disclaimer": "This guide provides general information for dog and cat owners in Australia. It is not a diagnosis and does not replace advice from a veterinarian who can examine your pet. If you are unsure, call a vet.",
+      "checklist": [
+        {
+          "id": "contacts-records",
+          "heading": "Contacts and records",
+          "items": [
+            {
+              "id": "vet-contacts",
+              "label": "Printed list of your regular vet, nearby after-hours and 24-hour clinics, and the Animal Poisons Helpline"
+            },
+            {
+              "id": "microchip",
+              "label": "Microchip number, registry details and council registration"
+            },
+            {
+              "id": "medical-records",
+              "label": "Vaccination certificates, medical history and current medications"
+            },
+            {
+              "id": "photos",
+              "label": "Recent photos of your pet, including one with you"
+            }
+          ]
+        },
+        {
+          "id": "first-aid",
+          "heading": "First-aid supplies",
+          "items": [
+            {
+              "id": "gauze",
+              "label": "Sterile gauze pads and non-stick dressings"
+            },
+            {
+              "id": "bandages",
+              "label": "Conforming bandages, cohesive bandage and adhesive tape"
+            },
+            {
+              "id": "saline",
+              "label": "Sterile saline"
+            },
+            {
+              "id": "tick-remover",
+              "label": "Tick remover and a small sealed container for removed ticks"
+            },
+            {
+              "id": "gloves-scissors",
+              "label": "Disposable gloves, blunt-ended scissors and tweezers"
+            },
+            {
+              "id": "thermometer",
+              "label": "Digital thermometer and water-based lubricant"
+            },
+            {
+              "id": "towel",
+              "label": "Clean towels and a blanket"
+            }
+          ]
+        },
+        {
+          "id": "handling-travel",
+          "heading": "Handling, food and travel",
+          "items": [
+            {
+              "id": "carrier",
+              "label": "Pet carrier or crate"
+            },
+            {
+              "id": "lead",
+              "label": "Collar or harness with ID tag, spare lead and slip lead"
+            },
+            {
+              "id": "muzzle",
+              "label": "Well-fitted muzzle for dogs, if suitable"
+            },
+            {
+              "id": "water",
+              "label": "Drinking water and a portable or collapsible bowl"
+            },
+            {
+              "id": "food",
+              "label": "Usual pet food and feeding bowl"
+            },
+            {
+              "id": "medication",
+              "label": "Prescribed medications in their original packaging"
+            },
+            {
+              "id": "cleaning",
+              "label": "Waste bags, paper towel and a portable litter tray for cats"
+            }
+          ]
+        }
+      ],
+      "futureModules": {
+        "productLinks": {
+          "enabled": false,
+          "items": []
+        },
+        "fridgeSheet": {
+          "enabled": false,
+          "title": "Pet emergency fridge sheet",
+          "downloadUrl": null,
+          "fields": [
+            "Pet name",
+            "Species and breed",
+            "Microchip number",
+            "Regular vet",
+            "Nearest 24-hour emergency vet",
+            "Back-up after-hours vet",
+            "Animal Poisons Helpline: 1300 869 738",
+            "Medications and allergies",
+            "Emergency contact"
+          ]
+        }
+      }
+    }
+  ]
+}

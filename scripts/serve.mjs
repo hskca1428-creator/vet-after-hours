@@ -5,7 +5,7 @@ import {AREA_REDIRECTS, generateSite} from './pages.mjs';
 
 const root = resolve('public');
 const port = Number(process.env.PORT) || 4173;
-const mime = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.xml': 'application/xml'};
+const mime = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.xml': 'application/xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'};
 
 async function loadSite() {
   const clinicsDoc = JSON.parse(await readFile(resolve(root, 'data/clinics.json'), 'utf8'));
