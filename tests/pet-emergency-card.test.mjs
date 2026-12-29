@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {
   CALL_AHEAD_REMINDER,
   CARD_CREDIT,
-  HELPLINE_NOTE,
   PNG_FILENAME,
   STORAGE_KEY,
+  cardModel,
   cardPlainText,
   cardSections,
   clearSavedCard,
@@ -49,13 +49,22 @@ test('card text keeps long notes and required helpline copy', () => {
   assert.match(text, /Miso Sample/);
   assert.match(text, /Alex Example/);
   assert.equal(text.includes(longMedical), true);
-  assert.equal(text.includes(HELPLINE_NOTE), true);
+  assert.match(text, /Animal Poisons Helpline: 1300 869 738/);
+  assert.match(text, /24\/7 paid service/);
   assert.equal(text.includes(CALL_AHEAD_REMINDER), true);
+  assert.equal(text.split(CALL_AHEAD_REMINDER).length - 1, 1);
   assert.equal(text.includes(CARD_CREDIT), true);
   assert.equal(text.includes('open now'), true);
   assert.doesNotMatch(text, /\$\d/);
+  assert.ok(text.indexOf('Sample After Hours') < text.indexOf(longMedical));
+  assert.ok(text.indexOf('1300 869 738') < text.indexOf(longMedical));
+  const model = cardModel(fields);
+  assert.equal(model.petName, 'Miso Sample');
+  assert.equal(model.petRows.find(row => row.label === 'Medical notes').value, longMedical);
+  assert.equal(model.clinicNotes.includes(CALL_AHEAD_REMINDER), false);
   const sections = cardSections(fields);
-  assert.equal(sections[0].rows.find(row => row.label === 'Medical notes').value, longMedical);
+  assert.equal(sections[0].heading, 'After-hours clinic');
+  assert.equal(sections[1].rows.find(row => row.label === 'Medical notes').value, longMedical);
 });
 
 test('wrapText keeps every character and splits long tokens', () => {
@@ -88,14 +97,18 @@ test('clinic picker filters by state and suburb or name and carries caveats', ()
   assert.match(details.clinicPhone, /08 /);
   assert.match(details.clinicAddress, /Mount Barker/);
   assert.match(details.clinicNotes, /Existing clients only/);
-  assert.match(details.clinicNotes, /before travelling/);
-  assert.doesNotMatch(details.clinicNotes, /open now they can accept/i);
+  assert.match(details.clinicNotes, /regular clients only|Not overnight cover/);
+  assert.doesNotMatch(details.clinicNotes, /Published 24-hour hospital/);
+  assert.equal(details.clinicNotes.includes(CALL_AHEAD_REMINDER), false);
   assert.match(clinicCaveats(barker).join(' '), /Existing clients only/);
   const riverlandDetails = clinicPickerDetails(riverland);
   assert.match(riverlandDetails.clinicNotes, /VetTriage/);
   const kensingtonDetails = clinicPickerDetails(kensington);
   assert.equal(kensingtonDetails.clinicPhone, '03 9092 0400');
+  assert.match(kensingtonDetails.clinicNotes, /24-hour emergency hospital/);
+  assert.doesNotMatch(kensingtonDetails.clinicNotes, /Published 24-hour hospital/);
   assert.doesNotMatch(kensingtonDetails.clinicNotes, /Existing clients only/);
+  assert.equal(kensingtonDetails.clinicNotes.includes(CALL_AHEAD_REMINDER), false);
 });
 
 test('saved cards stay in local storage and can be erased', () => {

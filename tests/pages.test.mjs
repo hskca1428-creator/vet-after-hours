@@ -1098,6 +1098,9 @@ test('pet emergency card page is crawlable, private and linked from the director
   assert.doesNotMatch(html, /\$79/);
   assert.match(html, /id="print-card"/);
   assert.match(html, /id="download-card"/);
+  assert.match(html, /id="card-preview-panel"/);
+  assert.match(html, /href="#card-preview-panel"/);
+  assert.match(html, /id="print-card-sticky"/);
   assert.match(html, /id="erase-card"/);
   assert.match(html, /id="save-on-device"/);
   assert.match(html, /Save these details on this device/);

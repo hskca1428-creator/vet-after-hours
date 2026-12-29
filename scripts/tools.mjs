@@ -20,6 +20,7 @@ function petEmergencyCardPage({pageShell, crumbs, jsonLdHelpers}) {
 <p class="lede">Fill in a short card with your pet’s details, your contacts and an after-hours clinic. Print it for the fridge or carrier, or save a PNG on your phone. Most fields are optional.</p>
 <p>Keep a copy where a neighbour, pet sitter or family member can find it quickly. If your pet is unwell now, <a href="/">find an after-hours vet</a> and call before travelling. For a packing list, see the <a href="/guides/pet-emergency-kit-australia">pet emergency kit checklist</a>.</p>
 <aside class="guide-callout tip"><p><strong>Private by design.</strong> Everything you type stays in this browser. This tool has no account and no server copy. Details are not added to the page address. Save on this device only if you want to, and use Erase to remove a saved copy.</p></aside>
+<nav class="card-mobile-jumps" aria-label="Card shortcuts"><a href="#card-preview-panel">See the card</a><a href="#card-actions">Print or download</a></nav>
 <div class="card-tool">
 <div class="card-tool-form">
 <h2>Your details</h2>
@@ -78,18 +79,26 @@ ${area('clinicNotes', 'Clinic notes and caveats', 5)}
 <label class="save-toggle" for="save-on-device"><input id="save-on-device" type="checkbox"> Save these details on this device</label>
 <p class="field-hint">Saving is optional and stays in this browser. Untick the box or choose Erase to delete a saved copy.</p>
 </div>
-<div class="card-actions-row">
+<div class="card-actions-row" id="card-actions">
 <button type="button" class="button primary" id="print-card">Print or save as PDF</button>
 <button type="button" class="button secondary" id="download-card">Download PNG for your phone</button>
 <button type="button" class="button secondary" id="erase-card">Erase details</button>
 </div>
 <p id="card-status" class="card-tool-help" role="status"></p>
 </div>
-<div class="card-tool-preview">
+<div class="card-tool-preview" id="card-preview-panel">
 <h2>Live preview</h2>
 <article class="emergency-card" id="card-preview" aria-labelledby="card-preview-title"></article>
 <canvas id="card-canvas" class="card-canvas" width="1080" height="720" hidden></canvas>
+<div class="card-actions-row card-preview-actions">
+<button type="button" class="button primary" id="print-card-preview">Print or save as PDF</button>
+<button type="button" class="button secondary" id="download-card-preview">Download PNG for your phone</button>
 </div>
+</div>
+</div>
+<div class="card-sticky-actions" aria-label="Print or download the card">
+<button type="button" class="button primary" id="print-card-sticky">Print</button>
+<button type="button" class="button secondary" id="download-card-sticky">Download PNG</button>
 </div>
 <section>
 <h2>How to use the card</h2>

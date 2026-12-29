@@ -27,18 +27,37 @@
 .clinic-choice[aria-pressed=true]{border-color:var(--green);background:#eef4e8}.clinic-choice span{color:var(--muted);font-size:13px}
 .card-save{margin:8px 0 16px}.save-toggle{display:flex;align-items:center;font-weight:700}
 .card-actions-row{display:flex;flex-wrap:wrap;gap:10px}.card-actions-row .button{flex:1 1 180px}
-.emergency-card{border:2px solid var(--green);border-radius:12px;padding:22px 20px;background:#fff}
+.card-preview-actions{margin-top:16px}
+.card-mobile-jumps,.card-sticky-actions{display:none}
+.emergency-card{border:2px solid var(--green);border-top-width:10px;border-radius:12px;padding:22px 20px;background:#fff}
 .emergency-card-kicker{margin:0;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#48613e}
-.emergency-card h2{margin:6px 0 14px;font-size:28px}.emergency-card h3{margin:16px 0 8px;font-size:16px}
+.emergency-card h2{margin:6px 0 14px;font-size:32px;letter-spacing:-.6px}.emergency-card h3{margin:16px 0 8px;font-size:16px}
 .emergency-card dl{margin:0;display:grid;gap:8px}.emergency-card dt{font-size:12px;font-weight:700;color:var(--muted)}.emergency-card dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.emergency-card-empty,.emergency-card-reminder,.emergency-card-credit{font-size:13px}.emergency-card-helpline{font-weight:700;color:var(--ink);margin:16px 0 8px}
+.emergency-card-urgent{background:#f4f7f1;border:1px solid #d7e2d2;border-radius:10px;padding:14px 14px 12px;margin:0 0 8px}
+.emergency-card p.emergency-card-urgent-label{margin:10px 0 4px;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#48613e}
+.emergency-card p.emergency-card-urgent-label:first-child{margin-top:0}
+.emergency-card p.emergency-card-clinic-name{margin:0 0 4px;font-size:18px;font-weight:700;color:var(--ink)}
+.emergency-card p.emergency-card-phone{margin:0 0 6px;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:.2px;color:var(--green)}
+.emergency-card p.emergency-card-address,.emergency-card p.emergency-card-notes,.emergency-card p.emergency-card-helpline-note{margin:0 0 6px;font-size:14px;color:var(--ink)}
+.emergency-card p.emergency-card-notes,.emergency-card p.emergency-card-helpline-note{color:var(--muted)}
+.emergency-card-empty,.emergency-card-reminder,.emergency-card-credit{font-size:13px}
+.emergency-card-reminder{margin:16px 0 8px}
 .card-canvas{display:none}
-@media(max-width:900px){.card-tool{grid-template-columns:1fr}.card-field-row{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .card-tool{grid-template-columns:1fr}.card-field-row{grid-template-columns:1fr}
+  .card-mobile-jumps{display:flex;gap:10px;margin:0 0 16px}
+  .card-mobile-jumps a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--green);font-weight:700;text-decoration:none}
+  .card-sticky-actions{display:flex;gap:10px;position:sticky;bottom:0;z-index:4;margin:16px -18px -45px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(248,249,245,.96);border-top:1px solid var(--line)}
+  .card-sticky-actions .button{flex:1;min-height:48px}
+  .card-tool-page{padding-bottom:88px}
+}
 @media print{
   @page{size:A4;margin:12mm}
   body{background:white}
-  .skip,.header,.footer,.card-tool-form,.card-tool-preview h2,.crumbs,.guide-kicker,.card-tool-page>h1,.card-tool-page>p,.card-tool-page>aside,.card-tool-page>section,.card-tool-page>nav,.noscript,.lede{display:none!important}
+  .skip,.header,.footer,.card-tool-form,.card-tool-preview>h2,.card-preview-actions,.card-mobile-jumps,.card-sticky-actions,.crumbs,.guide-kicker,.card-tool-page>h1,.card-tool-page>p,.card-tool-page>aside,.card-tool-page>section,.card-tool-page>nav,.noscript,.lede{display:none!important}
   .card-tool-page,.card-tool,.card-tool-preview,.emergency-card{display:block;width:auto;max-width:none;margin:0;padding:0;border:0;background:white;box-shadow:none}
-  .emergency-card{border:2px solid #124e46;padding:10mm;border-radius:0}
-  .emergency-card h2{font-size:22px}.emergency-card dd,.emergency-card p{font-size:12px}
+  .emergency-card{border:2px solid #124e46;border-top-width:8px;padding:10mm;border-radius:0}
+  .emergency-card h2{font-size:26px}
+  .emergency-card dd,.emergency-card p{font-size:12px}
+  .emergency-card p.emergency-card-phone{font-size:22px;font-weight:800}
 }

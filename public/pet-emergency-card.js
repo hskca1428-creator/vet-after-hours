@@ -1,10 +1,7 @@
 import {
-  CALL_AHEAD_REMINDER,
-  CARD_CREDIT,
   FIELD_IDS,
-  HELPLINE_NOTE,
   PNG_FILENAME,
-  cardSections,
+  cardModel,
   clearSavedCard,
   clinicPickerDetails,
   drawEmergencyCard,
@@ -58,57 +55,58 @@ function persistIfOptedIn() {
   }
 }
 
+function addText(parent, tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function addRows(parent, heading, rows) {
+  if (!rows.length) return;
+  const block = document.createElement('section');
+  addText(block, 'h3', '', heading);
+  const list = document.createElement('dl');
+  for (const row of rows) {
+    addText(list, 'dt', '', row.label);
+    addText(list, 'dd', '', row.value);
+  }
+  block.append(list);
+  parent.append(block);
+}
+
 function renderPreview() {
   const preview = $('card-preview');
   if (!preview) return;
   preview.replaceChildren();
-  const title = document.createElement('p');
-  title.className = 'emergency-card-kicker';
-  title.textContent = 'Pet emergency card';
-  preview.append(title);
-
-  const heading = document.createElement('h2');
+  const model = cardModel(currentFields());
+  addText(preview, 'p', 'emergency-card-kicker', 'Pet emergency card');
+  const heading = addText(preview, 'h2', '', model.petName);
   heading.id = 'card-preview-title';
-  heading.textContent = currentFields().petName || 'Your pet';
-  preview.append(heading);
 
-  const sections = cardSections(currentFields());
-  const hasRows = sections.some(section => section.rows.length);
-  if (!hasRows) {
-    const empty = document.createElement('p');
-    empty.className = 'emergency-card-empty';
-    empty.textContent = 'Fill in any details you know. Empty fields stay off the card.';
-    preview.append(empty);
+  const urgent = document.createElement('div');
+  urgent.className = 'emergency-card-urgent';
+  if (model.clinicName || model.clinicPhone || model.clinicAddress || model.clinicNotes) {
+    addText(urgent, 'p', 'emergency-card-urgent-label', 'After-hours clinic');
+    if (model.clinicName) addText(urgent, 'p', 'emergency-card-clinic-name', model.clinicName);
+    if (model.clinicPhone) addText(urgent, 'p', 'emergency-card-phone', model.clinicPhone);
+    if (model.clinicAddress) addText(urgent, 'p', 'emergency-card-address', model.clinicAddress);
+    if (model.clinicNotes) addText(urgent, 'p', 'emergency-card-notes', model.clinicNotes);
   }
+  addText(urgent, 'p', 'emergency-card-urgent-label', model.helplineLabel);
+  addText(urgent, 'p', 'emergency-card-phone', model.helplinePhone);
+  addText(urgent, 'p', 'emergency-card-helpline-note', model.helplineNote);
+  preview.append(urgent);
 
-  for (const section of sections) {
-    if (!section.rows.length) continue;
-    const block = document.createElement('section');
-    const h3 = document.createElement('h3');
-    h3.textContent = section.heading;
-    block.append(h3);
-    const list = document.createElement('dl');
-    for (const row of section.rows) {
-      const dt = document.createElement('dt');
-      dt.textContent = row.label;
-      const dd = document.createElement('dd');
-      dd.textContent = row.value;
-      list.append(dt, dd);
-    }
-    block.append(list);
-    preview.append(block);
+  const hasDetails = model.petRows.length || model.contactRows.length || model.clinicName || model.clinicPhone;
+  if (!hasDetails && model.petName === 'Your pet') {
+    addText(preview, 'p', 'emergency-card-empty', 'Fill in any details you know. Empty fields stay off the card.');
   }
-
-  const helpline = document.createElement('p');
-  helpline.className = 'emergency-card-helpline';
-  helpline.textContent = HELPLINE_NOTE;
-  const reminder = document.createElement('p');
-  reminder.className = 'emergency-card-reminder';
-  reminder.textContent = CALL_AHEAD_REMINDER;
-  const credit = document.createElement('p');
-  credit.className = 'emergency-card-credit';
-  credit.textContent = CARD_CREDIT;
-  preview.append(helpline, reminder, credit);
+  addRows(preview, 'Pet', model.petRows);
+  addRows(preview, 'Owner and contacts', model.contactRows);
+  addText(preview, 'p', 'emergency-card-reminder', model.reminder);
+  addText(preview, 'p', 'emergency-card-credit', model.credit);
 }
 
 function renderClinicResults() {
@@ -232,8 +230,12 @@ function bind() {
   }
   $('clinic-state')?.addEventListener('change', renderClinicResults);
   $('clinic-query')?.addEventListener('input', renderClinicResults);
-  $('print-card')?.addEventListener('click', () => window.print());
-  $('download-card')?.addEventListener('click', downloadPng);
+  for (const id of ['print-card', 'print-card-preview', 'print-card-sticky']) {
+    $(id)?.addEventListener('click', () => window.print());
+  }
+  for (const id of ['download-card', 'download-card-preview', 'download-card-sticky']) {
+    $(id)?.addEventListener('click', downloadPng);
+  }
   $('erase-card')?.addEventListener('click', eraseCard);
   $('save-on-device')?.addEventListener('change', () => {
     if ($('save-on-device').checked) persistIfOptedIn();
