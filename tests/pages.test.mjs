@@ -5,7 +5,7 @@ import {readdirSync, readFileSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {escapeHtml, hoursClarifiedLabel, reviewMeta, schemaTelephone, serviceLabel} from '../public/present.js';
-import {AREA_REDIRECTS, GOOGLE_TAG, GUIDES_LASTMOD, INFORMATION_LASTMOD, SITE, generateSite, openingHoursFor} from '../scripts/pages.mjs';
+import {AREA_REDIRECTS, GOOGLE_TAG, GUIDES_LASTMOD, INFORMATION_LASTMOD, SITE, TOOL_LASTMOD, generateSite, openingHoursFor} from '../scripts/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const clinicsDoc = JSON.parse(readFileSync(new URL('../public/data/clinics.json', import.meta.url)));
@@ -141,6 +141,7 @@ test('homepage HTML lists every clinic without waiting for JavaScript', () => {
   assert.match(site.indexHtml, /Hours clarified 19 Sept 2026/);
   assert.match(site.indexHtml, /href="\/guides"/);
   assert.match(site.indexHtml, /Emergency pet care guides/);
+  assert.match(site.indexHtml, /href="\/tools\/pet-emergency-card"/);
   for (const slug of GUIDE_SLUGS) assert.match(site.indexHtml, new RegExp(`href="/guides/${slug}"`));
   assert.equal(site.indexHtml.includes('Hours clarified 5 Sept 2026'), false);
   const blocks = jsonLdBlocks(site.indexHtml);
@@ -845,7 +846,8 @@ test('sitemap lists every public URL with data-derived lastmod', () => {
   assert.equal(byLoc[`${SITE}/areas/sunshine-coast`], '2026-11-28');
   assert.equal(byLoc[`${SITE}/clinics/aec-noosa`], '2026-11-28');
   assert.equal(byLoc[`${SITE}/clinics/pet-emergency-stafford`], '2026-11-28');
-  assert.equal(entries.length, 375);
+  assert.equal(entries.length, 376);
+  assert.equal(byLoc[`${SITE}/tools/pet-emergency-card`], TOOL_LASTMOD);
   assert.equal(byLoc[`${SITE}/guides`], GUIDES_LASTMOD);
   for (const slug of GUIDE_SLUGS) assert.equal(byLoc[`${SITE}/guides/${slug}`], '2026-12-28');
   assert.equal(byLoc[`${SITE}/states/sa`], '2026-12-11');
@@ -972,6 +974,10 @@ test('existing pages carry descriptions and share cards', () => {
   assert.match(information, /property="og:title"/);
   assert.match(information, /name="twitter:card"/);
   assert.match(information, /rel="canonical" href="https:\/\/www\.vetafterhours\.au\/information"/);
+  assert.match(information, /Updated 29 December 2026/);
+  assert.match(information, /Pet emergency card/);
+  assert.match(information, /href="\/tools\/pet-emergency-card"/);
+  assert.match(information, /stay on your device/);
   assert.doesNotMatch(information, /information\.html/);
   assert.match(indexHtml, /property="og:title"/);
   assert.match(indexHtml, /name="twitter:description"/);
@@ -1001,6 +1007,7 @@ test('guides index and article pages include editorial content, share tags and J
   assert.match(index, /<a href="\/">Home<\/a> \/ <span>Guides<\/span>/);
   assert.match(index, /Find a nearby after-hours vet/);
   assert.match(index, /href="\/"/);
+  assert.match(index, /href="\/tools\/pet-emergency-card"/);
   assert.equal((index.match(/class="guide-card"/g) || []).length, 6);
   for (const guide of guidesDoc.guides) {
     assert.match(index, new RegExp(`href="${guide.path}"`));
@@ -1069,8 +1076,47 @@ test('guides index and article pages include editorial content, share tags and J
   const kit = page('/guides/pet-emergency-kit-australia').html;
   assert.match(kit, /Pet emergency kit checklist/);
   assert.match(kit, /Sterile gauze pads and non-stick dressings/);
+  assert.match(kit, /href="\/tools\/pet-emergency-card"/);
   assert.doesNotMatch(kit, /Pet name|Species and breed/);
   assertGoogleTagOnce(index, '/guides');
+});
+
+test('pet emergency card page is crawlable, private and linked from the directory', () => {
+  const html = page('/tools/pet-emergency-card').html;
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.vetafterhours\.au\/tools\/pet-emergency-card">/);
+  assert.match(html, /<title>Printable pet emergency card — Vet After Hours<\/title>/);
+  assert.match(html, /<h1>Pet emergency card<\/h1>/);
+  assert.match(html, /Details stay in this browser|stay in this browser|stay on your device|Everything you type stays in this browser/);
+  assert.match(html, /for="petName"/);
+  assert.match(html, /for="microchip"/);
+  assert.match(html, /https:\/\/petaddress\.com\.au\//);
+  assert.match(html, /https:\/\/www\.petregistry\.olg\.nsw\.gov\.au\//);
+  assert.match(html, /https:\/\/dogsandcatsonline\.com\.au\//);
+  assert.match(html, /does not look up microchip records/);
+  assert.match(html, /1300 869 738/);
+  assert.match(html, /24\/7 paid service/);
+  assert.doesNotMatch(html, /\$79/);
+  assert.match(html, /id="print-card"/);
+  assert.match(html, /id="download-card"/);
+  assert.match(html, /id="erase-card"/);
+  assert.match(html, /id="save-on-device"/);
+  assert.match(html, /Save these details on this device/);
+  assert.match(html, /href="\/"/);
+  assert.match(html, /href="\/guides\/pet-emergency-kit-australia"/);
+  assert.match(html, /src="\/pet-emergency-card\.js"/);
+  assert.doesNotMatch(html, /<form[\s>]/);
+  assert.doesNotMatch(html, /affiliate|commission factory/i);
+  assert.equal(html.includes('commission-factory-verification'), false);
+  const graph = jsonLdBlocks(html)[0]['@graph'];
+  assert.equal(graph.find(node => node['@type'] === 'WebPage').url, `${SITE}/tools/pet-emergency-card`);
+  assert.equal(graph.find(node => node['@type'] === 'BreadcrumbList').itemListElement[1].name, 'Pet emergency card');
+  assertGoogleTagOnce(html, '/tools/pet-emergency-card');
+  assert.match(site.indexHtml, /id="search"/);
+  const searchIndex = site.indexHtml.indexOf('id="search"');
+  const toolIndex = site.indexHtml.indexOf('href="/tools/pet-emergency-card"');
+  assert.ok(searchIndex !== -1 && toolIndex > searchIndex, 'homepage tool link stays below the clinic search');
+  const header = site.indexHtml.match(/<header[\s\S]*?<\/header>/)[0];
+  assert.doesNotMatch(header, /href="\/tools\/pet-emergency-card"/);
 });
 
 test('build writes the prerendered site', () => {
@@ -1080,6 +1126,9 @@ test('build writes the prerendered site', () => {
   assert.equal(readFileSync(new URL('../dist/404.html', import.meta.url), 'utf8'), site.notFoundHtml);
   assert.equal(readFileSync(new URL('../dist/clinics/advanced-kensington.html', import.meta.url), 'utf8'), page('/clinics/advanced-kensington').html);
   assert.equal(readFileSync(new URL('../dist/guides.html', import.meta.url), 'utf8'), page('/guides').html);
+  assert.equal(readFileSync(new URL('../dist/tools/pet-emergency-card.html', import.meta.url), 'utf8'), page('/tools/pet-emergency-card').html);
+  assert.match(readFileSync(new URL('../dist/pet-emergency-card.js', import.meta.url), 'utf8'), /downloadPng/);
+  assert.match(readFileSync(new URL('../dist/pet-emergency-card-core.js', import.meta.url), 'utf8'), /wrapText/);
   for (const slug of GUIDE_SLUGS) {
     assert.equal(readFileSync(new URL(`../dist/guides/${slug}.html`, import.meta.url), 'utf8'), page(`/guides/${slug}`).html);
     const image = readFileSync(new URL(`../dist/images/guides/${slug}.jpg`, import.meta.url));
@@ -1209,6 +1258,13 @@ test('dev server serves crawlable HTML and a custom 404', async () => {
     const guidesHtml = await guidesIndex.text();
     assert.match(guidesHtml, /Pet emergency guides for Australian dog and cat owners/);
     assert.match(guidesHtml, /href="\/guides\/paralysis-ticks-australia"/);
+    const cardTool = await fetch('http://127.0.0.1:47823/tools/pet-emergency-card');
+    assert.equal(cardTool.status, 200);
+    const cardHtml = await cardTool.text();
+    assert.match(cardHtml, /Pet emergency card/);
+    assert.match(cardHtml, /pet-emergency-card\.js/);
+    const cardScript = await fetch('http://127.0.0.1:47823/pet-emergency-card.js');
+    assert.equal(cardScript.status, 200);
     const tickGuide = await fetch('http://127.0.0.1:47823/guides/paralysis-ticks-australia');
     assert.equal(tickGuide.status, 200);
     assert.match(await tickGuide.text(), /How to remove a tick safely/);
