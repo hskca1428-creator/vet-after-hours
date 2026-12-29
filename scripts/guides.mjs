@@ -48,6 +48,7 @@ ${quickAction(index.quickAction)}
 <p class="guide-home-link"><a href="/">Find a nearby after-hours vet</a></p>
 <div class="guide-cards">${cards}</div>
 ${relatedLinks('After-hours vets by state', index.relatedStates)}
+${toolLink()}
 ${disclaimer(index.disclaimer)}`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -116,6 +117,7 @@ ${faqs}
 ${relatedLinks('After-hours vets by state', guide.relatedStates)}
 ${sourcesList(guide.sources)}
 ${relatedLinks('Other guides', guide.relatedGuides)}
+${guide.slug === 'pet-emergency-kit-australia' ? toolLink('Keep a one-page card with the kit') : ''}
 ${disclaimer(guide.disclaimer)}`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -232,6 +234,14 @@ function sourcesList(sources) {
 
 function disclaimer(text) {
   return `<aside class="guide-disclaimer"><p>${escapeHtml(text)}</p></aside>`;
+}
+
+function toolLink(heading = 'Free printable tool') {
+  return `<aside class="guide-tool-link">
+<h2>${escapeHtml(heading)}</h2>
+<p>Make a printable pet emergency card with your contacts, medical notes and an after-hours clinic. The details stay in your browser.</p>
+<p><a href="/tools/pet-emergency-card">Create a pet emergency card</a></p>
+</aside>`;
 }
 
 function absoluteImage(path) {

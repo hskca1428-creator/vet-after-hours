@@ -14,13 +14,15 @@ import {
   serviceLabel,
 } from '../public/present.js';
 import {generateGuidePages, GUIDES_LASTMOD, loadGuidesDoc} from './guides.mjs';
+import {generateToolPages, TOOL_LASTMOD, TOOL_PATH} from './tools.mjs';
 
 export {openingHoursFor};
 export {GUIDES_LASTMOD};
+export {TOOL_LASTMOD, TOOL_PATH};
 
 export const SITE = 'https://www.vetafterhours.au';
 /** Sitemap lastmod for information.html. The Victorian locality note on that page is still 15 September 2026. */
-export const INFORMATION_LASTMOD = '2026-12-24';
+export const INFORMATION_LASTMOD = '2026-12-29';
 /** Google tag for container GTM-MFWLPFSS. Place immediately after the opening <head> on every page. */
 export const GOOGLE_TAG = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MFWLPFSS"></script>
 <script>
@@ -342,12 +344,14 @@ export function generateSite({clinics, indexHtml}) {
   const twentyFour = sortClinics(clinics.filter(clinic => clinic.service_type === 'hospital_24h'));
   const guidesDoc = loadGuidesDoc();
   const guidePages = generateGuidePages(guidesDoc, {pageShell, crumbs, jsonLdHelpers: {canonicalUrl, breadcrumbNode}});
+  const toolPages = generateToolPages({pageShell, crumbs, jsonLdHelpers: {canonicalUrl, breadcrumbNode}});
   const pages = [
     ...states.map(state => statePage(state)),
     ...areas.map(area => areaPage(area, areas)),
     twentyFourPage(twentyFour, areas),
     ...sortClinics(clinics).map(clinic => clinicPage(clinic, areas)),
     ...guidePages,
+    ...toolPages,
   ];
   const entries = [
     {path: '/', lastmod: maxDate(clinics.map(clinicLastmod))},
@@ -1254,7 +1258,7 @@ function crumbs(items) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${html}</nav>`;
 }
 
-function pageShell({title, description, path, jsonLd, body, robots, ogType, image, imageAlt, twitterCard, mainClass}) {
+function pageShell({title, description, path, jsonLd, body, robots, ogType, image, imageAlt, twitterCard, mainClass, scripts}) {
   const canonical = path ? `<link rel="canonical" href="${canonicalUrl(path)}">` : '';
   const robotsMeta = robots ? `<meta name="robots" content="${escapeHtml(robots)}">` : '';
   const url = path ? canonicalUrl(path) : `${SITE}/`;
@@ -1273,6 +1277,7 @@ ${socialMeta({title, description, url, ogType, image, imageAlt, twitterCard})}
 ${jsonLd ? jsonLdScript(jsonLd) : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+${scriptTags(scripts)}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -1302,6 +1307,11 @@ ${imageTags}<meta name="twitter:card" content="${escapeHtml(twitterCard || 'summ
 function jsonLdScript(data) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;
+}
+
+function scriptTags(scripts) {
+  if (!Array.isArray(scripts) || !scripts.length) return '';
+  return scripts.map(src => `<script type="module" src="${escapeHtml(src)}"></script>`).join('\n');
 }
 
 function sitemapXml(entries) {

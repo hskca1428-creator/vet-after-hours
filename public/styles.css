@@ -12,3 +12,52 @@
 .guide-callout{border-radius:9px;padding:14px 16px;margin:16px 0}.guide-callout p{margin:0;font-size:15px}.guide-callout.warning{background:#faf1e3;border-left:3px solid #c9842a;color:#6a4314}.guide-callout.warning p,.guide-callout.tip p{color:inherit}.guide-callout.tip{background:#eef4e8;border-left:3px solid #7b9763;color:#2f4a32}
 .guide-faq-item{border-top:1px solid var(--line);padding:14px 0}.guide-faq-item h3{font-size:17px;margin:0 0 6px}.guide-faq-item p{margin:0}.guide-checklist{padding-left:18px}.guide-disclaimer{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:9px;background:white}.guide-disclaimer p{margin:0;font-size:14px}
 @media(max-width:800px){.guides-home-list{grid-template-columns:1fr}.guide-card h2{font-size:22px}.guide-quick-action{padding:18px}}
+.guides-home-tool{margin:0 0 14px}.guides-home-tool a,.guide-tool-link a{color:var(--green);font-weight:600}
+.guide-tool-link{margin:22px 0;padding:16px 18px;border:1px solid var(--line);border-radius:9px;background:white}.guide-tool-link h2{margin:0 0 8px;font-size:22px}.guide-tool-link p{margin:0 0 8px}
+.card-tool-page{max-width:1100px}.card-tool{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:28px;align-items:start;margin:22px 0 10px}
+.card-tool-form,.card-tool-preview{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}
+.card-tool h2{margin-top:0}.card-tool-help,.field-hint{font-size:14px;margin:0 0 14px}
+.card-fields{display:grid;gap:14px;margin-bottom:22px}.card-field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card-tool label{margin-bottom:6px}.card-tool input,.card-tool select,.card-tool textarea{width:100%;height:auto;min-height:48px;padding:10px 12px;border:1px solid #becac0;border-radius:8px;background:#fcfdfb;color:var(--ink);font:inherit;font-size:16px}
+.card-tool textarea{min-height:92px;resize:vertical;line-height:1.45;overflow:hidden}
+.card-tool input[type=checkbox]{width:18px;height:18px;min-height:18px;padding:0;margin:0 8px 0 0;accent-color:var(--green)}
+.card-tool select:focus-visible,.card-tool textarea:focus-visible,.card-tool input:focus-visible{outline:3px solid #ba7a29;outline-offset:4px}
+.clinic-picker{margin:0 0 18px}.clinic-results{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px;max-height:280px;overflow:auto}
+.clinic-choice{width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:#f8f9f5;padding:10px 12px;display:grid;gap:2px}
+.clinic-choice[aria-pressed=true]{border-color:var(--green);background:#eef4e8}.clinic-choice span{color:var(--muted);font-size:13px}
+.card-save{margin:8px 0 16px}.save-toggle{display:flex;align-items:center;font-weight:700}
+.card-actions-row{display:flex;flex-wrap:wrap;gap:10px}.card-actions-row .button{flex:1 1 180px}
+.card-preview-actions{margin-top:16px}
+.card-mobile-jumps,.card-sticky-actions{display:none}
+.emergency-card{border:2px solid var(--green);border-top-width:10px;border-radius:12px;padding:22px 20px;background:#fff}
+.emergency-card-kicker{margin:0;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#48613e}
+.emergency-card h2{margin:6px 0 14px;font-size:32px;letter-spacing:-.6px}.emergency-card h3{margin:16px 0 8px;font-size:16px}
+.emergency-card dl{margin:0;display:grid;gap:8px}.emergency-card dt{font-size:12px;font-weight:700;color:var(--muted)}.emergency-card dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.emergency-card-urgent{background:#f4f7f1;border:1px solid #d7e2d2;border-radius:10px;padding:14px 14px 12px;margin:0 0 8px}
+.emergency-card p.emergency-card-urgent-label{margin:10px 0 4px;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#48613e}
+.emergency-card p.emergency-card-urgent-label:first-child{margin-top:0}
+.emergency-card p.emergency-card-clinic-name{margin:0 0 4px;font-size:18px;font-weight:700;color:var(--ink)}
+.emergency-card p.emergency-card-phone{margin:0 0 6px;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:.2px;color:var(--green)}
+.emergency-card p.emergency-card-address,.emergency-card p.emergency-card-notes,.emergency-card p.emergency-card-helpline-note{margin:0 0 6px;font-size:14px;color:var(--ink)}
+.emergency-card p.emergency-card-notes,.emergency-card p.emergency-card-helpline-note{color:var(--muted)}
+.emergency-card-empty,.emergency-card-reminder,.emergency-card-credit{font-size:13px}
+.emergency-card-reminder{margin:16px 0 8px}
+.card-canvas{display:none}
+@media(max-width:900px){
+  .card-tool{grid-template-columns:1fr}.card-field-row{grid-template-columns:1fr}
+  .card-mobile-jumps{display:flex;gap:10px;margin:0 0 16px}
+  .card-mobile-jumps a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--green);font-weight:700;text-decoration:none}
+  .card-sticky-actions{display:flex;gap:10px;position:sticky;bottom:0;z-index:4;margin:16px -18px -45px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(248,249,245,.96);border-top:1px solid var(--line)}
+  .card-sticky-actions .button{flex:1;min-height:48px}
+  .card-tool-page{padding-bottom:88px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:white}
+  .skip,.header,.footer,.card-tool-form,.card-tool-preview>h2,.card-preview-actions,.card-mobile-jumps,.card-sticky-actions,.crumbs,.guide-kicker,.card-tool-page>h1,.card-tool-page>p,.card-tool-page>aside,.card-tool-page>section,.card-tool-page>nav,.noscript,.lede{display:none!important}
+  .card-tool-page,.card-tool,.card-tool-preview,.emergency-card{display:block;width:auto;max-width:none;margin:0;padding:0;border:0;background:white;box-shadow:none}
+  .emergency-card{border:2px solid #124e46;border-top-width:8px;padding:10mm;border-radius:0}
+  .emergency-card h2{font-size:26px}
+  .emergency-card dd,.emergency-card p{font-size:12px}
+  .emergency-card p.emergency-card-phone{font-size:22px;font-weight:800}
+}
