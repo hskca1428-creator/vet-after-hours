@@ -22,7 +22,7 @@ export {TOOL_LASTMOD, TOOL_PATH};
 
 export const SITE = 'https://www.vetafterhours.au';
 /** Sitemap lastmod for information.html. The Victorian locality note on that page is still 15 September 2026. */
-export const INFORMATION_LASTMOD = '2026-12-29';
+export const INFORMATION_LASTMOD = '2026-12-30';
 /** Google tag for container GTM-MFWLPFSS. Place immediately after the opening <head> on every page. */
 export const GOOGLE_TAG = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MFWLPFSS"></script>
 <script>
@@ -30,6 +30,9 @@ export const GOOGLE_TAG = `<script async src="https://www.googletagmanager.com/g
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>`;
+/** AdSense site-level script. Place after the Google tag on every page. No ad units. */
+export const ADSENSE_TAG = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4457298080311655"
+     crossorigin="anonymous"></script>`;
 
 export const AREA_REDIRECTS = [
   {source: '/areas/warragul', destination: '/areas/gippsland'},
@@ -1266,6 +1269,7 @@ function pageShell({title, description, path, jsonLd, body, robots, ogType, imag
 <html lang="en-AU">
 <head>
 ${GOOGLE_TAG}
+${ADSENSE_TAG}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
