@@ -5,7 +5,7 @@ import {readdirSync, readFileSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {escapeHtml, hoursClarifiedLabel, reviewMeta, schemaTelephone, serviceLabel} from '../public/present.js';
-import {AREA_REDIRECTS, GOOGLE_TAG, GUIDES_LASTMOD, INFORMATION_LASTMOD, SITE, TOOL_LASTMOD, generateSite, openingHoursFor} from '../scripts/pages.mjs';
+import {ADSENSE_TAG, AREA_REDIRECTS, GOOGLE_TAG, GUIDES_LASTMOD, INFORMATION_LASTMOD, SITE, TOOL_LASTMOD, generateSite, openingHoursFor} from '../scripts/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const clinicsDoc = JSON.parse(readFileSync(new URL('../public/data/clinics.json', import.meta.url)));
@@ -54,6 +54,17 @@ function assertGoogleTagOnce(html, label) {
   assert.equal((html.match(/googletagmanager\.com\/gtm\.js/g) || []).length, 1, `${label} GTM script count`);
   assert.equal((html.match(/function gtag\(/g) || []).length, 1, `${label} gtag function count`);
   assert.equal((html.match(/<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-MFWLPFSS"><\/script>/g) || []).length, 1, `${label} Google tag script count`);
+}
+function assertAdSenseOnce(html, label) {
+  assertGoogleTagOnce(html, label);
+  const headIndex = html.indexOf('<head>');
+  const afterHead = html.slice(headIndex + '<head>'.length).replace(/^\s*/, '');
+  assert.equal(afterHead.startsWith(`${GOOGLE_TAG}\n${ADSENSE_TAG}`) || afterHead.startsWith(`${GOOGLE_TAG}${ADSENSE_TAG}`), true, `${label} AdSense script is not after the Google tag`);
+  assert.equal((html.match(/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-4457298080311655/g) || []).length, 1, `${label} AdSense script count`);
+  assert.equal(html.includes(ADSENSE_TAG), true, `${label} AdSense script markup`);
+  assert.equal((html.match(/adsbygoogle\.js/g) || []).length, 1, `${label} adsbygoogle.js count`);
+  assert.equal(html.includes('class="adsbygoogle"'), false, `${label} must not include ad units`);
+  assert.equal(html.includes('<ins'), false, `${label} must not include ins ad slots`);
 }
 
 test('hours clarified text uses the record date and is omitted when absent', () => {
@@ -968,16 +979,47 @@ test('every HTML page includes the Google tag once immediately after <head>', ()
   assert.equal(JSON.stringify(vercel).includes('googletagmanager.com'), false);
 });
 
+test('every HTML page includes the AdSense script once after the Google tag', () => {
+  const information = readFileSync(new URL('../public/information.html', import.meta.url), 'utf8');
+  assertAdSenseOnce(indexHtml, 'source homepage');
+  assertAdSenseOnce(site.indexHtml, 'prerendered homepage');
+  assertAdSenseOnce(site.notFoundHtml, '404');
+  assertAdSenseOnce(information, 'information');
+  for (const item of site.pages) assertAdSenseOnce(item.html, item.path);
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
+  assert.equal(JSON.stringify(vercel).includes('pagead2.googlesyndication.com'), false);
+  assert.equal(JSON.stringify(vercel).includes('adsbygoogle'), false);
+});
+
+test('ads.txt is published with the AdSense publisher line', () => {
+  const expected = 'google.com, pub-4457298080311655, DIRECT, f08c47fec0942fa0\n';
+  assert.equal(readFileSync(new URL('../public/ads.txt', import.meta.url), 'utf8'), expected);
+  execFileSync(process.execPath, ['scripts/build.mjs'], {cwd: root, stdio: 'pipe'});
+  assert.equal(readFileSync(new URL('../dist/ads.txt', import.meta.url), 'utf8'), expected);
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
+  assert.equal(vercel.cleanUrls, true);
+  assert.equal(Array.isArray(vercel.rewrites), false);
+  assert.equal(JSON.stringify(vercel.redirects || []).includes('ads.txt'), false);
+  const adsHeaders = (vercel.headers || []).find(entry => entry.source === '/ads.txt');
+  assert.ok(adsHeaders, 'ads.txt Content-Type header');
+  assert.equal(adsHeaders.headers.some(header => header.key === 'Content-Type' && header.value.startsWith('text/plain')), true);
+});
+
 test('existing pages carry descriptions and share cards', () => {
   const information = readFileSync(new URL('../public/information.html', import.meta.url), 'utf8');
   assert.match(information, /name="description"/);
   assert.match(information, /property="og:title"/);
   assert.match(information, /name="twitter:card"/);
   assert.match(information, /rel="canonical" href="https:\/\/www\.vetafterhours\.au\/information"/);
-  assert.match(information, /Updated 29 December 2026/);
+  assert.match(information, /Updated 30 December 2026/);
   assert.match(information, /Pet emergency card/);
   assert.match(information, /href="\/tools\/pet-emergency-card"/);
   assert.match(information, /stay on your device/);
+  assert.match(information, /Every page loads a Google tag \(GTM-MFWLPFSS\) from Google Tag Manager/);
+  assert.match(information, /This site may show ads from Google AdSense/);
+  assert.match(information, /Google and its partners may use cookies to serve ads based on prior visits to this and other sites/);
+  assert.match(information, /opt out of personalised advertising at <a href="https:\/\/www\.google\.com\/settings\/ads">https:\/\/www\.google\.com\/settings\/ads<\/a> \(Google’s Ads Settings\)/);
+  assert.match(information, /Details you type, including pet, owner, veterinary and insurance information, stay on your device/);
   assert.doesNotMatch(information, /information\.html/);
   assert.match(indexHtml, /property="og:title"/);
   assert.match(indexHtml, /name="twitter:description"/);
@@ -1153,7 +1195,12 @@ test('build writes the prerendered site', () => {
   };
   walk(join(root, 'dist'));
   assert.ok(distHtml.length > site.pages.length);
-  for (const file of distHtml) assertGoogleTagOnce(readFileSync(file, 'utf8'), file);
+  for (const file of distHtml) {
+    const html = readFileSync(file, 'utf8');
+    assertGoogleTagOnce(html, file);
+    assertAdSenseOnce(html, file);
+  }
+  assert.equal(readFileSync(new URL('../dist/ads.txt', import.meta.url), 'utf8'), 'google.com, pub-4457298080311655, DIRECT, f08c47fec0942fa0\n');
 });
 
 test('dev server serves crawlable HTML and a custom 404', async () => {
@@ -1276,6 +1323,10 @@ test('dev server serves crawlable HTML and a custom 404', async () => {
     const guideImage = await fetch('http://127.0.0.1:47823/images/guides/paralysis-ticks-australia.jpg');
     assert.equal(guideImage.status, 200);
     assert.match(guideImage.headers.get('content-type'), /^image\/jpeg/);
+    const adsTxt = await fetch('http://127.0.0.1:47823/ads.txt');
+    assert.equal(adsTxt.status, 200);
+    assert.match(adsTxt.headers.get('content-type'), /^text\/plain/);
+    assert.equal(await adsTxt.text(), 'google.com, pub-4457298080311655, DIRECT, f08c47fec0942fa0\n');
     const missing = await fetch('http://127.0.0.1:47823/no-such-page');
     assert.equal(missing.status, 404);
     assert.match(await missing.text(), /Page not found/);
