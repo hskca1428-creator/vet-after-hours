@@ -622,8 +622,10 @@ test('data has unique IDs, valid phone links and no invented real-time status',(
  assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Port Vincent' && s.state==='SA'))[0].id,'vet-2-you-port-vincent');
  assert.equal(rankClinics(clinics, suburbs.find(s => s.name==='Whyalla Stuart' && s.state==='SA'))[0].id,'whyalla-veterinary-clinic');
  assert.ok(matchSuburbs(suburbs,'Port Pirie').some(s => s.name==='Port Pirie' && s.state==='SA'));
- const regionalSa=clinics.filter(c => c.source_checked_on==='2026-12-11' && c.state==='SA');
+ const regionalSa=clinics.filter(c => (c.source_checked_on==='2026-12-11' || c.id==='millicent-kingston-veterinary-clinic') && c.state==='SA');
  assert.equal(regionalSa.length, 15);
+ assert.equal(clinics.find(c=>c.id==='millicent-kingston-veterinary-clinic').source_checked_on,'2027-01-01');
+ assert.match(clinics.find(c=>c.id==='millicent-kingston-veterinary-clinic').published_hours_summary, /8 East Terrace/);
  for (const clinic of regionalSa) {
   const suburb=suburbs.find(s=>s.name===clinic.suburb&&s.postcode===clinic.postcode&&s.state==='SA');
   assert.deepEqual(clinic.locality_coordinates,{lat:suburb.lat,lon:suburb.lon}, clinic.id);

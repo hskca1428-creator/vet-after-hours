@@ -606,7 +606,7 @@ function saIntro(list) {
   const walkIn = list.find(c => c.id === 'adelaide-vet-walk-in-clinic-prospect');
   if (walkIn) bits.push(`Public-holiday hours at ${escapeHtml(walkIn.name)} vary. The page lists 1pm–9pm and says to check the clinic profile.`);
   const barker = list.find(c => c.id === 'mount-barker-veterinary-clinic-emergency');
-  if (barker) bits.push(`${escapeHtml(barker.name)} is for regular clients only.`);
+  if (barker) bits.push(`${escapeHtml(barker.name)} is for regular clients, except the Saturday 2pm-5pm emergency walk-in, which is open to everyone.`);
   bits.push('Call before travelling. This is not every clinic in the area. Regional South Australia listings are on the other South Australia area pages. Roseworthy Veterinary Hospital is the only published 24-hour hospital outside Adelaide.');
   return `${lead}<p>${bits.join(' ')}</p>`;
 }
@@ -635,7 +635,7 @@ function saRegionalIntro(list) {
   const naracoorte = list.find(c => c.id === 'naracoorte-penola-veterinary-centres');
   if (naracoorte) bits.push('After hours, call 0428 834 706. Bordertown’s referral page describes that line as small animals only from 10:30pm to 6am. The practice’s own site does not say. Call to confirm for other species.');
   const millicent = list.find(c => c.id === 'millicent-kingston-veterinary-clinic');
-  if (millicent) bits.push('The Millicent and Kingston website is a temporary holding page. A vet is on call in both towns. Leave a message if the call is not answered. A Robe clinic is listed as coming soon.');
+  if (millicent) bits.push('A vet is on call in both Millicent and Kingston. Leave a message if the call is not answered. A Robe clinic is listed as coming soon.');
   const bordertown = list.find(c => c.id === 'bordertown-veterinary-clinic');
   if (bordertown) bits.push('Evenings and weekends, call the clinic for the current after-hours number. From 10:30pm to 6am, callers are referred to Naracoorte. Not overnight cover at Bordertown.');
   const lincoln = list.filter(c => c.region === 'Port Lincoln & Lower Eyre Peninsula' && list.includes(c) && c.state === 'SA');
